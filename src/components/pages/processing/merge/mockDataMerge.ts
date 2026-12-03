@@ -16,6 +16,12 @@ export type ValueMode = 'column' | 'priority' | 'fixed';
 export type TargetKeyMode = 'auto' | 'column';
 export type DuplicateRule = 'keep_old' | 'latest' | 'source_priority' | 'error';
 
+// Trạng thái dữ liệu của dịch vụ thu thập – cùng nhãn với màn Thiết lập thu thập
+export type CollectDataStatus = 'DATA_UPDATED' | 'DATA_UPDATE_FAILED' | 'PROCESSING' | 'EMPTY';
+export const COLLECT_DATA_STATUS_LABEL: Record<CollectDataStatus, string> = {
+  DATA_UPDATED: 'Cập nhật thành công', DATA_UPDATE_FAILED: 'Lỗi cập nhật', PROCESSING: 'Đang xử lý', EMPTY: 'Rỗng',
+};
+
 export interface MergeSourceField {
   name: string;
   type: string;
@@ -30,6 +36,8 @@ export interface MergeSourceDataset {
   records: number;
   processedAt: string | null; // lần thu thập gần nhất; null = chưa có dữ liệu thu thập
   directTarget?: string; // đang ghi trực tiếp vào một bảng đích khác
+  serviceName: string; // dịch vụ thu thập của bảng (màn Thiết lập thu thập)
+  dataStatus: CollectDataStatus; // trạng thái dữ liệu của dịch vụ thu thập
   keyFields?: string[]; // khóa chính của bộ dữ liệu nguồn — căn cứ cập nhật; không có thì người dùng phải chỉ định
   fields: MergeSourceField[];
 }
@@ -128,6 +136,7 @@ export interface MergeConfig {
   unionAll: boolean; // Union: true = giữ tất cả dòng, false = bỏ dòng trùng hoàn toàn
   unionColumns: UnionColumn[]; // Union: ghép cột
   filters: WhereCondition[]; // điều kiện lọc chung
+  selectColumns: ColumnRef[]; // Join: cột lấy ra (SELECT) – chỉ các cột này sang bước Bảng đích & ánh xạ
   mappings: Record<string, ColumnMapping>; // theo tên cột đích
   // Khóa chính bảng đích: tự động hoặc lấy theo 1 cột kết quả. Căn cứ cập nhật vẫn là khóa từng nguồn (DIP_RefId).
   targetKey: { mode: TargetKeyMode; column: ColumnRef };
@@ -217,6 +226,7 @@ export const DUPLICATE_RULE_LABEL: Record<DuplicateRule, string> = {
 export const mergeSourceDatasets: MergeSourceDataset[] = [
   {
     id: 'ds-khaisinh-htdt', name: 'Khai sinh', sourceDb: 'CSDL Hộ tịch điện tử', group: 'Trong ngành', records: 8120, processedAt: '27/10/2026 14:18',
+    serviceName: 'Thu thập hồ sơ đăng ký khai sinh từ Hệ thống hộ tịch điện tử', dataStatus: 'DATA_UPDATED',
     keyFields: ['SO_DANG_KY'],
     fields: [
       { name: 'SO_DANG_KY', type: 'VARCHAR(20)' }, { name: 'SO_DINH_DANH', type: 'VARCHAR(12)' }, { name: 'HO_TEN', type: 'NVARCHAR(200)' }, { name: 'NGAY_SINH', type: 'DATE' },
@@ -226,6 +236,7 @@ export const mergeSourceDatasets: MergeSourceDataset[] = [
   },
   {
     id: 'ds-khaisinh-tinh', name: 'Khai sinh (hệ thống tỉnh)', sourceDb: 'CSDL Hộ tịch cấp tỉnh', group: 'Trong ngành', records: 3460, processedAt: '27/10/2026 13:05',
+    serviceName: 'Thu thập hồ sơ khai sinh từ Hệ thống hộ tịch cấp tỉnh', dataStatus: 'DATA_UPDATED',
     keyFields: ['ID'],
     fields: [
       { name: 'ID', type: 'NUMBER(10)' }, { name: 'MA_DINH_DANH', type: 'VARCHAR(12)' }, { name: 'HOTEN', type: 'NVARCHAR(255)' }, { name: 'NGAYSINH', type: 'DATE' },
@@ -235,6 +246,7 @@ export const mergeSourceDatasets: MergeSourceDataset[] = [
   },
   {
     id: 'ds-kethon-htdt', name: 'Kết hôn', sourceDb: 'CSDL Hộ tịch điện tử', group: 'Trong ngành', records: 3400, processedAt: '25/10/2026 09:40',
+    serviceName: 'Thu thập hồ sơ đăng ký kết hôn từ Hệ thống hộ tịch điện tử', dataStatus: 'PROCESSING',
     keyFields: ['SO_DANG_KY'],
     fields: [
       { name: 'SO_DANG_KY', type: 'VARCHAR(20)' }, { name: 'SO_DINH_DANH_CHONG', type: 'VARCHAR(12)' }, { name: 'SO_DINH_DANH_VO', type: 'VARCHAR(12)' }, { name: 'NGAY_DANG_KY', type: 'DATE' },
@@ -243,10 +255,12 @@ export const mergeSourceDatasets: MergeSourceDataset[] = [
   },
   {
     id: 'ds-khaitu-htdt', name: 'Khai tử', sourceDb: 'CSDL Hộ tịch điện tử', group: 'Trong ngành', records: 0, processedAt: null,
+    serviceName: 'Thu thập hồ sơ đăng ký khai tử', dataStatus: 'EMPTY',
     fields: [{ name: 'SO_DINH_DANH', type: 'VARCHAR(12)' }, { name: 'NGAY_CHET', type: 'DATE' }, { name: 'NOI_CHET', type: 'NVARCHAR(500)' }],
   },
   {
     id: 'ds-congdan-dancu', name: 'Công dân', sourceDb: 'CSDL Quốc gia về Dân cư', group: 'Ngoài ngành', records: 12450, processedAt: '27/10/2026 15:02',
+    serviceName: 'Thu thập thông tin công dân từ CSDL Quốc gia về Dân cư', dataStatus: 'DATA_UPDATED',
     keyFields: ['ID_CD'],
     fields: [
       { name: 'ID_CD', type: 'NUMBER(10)' }, { name: 'SO_CCCD', type: 'VARCHAR(12)' }, { name: 'HO_TEN', type: 'NVARCHAR(200)' }, { name: 'NGAY_SINH', type: 'DATE' },
@@ -255,6 +269,7 @@ export const mergeSourceDatasets: MergeSourceDataset[] = [
   },
   {
     id: 'ds-bhxh', name: 'Người tham gia BHXH', sourceDb: 'CSDL Bảo hiểm xã hội', group: 'Ngoài ngành', records: 11980, processedAt: '26/10/2026 22:10',
+    serviceName: 'Thu thập thông tin người tham gia BHXH từ CSDL Bảo hiểm xã hội', dataStatus: 'DATA_UPDATE_FAILED',
     keyFields: ['MA_HO_SO'],
     fields: [
       { name: 'MA_HO_SO', type: 'VARCHAR(10)' }, { name: 'CCCD', type: 'VARCHAR(12)' }, { name: 'MA_SO_BHXH', type: 'VARCHAR(10)' }, { name: 'HO_TEN', type: 'NVARCHAR(200)' },
@@ -263,6 +278,7 @@ export const mergeSourceDatasets: MergeSourceDataset[] = [
   },
   {
     id: 'ds-nguoicocong', name: 'Người có công', sourceDb: 'CSDL Người có công', group: 'Ngoài ngành', records: 2310, processedAt: '24/10/2026 08:30',
+    serviceName: 'Thu thập dữ liệu người có công với cách mạng', dataStatus: 'DATA_UPDATED',
     directTarget: 'CSDL Kho DLDC · DIP_NGUOI_CO_CONG',
     keyFields: ['MA_HO_SO'],
     fields: [{ name: 'MA_HO_SO', type: 'VARCHAR(12)' }, { name: 'SO_CCCD', type: 'VARCHAR(12)' }, { name: 'DIEN_CHINH_SACH', type: 'NVARCHAR(200)' }, { name: 'MUC_TRO_CAP', type: 'NUMBER(12)' }],
@@ -330,7 +346,7 @@ export const initialMergeConfigs: MergeConfig[] = [
         ],
       },
     ],
-    combineType: 'union', baseTable: '', joins: [], unionAll: true,
+    combineType: 'union', baseTable: '', joins: [], unionAll: true, selectColumns: [],
     unionColumns: [
       { name: 'MA_SO_DINH_DANH', refs: { [ks]: 'SO_DINH_DANH', [kst]: 'MA_DINH_DANH' } },
       { name: 'HO_TEN', refs: { [ks]: 'HO_TEN', [kst]: 'HOTEN' } },
@@ -369,6 +385,10 @@ export const initialMergeConfigs: MergeConfig[] = [
       { datasetId: bh, rules: [{ id: 'r-bh-1', kind: 'convert', field: 'NOI_DANG_KY_KCB', operator: 'Chuỗi ký tự', value: 'Bỏ khoảng trắng thừa' }] },
     ],
     combineType: 'join', baseTable: cd, unionAll: true, unionColumns: [],
+    selectColumns: [
+      colRef(cd, 'ID_CD'), colRef(cd, 'SO_CCCD'), colRef(cd, 'HO_TEN'), colRef(cd, 'NGAY_SINH'), colRef(cd, 'GIOI_TINH'), colRef(cd, 'DIA_CHI_THUONG_TRU'),
+      colRef(ks, 'HO_TEN'), colRef(ks, 'NGAY_SINH'), colRef(ks, 'NOI_SINH'), colRef(bh, 'HO_TEN'), colRef(bh, 'MA_SO_BHXH'), colRef(bh, 'NOI_DANG_KY_KCB'),
+    ],
     joins: [
       {
         id: 'j1', type: 'left', table: ks, oneToMany: 'latest',
@@ -402,6 +422,7 @@ export const initialMergeConfigs: MergeConfig[] = [
     status: 'needs_config', targetDbId: '2', targetTable: 'FACT_DAN_CU',
     sources: [{ datasetId: cd }, { datasetId: ncc }],
     combineType: 'join', baseTable: cd, unionAll: true, unionColumns: [], filters: [],
+    selectColumns: [colRef(cd, 'SO_CCCD'), colRef(cd, 'HO_TEN'), colRef(cd, 'NGAY_SINH'), colRef(ncc, 'DIEN_CHINH_SACH')],
     joins: [
       {
         id: 'j1', type: 'inner', table: ncc, oneToMany: 'concat',
@@ -422,7 +443,7 @@ export const initialMergeConfigs: MergeConfig[] = [
     description: 'Đang cấu hình.',
     status: 'draft', targetDbId: '1', targetTable: 'HS_KHAI_SINH',
     sources: [{ datasetId: 'ds-kethon-htdt' }, { datasetId: 'ds-khaitu-htdt' }],
-    combineType: 'join', baseTable: '', joins: [], unionAll: true, unionColumns: [], filters: [],
+    combineType: 'join', baseTable: '', joins: [], unionAll: true, unionColumns: [], filters: [], selectColumns: [],
     mappings: {},
     targetKey: { mode: 'auto', column: '' },
     duplicateRule: 'keep_old', duplicateTimeColumn: '', sourcePriority: [],
@@ -489,7 +510,7 @@ export const getSourceGroup = (sources: MergeSourceRef[]): SourceGroup | 'Kết 
 };
 
 // --- Kết quả kết hợp ---
-type CombineHolder = Pick<MergeConfig, 'combineType' | 'baseTable' | 'joins' | 'unionAll' | 'unionColumns' | 'filters' | 'sources'>;
+type CombineHolder = Pick<MergeConfig, 'combineType' | 'baseTable' | 'joins' | 'unionAll' | 'unionColumns' | 'filters' | 'sources' | 'selectColumns'>;
 export interface ResultColumn { ref: ColumnRef; label: string; type: string }
 export const operandLabel = (operand: string) => (operand === UNION_OPERAND ? 'Gộp' : findDataset(operand)?.name || '?');
 export const tableColumns = (datasetId: string): ResultColumn[] => {
@@ -500,7 +521,9 @@ export const tableColumns = (datasetId: string): ResultColumn[] => {
 export const joinTables = (c: CombineHolder) => [c.baseTable, ...c.joins.map(j => j.table)].filter(Boolean);
 // Cột dùng được ở vế trái điều kiện ghép của bảng nối thứ i: bảng chính và các bảng nối phía trên
 export const columnsBeforeJoin = (c: CombineHolder, i: number) => [c.baseTable, ...c.joins.slice(0, i).map(j => j.table)].filter(Boolean).flatMap(tableColumns);
-// Cột kết quả kết hợp: Join = cột của mọi bảng; Union = các cột ghép
+// Join: toàn bộ cột của bảng chính + bảng nối (để chọn cột lấy ra, điều kiện ON / WHERE)
+export const allJoinColumns = (c: CombineHolder) => joinTables(c).flatMap(tableColumns);
+// Cột kết quả kết hợp (sang bước Bảng đích & ánh xạ): Join = các cột được chọn lấy ra; Union = các cột ghép
 export const resultColumns = (c: CombineHolder): ResultColumn[] => {
   if (c.combineType === 'union') {
     return c.unionColumns.filter(u => u.name.trim()).map(u => {
@@ -509,7 +532,7 @@ export const resultColumns = (c: CombineHolder): ResultColumn[] => {
       return { ref: colRef(UNION_OPERAND, u.name), label: `Gộp.${u.name}`, type };
     });
   }
-  return joinTables(c).flatMap(tableColumns);
+  return allJoinColumns(c).filter(x => (c.selectColumns || []).includes(x.ref));
 };
 export const columnLabel = (_c: unknown, ref: ColumnRef) => {
   const { operand, field } = splitRef(ref);
@@ -538,6 +561,7 @@ export const describeJoinStep = (j: JoinStep) => `${JOIN_TYPE_LABEL[j.type].toUp
 export const describeWhere = (c: CombineHolder) => c.filters
   .map(f => `${columnLabel(null, f.field)} ${FILTER_OPERATOR_LABEL[f.operator].toLowerCase()}${filterNeedsValue(f.operator) ? ` ${f.value}` : ''}`)
   .join(' AND ');
+export const describeSelect = (c: CombineHolder) => (c.combineType === 'join' ? (c.selectColumns || []).map(r => columnLabel(null, r)).join(', ') : '');
 export const describeCombine = (c: CombineHolder) => {
   const where = describeWhere(c);
   const head = c.combineType === 'union'

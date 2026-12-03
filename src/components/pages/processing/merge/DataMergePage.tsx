@@ -282,7 +282,7 @@ export function DataMergePage() {
                         </td>
                         <td className={`${TD} max-w-[240px] leading-[18px]`}>
                           <TruncatedText text={db?.name || '-'} />
-                          <TruncatedText text={c.targetTable || '-'} className="text-[#64748B] font-mono" />
+                          <TruncatedText text={c.targetTable || '-'} className="text-[#64748B]" />
                         </td>
                         <td className={`${TD} whitespace-nowrap leading-[18px]`}>
                           <div>{c.createdBy}</div>

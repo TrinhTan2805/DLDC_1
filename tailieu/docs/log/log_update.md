@@ -1,5 +1,60 @@
 # Nhật ký cập nhật hệ thống (Changelog)
 
+## Hợp nhất dữ liệu — đồng bộ giao diện với hệ thống (font, bảng, tooltip, ô chỉ xem) (Ngày thực hiện: 03/12/2026) — 273
+
+**Nội dung (PM yêu cầu: font chữ, nút, màu trạng thái, bảng biểu, tooltip phải đồng bộ với hệ thống):**
+- Bỏ toàn bộ chữ đơn cách (`font-mono`) và cỡ 12px trong ô bảng ở màn danh sách, chi tiết, wizard – dùng chữ hệ thống (Inter 13px) như các màn Xử lý dữ liệu / Chi tiết CSDL đích / Thiết lập thu thập.
+- Bảng điều kiện ghép của bảng nối dùng đúng kiểu bảng chung (`TABLE_WRAP_CLS`, nền tiêu đề `TABLE_HEAD_BG`, chữ tiêu đề đậm, hàng nhập liệu, cột *Thao tác*) thay cho tiêu đề chữ xám nhỏ tự làm.
+- Nhãn **ON** đổi từ ô màu tự làm sang ô chỉ xem chuẩn (`INPUT_CLS` + `VIEW_FIELD_CLS`).
+- Tooltip trình duyệt (`title`) đổi sang Tooltip của hệ thống (`TOOLTIP_CLS`): ghi chú "Chưa có khóa nguồn" ở popup Thêm bảng; tên cột dài trong ô Theo độ ưu tiên dùng `TruncatedText`.
+- Nút, badge trạng thái (Hoạt động / Bản nháp / Cần cấu hình lại, Cập nhật thành công / Lỗi cập nhật…), popup xác nhận, phân trang vẫn dùng bộ thành phần chung (`collectionUi`, `ConfirmModal`, `BaseModal`).
+
+**File sửa:** `processing/merge/DataMergeWizard.tsx`, `DataMergeDetail.tsx`, `DataMergePage.tsx`.
+
+**Kiểm tra:** tsc không lỗi; trên app: chi tiết HN_CONG_DAN (Kết hợp – Join, Cột lấy ra, Điều kiện lọc, Nguồn dữ liệu) và bước ④ Chỉnh sửa HN_CHINH_SACH (bảng điều kiện ghép, ô ON) hiển thị đúng font / kiểu bảng chung.
+
+## Hợp nhất dữ liệu — bước ④ Kết hợp: chọn cột lấy ra (SELECT) thay cho lấy tất cả (Ngày thực hiện: 03/12/2026) — 272
+
+**Nội dung (PM yêu cầu):** Join không còn lấy tất cả cột (`SELECT *`) – người dùng chọn cột cần lấy.
+- Khối **Cột lấy ra (SELECT)** sau phần Bảng nối thêm: **1 danh sách phẳng** (không chia theo bảng) – ô tick · *Tên cột* dạng `TenBang.TenCot` · *Kiểu dữ liệu*; ô *Tìm theo Bảng.Cột*; ô tick ở tiêu đề chọn / bỏ tất cả các cột đang hiện; dòng "Đã chọn n/m cột".
+- **Mặc định không tick** (PM chốt); bấm Tiếp theo mà chưa chọn cột nào → báo "Vui lòng chọn ít nhất 1 cột lấy ra".
+- Chỉ các cột được chọn sang bước ⑤ (ô chọn giá trị nguồn, *Tạo lại cột theo kết quả kết hợp*); điều kiện ON và WHERE vẫn chọn được mọi cột.
+- Cột đang dùng ở Ánh xạ (giá trị nguồn / khóa chính / cột căn cứ thời gian) → **khóa ô tick**, tooltip "Đang dùng ở Ánh xạ" (PM chốt). Không làm alias (PM chốt).
+- Đổi / xóa bảng nối, bỏ nguồn, đổi bảng chính, đổi loại kết hợp → gỡ cột lấy ra của bảng liên quan. Union không có khối này.
+- Xem lại và màn Chi tiết hiện dòng *SELECT n cột* / *Cột lấy ra (n)*. Dữ liệu mẫu HN_CONG_DAN, HN_CHINH_SACH có sẵn cột lấy ra theo ánh xạ.
+- Tài liệu thiết kế: cập nhật 4.3 (bước ④) và 5.1.
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (`selectColumns`, `allJoinColumns`, `describeSelect`; `resultColumns` Join chỉ trả cột được chọn), `DataMergeWizard.tsx`, `DataMergeDetail.tsx`; `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md`.
+
+**Kiểm tra:** tsc không lỗi; trên app: Chỉnh sửa HN_KET_HON → bước ④ chưa tick cột → Tiếp theo báo lỗi; tick 2 cột → "Đã chọn 2/8 cột"; Chỉnh sửa HN_CHINH_SACH → 4 cột đang ánh xạ tick sẵn và khóa, các cột còn lại tick được.
+
+## Hợp nhất dữ liệu — gọn phần điều kiện ghép: dòng ON cố định, bỏ Chuẩn hóa và 1 dòng khớp nhiều dòng (Ngày thực hiện: 03/12/2026) — 271
+
+**Nội dung (PM yêu cầu):** phần sửa điều kiện của bảng nối (bước ④ Join) gọn lại.
+- Bỏ cột **Chuẩn hóa khi so sánh** và ô **Khi 1 dòng khớp nhiều dòng**. Hệ thống dùng mặc định: so khớp sau khi bỏ khoảng trắng đầu/cuối; 1 dòng khớp nhiều dòng → lấy bản ghi cập nhật mới nhất (PM chốt).
+- Gom **Điều kiện** và **So với**: **dòng 1 cố định ON** – chọn cột bảng phía trên · nhãn **ON** · cột bảng nối (cột dùng để join, không xóa được); **Thêm điều kiện** → dòng mới là cột · phép so sánh (= <> > >= < <=) · giá trị. Chỉ 1 cột join. Bảng cột: STT · Cột · Điều kiện · Cột bảng nối / Giá trị.
+- Kiểm tra: dòng ON phải đủ 2 cột; đổi bảng nối thì làm mới dòng ON, giữ các điều kiện giá trị không dùng cột bảng cũ.
+- Phần sửa điều kiện **không tự thu gọn** khi vừa nhập đủ ON (PM báo): bảng nối mới / chưa đủ điều kiện thì mở sẵn, đã mở thì giữ mở tới khi người dùng bấm thu gọn (^).
+- Màn chi tiết: bảng Kết hợp – Join bỏ cột *1 dòng khớp nhiều dòng*.
+- Tài liệu thiết kế: cập nhật 4.3 (bước ④), 4.4, 5.1 (điều kiện ghép + mặc định hệ thống), 7.2.
+
+**File sửa:** `processing/merge/DataMergeWizard.tsx`, `DataMergeDetail.tsx`; `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md`.
+
+**Kiểm tra:** tsc không lỗi; trên app: Chỉnh sửa HN_CHINH_SACH → bước ④ → ✎ bảng nối Người có công: dòng 1 `Công dân.SO_CCCD · ON · Người có công.SO_CCCD` (không có nút xóa), *Thêm điều kiện* → dòng 2 cột · `=` · ô giá trị; không còn cột Chuẩn hóa / ô 1 khớp nhiều.
+
+## Hợp nhất dữ liệu — bước ② Chọn nguồn: danh sách bảng đã chọn + popup Thêm mới (Ngày thực hiện: 03/12/2026) — 270
+
+**Nội dung (PM yêu cầu):**
+- Bước ② không còn bảng liệt kê toàn bộ bộ dữ liệu kèm checkbox / bộ lọc; thay bằng nút **Thêm mới** và **danh sách bảng đã chọn**: STT · Tên bảng dữ liệu · Hệ thống nguồn · Dịch vụ thu thập (tên dịch vụ ở màn Thiết lập thu thập) · Thu thập gần nhất · Tình trạng (trạng thái dữ liệu của dịch vụ thu thập, cùng nhãn màn Thiết lập thu thập) · Thao tác 🗑 Xóa. Bỏ cột Khóa nguồn (PM chốt).
+- **Popup Thêm bảng dữ liệu nguồn:** droplist *Loại nguồn* (lọc *CSDL nguồn*) và *CSDL nguồn*; chọn CSDL thì hiện danh sách bảng (Tên bảng · Dịch vụ thu thập · Bản ghi · Thu thập gần nhất · Tình trạng). Tick nhiều bảng → **Thêm**; popup **vẫn mở** để chọn CSDL khác thêm tiếp, bấm **Đóng** để đóng. Bảng đã thêm tick sẵn và khóa; bảng chưa có khóa nguồn không tick được (ghi chú "Chưa có khóa nguồn").
+- **Xóa bảng:** khóa (tooltip nêu lý do) khi bảng đã cấu hình ở *Xử lý nguồn* (có quy tắc), *Kết hợp* (điều kiện ghép / ghép cột / điều kiện lọc dùng cột của bảng) hoặc *Ánh xạ* (cột nguồn / khóa chính). Cấu hình đã có dữ liệu thì cả bước chỉ xem như trước.
+- Dữ liệu mẫu: mỗi bộ dữ liệu nguồn có thêm tên dịch vụ thu thập và trạng thái dữ liệu.
+- Tài liệu thiết kế: cập nhật dòng bước ② mục 4.3.
+
+**File sửa:** `processing/merge/mockDataMerge.ts`, `DataMergeWizard.tsx`; `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md`.
+
+**Kiểm tra:** tsc không lỗi; trên app: Thêm mới cấu hình → bước ② trống, Tiếp theo báo cần ≥ 2 bảng; popup chọn CSDL Hộ tịch điện tử → tick Khai sinh → Thêm (popup vẫn mở, Khai sinh tick sẵn + khóa, Khai tử không chọn được) → đổi CSDL Quốc gia về Dân cư → thêm Công dân → Đóng → danh sách 2 bảng đúng cột; sang bước ④ Gợi ý điều kiện rồi quay lại bước ② → nút Xóa 2 bảng bị khóa, tooltip "Đã cấu hình ở bước Kết hợp – gỡ cấu hình trước khi xóa".
+
 ## Rà soát Phạm vi dữ liệu + Xử lý 1 nguồn nhiều đích + Hợp nhất — sửa 2 lỗi (Ngày thực hiện: 18/11/2026) — 267
 
 **Lỗi đã sửa:**
