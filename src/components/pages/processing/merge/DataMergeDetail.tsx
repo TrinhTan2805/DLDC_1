@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { ArrowLeft, Play, RefreshCw, SquarePen, Eye, LayoutGrid, ArrowLeftRight, History, Table2, Eraser, KeyRound, Clock, Search, Trash2 } from 'lucide-react';
+import { MergeSourceRules } from './MergeSourceRules';
+import { ArrowLeft, Play, SquarePen, Eye, LayoutGrid, ArrowLeftRight, History, Table2, Eraser, KeyRound, Clock, Search, Trash2 } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../../ui/tooltip';
 import { BaseModal } from '../../../common/BaseModal';
 import {
@@ -8,9 +9,9 @@ import {
 } from '../../collection/collectionUi';
 import { initialTargetDatabases } from '../mockTargetDatabases';
 import {
-  MergeConfig, MergeRunLog, findDataset, getSourceGroup, mergeTargetTables, TECH_COLUMNS, describeRule, ruleGroupOf, RULE_KINDS, RULE_GROUP_LABEL, sourceKeyOf, MERGE_SAMPLE_DATA, buildSampleData,
-  JOIN_TYPE_LABEL, VALUE_MODE_LABEL, DUPLICATE_RULE_LABEL, combineFamily, describeOn, describeWhere, describeSelect, describeMapping, mappingFilled, columnLabel, operandLabel, unionLabel,
-  MERGE_STATUS_LABEL, MERGE_STATUS_VARIANT, mergeActionReasons, RUN_RESULT_LABEL, RUN_RESULT_VARIANT, RUN_ACTIVITY_LABEL, RUN_ACTIVITY_VARIANT,
+  MergeConfig, MergeRunLog, findDataset, getSourceGroup, mergeTargetTables, TECH_COLUMNS, MERGE_SAMPLE_DATA, buildSampleData,
+  JOIN_TYPE_LABEL, VALUE_MODE_LABEL, DUPLICATE_RULE_LABEL, combineFamily, describeMapping, mappingFilled, columnLabel, operandLabel, unionLabel,
+  MERGE_STATUS_LABEL, MERGE_STATUS_VARIANT, COLLECT_DATA_STATUS_LABEL, countRules, sqlJoinLines, sqlLines, mergeActionReasons, RUN_RESULT_LABEL, RUN_RESULT_VARIANT, RUN_ACTIVITY_LABEL, RUN_ACTIVITY_VARIANT,
 } from './mockDataMerge';
 
 interface DataMergeDetailProps {
@@ -36,43 +37,42 @@ const KV = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
-const sum = (r: MergeRunLog, k: 'inserted' | 'updated' | 'deleted' | 'unmatched') => r.perSource.reduce((t, s) => t + (s[k] || 0), 0);
 const fmt = (n: number) => n.toLocaleString('vi-VN');
 
 export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearData, onSchedule }: DataMergeDetailProps) {
   const [tab, setTab] = useState<DetailTab>('overview');
+  const [ruleSource, setRuleSource] = useState(config.sources[0]?.datasetId || '');
   const [runDetail, setRunDetail] = useState<MergeRunLog | null>(null);
   // Tab Lịch sử chạy: tìm kiếm áp dụng khi Enter / bấm nút (mục 5.19)
   const [historyKeyword, setHistoryKeyword] = useState('');
   const [historyApplied, setHistoryApplied] = useState('');
+  const [dataPage, setDataPage] = useState(1);
+  const [dataPageSize, setDataPageSize] = useState(10);
   const [historyPage, setHistoryPage] = useState(1);
   const [historyPageSize, setHistoryPageSize] = useState(10);
   const hasJoin = config.combineType === 'join';
   const family = combineFamily(config);
-  const whereText = describeWhere(config);
   const db = initialTargetDatabases.find(d => d.id === config.targetDbId);
   const knownTable = mergeTargetTables.find(t => t.dbId === config.targetDbId && t.name === config.targetTable);
   const targetCols = knownTable?.columns || config.newTableColumns || [];
   const keyColumns = targetCols.filter(c => c.isKey).map(c => c.name);
-  const lastRun = runs.find(r => r.activity !== 'clear'); // lần chạy gần nhất có số liệu theo nguồn
   const targetKeyText = `${keyColumns.join(', ') || '-'} = ${config.targetKey.mode === 'auto' ? 'Tự động' : columnLabel(config, config.targetKey.column) || '-'}`;
   // Chỉ hiện khi bảng đích đang có dữ liệu (Xóa dữ liệu xong thì trống); không có mẫu viết sẵn thì sinh mẫu minh họa
   const sample = config.dataCount > 0 ? MERGE_SAMPLE_DATA[config.id] || buildSampleData(config, targetCols) : undefined;
   const historyRows = runs.filter(r => {
     const q = normalizeSearch(historyApplied);
-    return !q || normalizeSearch(`${r.id} ${RUN_ACTIVITY_LABEL[r.activity]} ${r.createdBy} ${r.createdAt} ${RUN_RESULT_LABEL[r.result]}`).includes(q);
+    return !q || normalizeSearch(`${RUN_ACTIVITY_LABEL[r.activity]} ${r.createdBy} ${r.createdAt} ${RUN_RESULT_LABEL[r.result]}`).includes(q);
   });
+  const dataPageRows = sample ? sample.rows.slice((dataPage - 1) * dataPageSize, dataPage * dataPageSize) : [];
   const historyPageItems = historyRows.slice((historyPage - 1) * historyPageSize, historyPage * historyPageSize);
   const runHistory = () => { setHistoryApplied(historyKeyword); setHistoryPage(1); };
 
   const hasData = config.dataCount > 0;
-  // Bộ nút theo màn Xử lý dữ liệu: Chuyển đổi dữ liệu · Cập nhật dữ liệu · Xóa dữ liệu · Thêm lịch biểu (quy tắc bật / khóa dùng chung)
+  // Bộ nút: Thực thi (lần đầu chạy toàn bộ, sau đó chạy tăng dần) · Xóa dữ liệu · Thêm lịch biểu (quy tắc bật / khóa dùng chung)
   const reasons = mergeActionReasons(config);
   const toolButtons: { label: string; icon: ReactNode; tone: string; onClick: () => void; disabledReason?: string }[] = [
-    { label: 'Chuyển đổi dữ liệu', icon: <Play className="w-5 h-5" />, tone: 'bg-emerald-50 text-emerald-600 border-emerald-200 hover:bg-emerald-100', onClick: onRun,
-      disabledReason: reasons.convert },
-    { label: 'Cập nhật dữ liệu', icon: <RefreshCw className="w-5 h-5" />, tone: 'bg-indigo-50 text-indigo-600 border-indigo-200 hover:bg-indigo-100', onClick: onRun,
-      disabledReason: reasons.update },
+    { label: 'Thực thi', icon: <Play className="w-5 h-5" />, tone: 'bg-emerald-50 text-emerald-600 border-emerald-200 hover:bg-emerald-100', onClick: onRun,
+      disabledReason: reasons.run },
     { label: 'Xóa dữ liệu', icon: <Trash2 className="w-5 h-5" />, tone: 'bg-red-50 text-red-600 border-red-200 hover:bg-red-100', onClick: onClearData,
       disabledReason: reasons.clear },
     { label: 'Thêm lịch biểu', icon: <Clock className="w-5 h-5" />, tone: 'bg-amber-50 text-amber-600 border-amber-200 hover:bg-amber-100', onClick: onSchedule, disabledReason: reasons.schedule },
@@ -90,6 +90,7 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-[16px] font-semibold text-[#020817]">{config.name}</h2>
               <Badge label={MERGE_STATUS_LABEL[config.status]} variant={MERGE_STATUS_VARIANT[config.status]} />
+              <Badge label={COLLECT_DATA_STATUS_LABEL[config.dataStatus]} />
             </div>
             <div className="text-[13px] text-[#64748B] mt-0.5">
               {config.code} · {family || 'Chưa thiết lập kết hợp'} · {db?.name} / <span>{config.targetTable}</span> · {hasData ? `${config.dataCount.toLocaleString('vi-VN')} bản ghi` : 'Chưa có dữ liệu'}
@@ -144,7 +145,6 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                 <KV label="Khi trùng khóa chính">
                   {DUPLICATE_RULE_LABEL[config.duplicateRule]}
                   {config.duplicateRule === 'latest' && config.duplicateTimeColumn ? ` (${columnLabel(config, config.duplicateTimeColumn)})` : ''}
-                  {config.duplicateRule === 'source_priority' ? ` (${config.sourcePriority.map(id => findDataset(id)?.name).join(' → ')})` : ''}
                 </KV>
               )}
               <KV label="Người tạo / Ngày tạo">{config.createdBy} · {config.createdAt}</KV>
@@ -182,7 +182,7 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                       <td className={`${TD} text-center`}>{i + 1}</td>
                       <td className={`${TD} whitespace-nowrap`}>{JOIN_TYPE_LABEL[j.type]}</td>
                       <td className={`${TD} whitespace-nowrap`}>{operandLabel(j.table)}</td>
-                      <td className={`${TD} max-w-[520px]`}><TruncatedText text={describeOn(j) || '-'} /></td>
+                      <td className={`${TD} py-2 max-w-[520px] whitespace-pre-wrap break-words leading-5`}>{sqlJoinLines(j).join('\n')}</td>
                     </tr>
                   ))}
                   {!hasJoin && config.unionColumns.map((u, i) => (
@@ -198,8 +198,11 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                 </tbody>
               </table>
             </div>
-            {hasJoin && <div className="px-4 py-3 border-t border-[#E2E8F0] text-[13px]"><span className="text-[#64748B]">Cột lấy ra ({config.selectColumns.length}): </span><span>{describeSelect(config) || '-'}</span></div>}
-            {whereText && <div className="px-4 py-3 border-t border-[#E2E8F0] text-[13px]"><span className="text-[#64748B]">Điều kiện lọc: </span><span>{whereText}</span></div>}
+            {/* Câu lệnh theo cấu hình: SELECT … FROM … JOIN … WHERE … ORDER BY … */}
+            <div className="px-4 py-3 border-t border-[#E2E8F0] text-[13px]">
+              <div className="text-[#64748B] mb-1">Câu lệnh tương ứng</div>
+              <pre className="whitespace-pre-wrap break-words leading-5 text-[#020817] font-[inherit]">{sqlLines(config).join('\n')}</pre>
+            </div>
           </div>
 
           {/* Nguồn dữ liệu */}
@@ -212,30 +215,18 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                     <th className={`${TH} min-w-[200px]`}>Bộ dữ liệu</th>
                     <th className={TH}>Loại nguồn</th>
                     <th className={TH}>CSDL nguồn</th>
-                    <th className={TH}>Khóa nguồn</th>
                     <th className={`${TH} !text-right`}>Bản ghi nguồn</th>
-                    <th className={TH}>Lần chạy gần nhất</th>
                   </tr>
                 </thead>
                 <tbody>
                   {config.sources.map(s => {
                     const ds = findDataset(s.datasetId);
-                    const last = lastRun?.perSource.find(p => p.datasetId === s.datasetId);
                     return (
                       <tr key={s.datasetId} className={ROW}>
                         <td className={`${TD} max-w-[260px]`}><TruncatedText text={ds?.name || ''} /></td>
                         <td className={TD}><Badge label={ds?.group || ''} /></td>
                         <td className={`${TD} max-w-[220px]`}><TruncatedText text={ds?.sourceDb || ''} /></td>
-                        <td className={`${TD} whitespace-nowrap`}>{sourceKeyOf(s).join(', ') || '-'}</td>
                         <td className={`${TD} text-right tabular-nums`}>{fmt(ds?.records || 0)}</td>
-                        <td className={`${TD} whitespace-nowrap`}>
-                          {last ? (
-                            <span className="tabular-nums">
-                              <span className="text-[#16A34A]">+{fmt(last.inserted)}</span> · <span className="text-[#D97706]">~{fmt(last.updated)}</span> · <span className="text-[#DC2626]">−{fmt(last.deleted)}</span>
-                              {last.unmatched ? <span className="text-[#64748B]"> · {fmt(last.unmatched)} không ghép được</span> : null}
-                            </span>
-                          ) : <span className="text-[#64748B]">-</span>}
-                        </td>
                       </tr>
                     );
                   })}
@@ -246,51 +237,37 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
         </div>
       )}
 
+      {/* Xử lý nguồn: giao diện như bước 3 của wizard, chỉ xem */}
       {tab === 'rules' && (
         <div className="space-y-4">
-          {config.sources.map(s => {
-            const ds = findDataset(s.datasetId);
-            const rules = [...(s.rules || [])].sort((a, b) => RULE_KINDS.findIndex(k => k.kind === a.kind) - RULE_KINDS.findIndex(k => k.kind === b.kind));
-            return (
-              <div key={s.datasetId} className={TABLE_WRAP_CLS}>
-                <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center gap-2">
-                  <span className="text-[14px] font-medium text-[#020817]">{ds?.name}</span>
-                  <span className="text-[13px] text-[#64748B]">· {ds?.sourceDb}</span>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse collection-table text-[13px]">
-                    <thead className={TABLE_HEAD_BG}>
-                      <tr className={TABLE_HEAD_ROW_CLS}>
-                        <th className={`${TH} w-[120px]`}>Nhóm</th>
-                        <th className={`${TH} min-w-[260px]`}>Quy tắc</th>
-                        <th className={TH}>Trường áp dụng</th>
-                        <th className={`${TH} min-w-[300px]`}>Chi tiết</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rules.length === 0 && (
-                        <tr><td colSpan={4} className="py-6 text-center text-[13px] text-[#64748B]">Không có quy tắc – dùng dữ liệu thu thập nguyên trạng</td></tr>
-                      )}
-                      {rules.map(r => (
-                        <tr key={r.id} className={ROW}>
-                          <td className={`${TD} whitespace-nowrap`}>{RULE_GROUP_LABEL[ruleGroupOf(r.kind)]}</td>
-                          <td className={`${TD} max-w-[320px]`}><TruncatedText text={RULE_KINDS.find(k => k.kind === r.kind)?.title || ''} /></td>
-                          <td className={`${TD} whitespace-nowrap`}>{r.field}</td>
-                          <td className={`${TD} max-w-[420px]`}><TruncatedText text={describeRule(r)} /></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            );
-          })}
+          <div role="tablist" aria-label="Nguồn dữ liệu" className="flex flex-wrap gap-2">
+            {config.sources.map(s => {
+              const c = countRules(s.rules || []);
+              const total = c.clean + c.standardize + c.transform;
+              const active = ruleSource === s.datasetId;
+              return (
+                <button key={s.datasetId} type="button" role="tab" aria-selected={active} onClick={() => setRuleSource(s.datasetId)}
+                  className={`h-10 px-3 inline-flex items-center gap-2 rounded-lg border text-[13px] font-medium transition-colors ${BTN_FOCUS} ${active ? 'bg-[#EAF3FF] border-[#BFDBFE] text-blue-600' : 'bg-white border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC]'}`}>
+                  {findDataset(s.datasetId)?.name}
+                  <span className={`min-w-6 h-5 px-1.5 rounded-full text-[12px] inline-flex items-center justify-center ${total ? 'bg-blue-600 text-white' : 'bg-[#F1F5F9] text-[#64748B]'}`}>{total}</span>
+                </button>
+              );
+            })}
+          </div>
+          {findDataset(ruleSource) && (
+            <MergeSourceRules
+              dataset={findDataset(ruleSource)!}
+              rules={config.sources.find(s => s.datasetId === ruleSource)?.rules || []}
+              onChange={() => undefined}
+              showErrors={false}
+              readOnly
+            />
+          )}
         </div>
       )}
 
       {tab === 'mapping' && (
         <div className="space-y-3">
-          <p className="text-[13px] text-[#64748B]">Giá trị lấy từ kết quả bước Kết hợp. Theo độ ưu tiên: lấy cột đầu tiên có dữ liệu. Cột không cho phép trống mà kết quả trống thì dòng không được ghi.</p>
           <div className={TABLE_WRAP_CLS}>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse collection-table text-[13px]">
@@ -334,11 +311,9 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
       {tab === 'data' && (
         sample ? (
           <div className="space-y-4">
-            <p className="text-[13px] text-[#64748B]">{sample.note}</p>
             <div className={TABLE_WRAP_CLS}>
               <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between gap-3">
                 <span className="text-[14px] font-medium text-[#020817]">Bảng đích <span>{config.targetTable}</span> – lần chạy gần nhất</span>
-                <span className="text-[12px] text-[#64748B]">Cột DIP_* do hệ thống ghi: căn cứ cập nhật khi nguồn thay đổi</span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse collection-table text-[13px]">
@@ -352,7 +327,7 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                     </tr>
                   </thead>
                   <tbody>
-                    {sample.rows.map((r, i) => (
+                    {dataPageRows.map((r, i) => (
                       <tr key={i} className={ROW}>
                         {sample.columns.map(c => (
                           <td key={c} className={`${TD} whitespace-nowrap ${c.startsWith('DIP_') ? 'bg-[#F8FAFC]' : ''} ${r[c] ? '' : 'text-[#94A3B8]'}`}>{r[c] || '(trống)'}</td>
@@ -362,33 +337,12 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                   </tbody>
                 </table>
               </div>
+              <Pagination className="border-t border-[#E2E8F0]" currentPage={dataPage} totalItems={sample.rows.length} pageSize={dataPageSize}
+                onPageChange={setDataPage} onPageSizeChange={setDataPageSize} />
             </div>
-            {!!sample.unmatched?.length && (
-              <div className={TABLE_WRAP_CLS}>
-                <div className="px-4 py-3 border-b border-[#E2E8F0] text-[14px] font-medium text-[#020817]">Bản ghi nguồn không ghép được / không được chọn ({sample.unmatched.length})</div>
-                <table className="w-full border-collapse collection-table text-[13px]">
-                  <thead className={TABLE_HEAD_BG}>
-                    <tr className={TABLE_HEAD_ROW_CLS}>
-                      <th className={TH}>Nguồn</th>
-                      <th className={TH}>Khóa nguồn</th>
-                      <th className={TH}>Lý do</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sample.unmatched.map(u => (
-                      <tr key={u.key} className={ROW}>
-                        <td className={`${TD} whitespace-nowrap`}>{u.source}</td>
-                        <td className={`${TD} whitespace-nowrap`}>{u.key}</td>
-                        <td className={TD}>{u.reason}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </div>
         ) : (
-          <div className={`${CARD_CLS} text-center text-[13px] text-[#64748B]`}>Bảng đích chưa có dữ liệu của cấu hình này – bấm Chuyển đổi dữ liệu để chạy lần đầu</div>
+          <div className={`${CARD_CLS} text-center text-[13px] text-[#64748B]`}>Bảng đích chưa có dữ liệu của cấu hình này – bấm Thực thi để chạy lần đầu</div>
         )
       )}
 
@@ -396,7 +350,7 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
       {tab === 'history' && (
         <div className="space-y-4">
           <div className="flex items-center gap-1.5">
-            <input aria-label="Tìm kiếm lịch sử chạy" className={SEARCH_INPUT_CLS} placeholder="Tìm kiếm theo mã yêu cầu, loại, người tạo, thời gian"
+            <input aria-label="Tìm kiếm lịch sử chạy" className={SEARCH_INPUT_CLS} placeholder="Tìm kiếm theo loại, người tạo, thời gian, trạng thái"
               value={historyKeyword} onChange={e => setHistoryKeyword(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') runHistory(); }} />
             <button type="button" aria-label="Tìm kiếm" onClick={runHistory} className={SEARCH_BTN_CLS}><Search className="w-5 h-5" /></button>
           </div>
@@ -406,7 +360,6 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                 <thead className={TABLE_HEAD_BG}>
                   <tr className={TABLE_HEAD_ROW_CLS}>
                     <th className={`${TH} !text-center w-12`}>STT</th>
-                    <th className={TH}>Mã yêu cầu</th>
                     <th className={TH}>Loại</th>
                     <th className={TH}>Người tạo</th>
                     <th className={TH}>Thời gian</th>
@@ -417,12 +370,11 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                 </thead>
                 <tbody>
                   {historyPageItems.length === 0 && (
-                    <tr><td colSpan={8} className="py-10 text-center text-[13px] text-[#64748B]">{runs.length ? 'Không tìm thấy kết quả phù hợp' : 'Chưa có lịch sử hoạt động'}</td></tr>
+                    <tr><td colSpan={7} className="py-10 text-center text-[13px] text-[#64748B]">{runs.length ? 'Không tìm thấy kết quả phù hợp' : 'Chưa có lịch sử hoạt động'}</td></tr>
                   )}
                   {historyPageItems.map((r, i) => (
                     <tr key={r.id} className={ROW}>
                       <td className={`${TD} text-center`}>{(historyPage - 1) * historyPageSize + i + 1}</td>
-                      <td className={`${TD} whitespace-nowrap`}>{r.id}</td>
                       <td className={TD}><Badge label={RUN_ACTIVITY_LABEL[r.activity]} variant={RUN_ACTIVITY_VARIANT[r.activity]} /></td>
                       <td className={`${TD} whitespace-nowrap`}>{r.createdBy}</td>
                       <td className={`${TD} whitespace-nowrap`}>{r.createdAt}</td>
@@ -457,17 +409,16 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
               <KV label="Mã yêu cầu"><span>{runDetail.id}</span></KV>
               <KV label="Người tạo">{runDetail.createdBy}</KV>
               <KV label="Cấu hình">{config.name} ({config.code})</KV>
-              <KV label="Thời gian khởi tạo">{runDetail.createdAt}</KV>
-              <KV label="CSDL / Bảng đích">{db?.name} / <span>{config.targetTable}</span></KV>
               <KV label="Thời gian bắt đầu">{runDetail.startedAt}</KV>
-              <KV label="Loại"><Badge label={RUN_ACTIVITY_LABEL[runDetail.activity]} variant={RUN_ACTIVITY_VARIANT[runDetail.activity]} /></KV>
+              <KV label="CSDL / Bảng đích">{db?.name} / <span>{config.targetTable}</span></KV>
               <KV label="Thời gian hoàn thành">{runDetail.endedAt}</KV>
-              <KV label="Trạng thái"><Badge label={RUN_RESULT_LABEL[runDetail.result]} variant={RUN_RESULT_VARIANT[runDetail.result]} /></KV>
+              <KV label="Loại"><Badge label={RUN_ACTIVITY_LABEL[runDetail.activity]} variant={RUN_ACTIVITY_VARIANT[runDetail.activity]} /></KV>
               <KV label="Thời gian xử lý">{runDetail.duration}</KV>
-              <KV label="Mã lỗi"><span className={runDetail.errorCode ? 'text-[#DC2626]' : ''}>{runDetail.errorCode || 'Không có'}</span></KV>
+              <KV label="Trạng thái"><Badge label={RUN_RESULT_LABEL[runDetail.result]} variant={RUN_RESULT_VARIANT[runDetail.result]} /></KV>
               {runDetail.activity === 'clear'
                 ? <KV label="Số bản ghi đã xóa">{fmt(runDetail.clearedRecords || 0)}</KV>
-                : <KV label={hasJoin ? 'Bản ghi không ghép được' : 'Bản ghi trùng'}>{fmt(hasJoin ? sum(runDetail, 'unmatched') : runDetail.duplicates || 0)}</KV>}
+                : <KV label="Bản ghi đã hợp nhất">{fmt(runDetail.merged || 0)}</KV>}
+              <KV label="Mã lỗi"><span className={runDetail.errorCode ? 'text-[#DC2626]' : ''}>{runDetail.errorCode || 'Không có'}</span></KV>
             </div>
             {runDetail.activity !== 'clear' && (
               <div>
@@ -477,20 +428,16 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
                     <thead className={TABLE_HEAD_BG}>
                       <tr className={TABLE_HEAD_ROW_CLS}>
                         <th className={TH}>Nguồn</th>
-                        <th className={`${TH} !text-right`}>Thêm</th>
-                        <th className={`${TH} !text-right`}>Sửa</th>
-                        <th className={`${TH} !text-right`}>Xóa</th>
-                        {hasJoin && <th className={`${TH} !text-right`}>Không ghép được</th>}
+                        <th className={`${TH} !text-right`}>Số bản ghi thu thập</th>
+                        <th className={`${TH} !text-right`}>Số bản ghi đã xử lý</th>
                       </tr>
                     </thead>
                     <tbody>
                       {runDetail.perSource.map(p => (
                         <tr key={p.datasetId} className={ROW}>
                           <td className={`${TD} max-w-[280px]`}><TruncatedText text={`${findDataset(p.datasetId)?.name} · ${findDataset(p.datasetId)?.sourceDb}`} /></td>
-                          <td className={`${TD} text-right tabular-nums`}>{fmt(p.inserted)}</td>
-                          <td className={`${TD} text-right tabular-nums`}>{fmt(p.updated)}</td>
-                          <td className={`${TD} text-right tabular-nums`}>{fmt(p.deleted)}</td>
-                          {hasJoin && <td className={`${TD} text-right tabular-nums`}>{fmt(p.unmatched || 0)}</td>}
+                          <td className={`${TD} text-right tabular-nums`}>{fmt(p.collected)}</td>
+                          <td className={`${TD} text-right tabular-nums`}>{fmt(p.processed)}</td>
                         </tr>
                       ))}
                     </tbody>

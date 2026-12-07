@@ -1,5 +1,128 @@
 # Nhật ký cập nhật hệ thống (Changelog)
 
+## Hợp nhất dữ liệu — bước ⑤ Khi trùng khóa chính chỉ còn 2 cách xử lý (Ngày thực hiện: 07/12/2026) — 282
+
+**Nội dung (PM yêu cầu):**
+- Ô *Cách xử lý* (khối *Khi trùng khóa chính*) chỉ còn **Giữ dòng cũ** / **Cập nhật theo dòng mới nhất**; bỏ *Ưu tiên theo nguồn* (kèm khối sắp *Thứ tự ưu tiên nguồn*) và *Báo lỗi, không ghi*.
+- Màn Chi tiết bỏ phần hiển thị thứ tự nguồn. Dữ liệu mẫu HN_KHAI_SINH đổi sang *Cập nhật theo dòng mới nhất* (căn cứ Gộp.NGAY_DANG_KY); cấu hình mẫu bổ sung mặc định *Giữ dòng cũ*.
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (`DuplicateRule` = keep_old | latest), `DataMergeWizard.tsx`, `DataMergeDetail.tsx`; `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (bảng luật trùng khóa).
+
+**Kiểm tra:** tsc không lỗi.
+
+---
+
+## Hợp nhất dữ liệu — bước ④ Union: gộp điều kiện lọc thành 1 bảng có cột "Áp dụng cho" (Ngày thực hiện: 07/12/2026) — 281
+
+**Nội dung (PM yêu cầu – tối ưu cho dễ hiểu, dễ thao tác):**
+- Bỏ 2 khu vực *Điều kiện lọc từng bảng (WHERE trước khi gộp)* (mỗi bảng nguồn 1 khung + 1 nút) và *Điều kiện lọc sau khi gộp (WHERE)*. Thay bằng **1 bảng *Điều kiện lọc (WHERE)*** với cột đầu **Áp dụng cho**:
+  - *Kết quả sau khi gộp* (mặc định khi thêm): lọc trên kết quả gộp, ô Cột hiện các cột `Gộp.*`.
+  - *Tên bảng nguồn*: chỉ lọc bảng đó (trước khi gộp), ô Cột hiện các cột của bảng đó.
+- Đổi *Áp dụng cho* → ô Cột tự xóa để chọn lại. Chỉ còn 1 nút *Thêm điều kiện lọc*; chưa có điều kiện thì chỉ hiện nút. Khối *Câu lệnh tương ứng* tự đặt điều kiện vào câu SELECT con hoặc WHERE ngoài.
+- Dữ liệu lưu (`sourceFilters`, `filters`) và câu lệnh chạy không đổi; Join giữ nguyên.
+
+**File sửa:** `processing/merge/DataMergeWizard.tsx` (`renderUnionWhere`, bỏ `setSourceFilters`); `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (5.1).
+
+**Kiểm tra:** tsc không lỗi; HN_KHAI_SINH (đã xóa dữ liệu trên prototype) → bước ④: bảng lọc 2 dòng (Khai sinh (hệ thống tỉnh) · MA_DINH_DANH Không rỗng; Kết quả sau khi gộp · Gộp.NGAY_DANG_KY ≥ 01/01/2016); đổi dòng 2 sang *Khai sinh* → ô Cột trống chờ chọn lại, câu lệnh bỏ `WHERE t.NGAY_DANG_KY…` ngoài.
+
+---
+
+## Hợp nhất dữ liệu — bước ⑤ Tạo bảng mới theo câu SELECT, người dùng tự chọn khóa chính (Ngày thực hiện: 07/12/2026) — 280
+
+**Nội dung (PM yêu cầu):**
+- Chọn **Tạo bảng mới** → hệ thống dựng bảng có **cấu trúc giống câu SELECT ở bước ④**: mỗi cột kết quả = 1 cột đích (tên, kiểu theo cột nguồn), **Cách lấy mặc định Theo cột**, giá trị nguồn ánh xạ sẵn. Bỏ cột `ID` tự động và bỏ gộp cột trùng tên thành *Theo độ ưu tiên*; tên trùng thêm hậu tố `_2`, `_3`…
+- **Chưa chọn khóa chính** – người dùng tự chọn. Chưa chọn mà bấm **Lưu nháp** hoặc **Tiếp theo** → cảnh báo *Vui lòng chọn 1 cột làm khóa chính cho bảng mới* (Lưu nháp: thông báo góc màn hình và quay về bước ⑤). Chọn khóa thì lỗi tự ẩn.
+- Cột được chọn làm khóa chính lấy giá trị **Theo cột** nguồn đang ánh xạ của nó; đổi khóa sang cột khác thì cột cũ được trả lại ánh xạ.
+- Sửa lỗi: chuyển *Chọn bảng có sẵn* → *Tạo bảng mới* khi đã có cột thì các cột hiện *-- Không ánh xạ --*; nay luôn dựng lại theo kết quả kết hợp.
+
+**File sửa:** `processing/merge/DataMergeWizard.tsx` (`suggestTable`, `changeTableMode`, `setNewCol`, `validate`, `save`); `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (bước ⑤, 5.x ánh xạ tự động).
+
+**Kiểm tra:** tsc không lỗi; chỉnh sửa HN_NHAN_CHA_ME_CON → bước ⑤ → Chọn bảng có sẵn → Tạo bảng mới: 5 cột theo SELECT, đều *Theo cột* có giá trị nguồn, không có khóa; Tiếp theo → báo lỗi; Lưu nháp → cảnh báo; chọn SO_DANG_KY làm khóa → dòng khóa *Theo cột* = Nhận cha, mẹ, con.SO_DANG_KY.
+
+---
+
+## Hợp nhất dữ liệu — bỏ các dòng chú thích không cần thiết, sửa dữ liệu mẫu khai sinh (Ngày thực hiện: 07/12/2026) — 279
+
+**Nội dung (PM yêu cầu):**
+- **Chi tiết:** tab Dữ liệu đích bỏ đoạn mô tả cách hợp nhất phía trên bảng và dòng *Cột DIP_\* do hệ thống ghi…*; tab Ánh xạ bỏ đoạn giải thích *Giá trị lấy từ kết quả bước Kết hợp…*.
+- **Wizard:** bỏ chú thích ở bước ③ (*Hợp nhất lấy dữ liệu thu thập gốc…*), dòng gợi ý dưới điều kiện ghép Join, đoạn giải thích ở bước ⑤ (*Hệ thống tạo cột và ánh xạ sẵn… / Theo độ ưu tiên…*), dòng *+ N cột hệ thống tự ghi*, đoạn giải thích luật trùng khóa, chú thích lịch chạy ở bước ⑥. Giữ dòng *Chọn tối thiểu 2 bảng* ở bước ② (là điều kiện bắt buộc).
+- **Dữ liệu mẫu HN_KHAI_SINH:** ngày đăng ký khai sinh luôn sau ngày sinh 5–25 ngày; CCCD khớp giới tính và năm sinh; nơi sinh theo tỉnh của CCCD.
+
+**File sửa:** `processing/merge/DataMergeDetail.tsx`, `DataMergeWizard.tsx` (bỏ import `Info`, `TECH_COLUMNS` không còn dùng), `mockDataMerge.ts`.
+
+**Kiểm tra:** tsc không lỗi; chi tiết HN_KHAI_SINH → Dữ liệu đích: bảng hiện ngay dưới tab, không còn đoạn mô tả; dòng 048221002171 sinh 01/09/2021.
+
+---
+
+## Hợp nhất dữ liệu — chỉnh Lịch sử chạy và popup Xem chi tiết lịch sử hoạt động (Ngày thực hiện: 07/12/2026) — 278
+
+**Nội dung (PM yêu cầu):**
+- **Bảng Lịch sử chạy:** bỏ cột *Mã yêu cầu* (ô tìm kiếm không tìm theo mã nữa). *Loại* chỉ còn **Chuyển đổi dữ liệu / Xóa dữ liệu** (bỏ *Cập nhật dữ liệu*, vì đã gộp thành nút Thực thi). *Trạng thái* theo trạng thái xử lý: **Thành công / Thất bại / Bỏ qua** (bỏ *Thành công một phần*, *Lỗi* → *Thất bại*; *Bỏ qua* = đến lịch nhưng không thực hiện).
+- **Popup Xem chi tiết lịch sử hoạt động:** bỏ *Thời gian khởi tạo*, *Bản ghi không ghép được / Bản ghi trùng*; giữ *Loại*; thêm **Bản ghi đã hợp nhất** (dùng chung cho Join và Union; lần Xóa dữ liệu vẫn hiện *Số bản ghi đã xóa*).
+- **Bảng Số bản ghi theo nguồn:** Nguồn · **Số bản ghi thu thập** · **Số bản ghi đã xử lý** (sau quy tắc Xử lý nguồn), bỏ Thêm / Sửa / Xóa / Không ghép được.
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (`RunActivity` convert/clear, `RunResult` success/failed/skipped, `perSource` collected/processed, `merged`; dữ liệu lịch sử), `DataMergeDetail.tsx`, `DataMergePage.tsx` (Thực thi ghi lịch sử dạng mới); `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (4.4, quy trình chạy, 7.x, 8).
+
+**Kiểm tra:** tsc không lỗi; chi tiết HN_CONG_DAN → Lịch sử chạy: không còn cột Mã yêu cầu, có lần *Bỏ qua*; popup lần 3096: Loại *Chuyển đổi dữ liệu*, Trạng thái *Thành công*, Bản ghi đã hợp nhất 12.436, bảng nguồn 3 cột thu thập / đã xử lý.
+
+---
+
+## Hợp nhất dữ liệu — bổ sung dữ liệu mẫu, phân trang Dữ liệu đích, sửa khoảng trống cột danh sách (Ngày thực hiện: 07/12/2026) — 277
+
+**Nội dung (PM yêu cầu):**
+- **Danh sách cấu hình:** từ 4 lên **17 cấu hình** (đủ 2 trang), phủ đủ trạng thái dịch vụ (Hoạt động 10 · Ngưng hoạt động 4 · Bản nháp 3) và trạng thái dữ liệu (Cập nhật thành công · Lỗi cập nhật · Đang xử lý · Rỗng), cả Join và Union, 3 CSDL đích. Bổ sung 12 bảng nguồn (Nhận cha mẹ con, Thay đổi hộ tịch, Kết hôn cấp tỉnh, Phiếu LLTP, Án tích, Hợp đồng công chứng, Thi hành án dân sự, Hộ gia đình, Tạm trú tạm vắng, Hưởng lương hưu, Doanh nghiệp, Đất đai) với đủ trạng thái dữ liệu, dùng được ở popup Thêm bảng bước ②.
+- **Dữ liệu xử lý:** cấu hình mới có quy tắc xử lý nguồn (định dạng CCCD, viết hoa, loại trùng, kiểm tra giá trị, thay thế…), điều kiện lọc từng bảng / sau khi gộp, ORDER BY. Lịch sử chạy sinh 6–14 lần / cấu hình (Chuyển đổi lần đầu, Cập nhật theo lịch, có Thành công một phần / Lỗi), khớp lần chạy gần nhất, sắp xếp mới nhất lên đầu.
+- **Dữ liệu đích:** sinh 28–62 dòng / cấu hình (họ tên, CCCD 12 số, ngày, địa chỉ theo 10 tỉnh… không trùng nhau); 2 mẫu viết sẵn HN_KHAI_SINH (46 dòng), HN_CONG_DAN (52 dòng). Bảng Dữ liệu đích có **phân trang** như tab Lịch sử chạy.
+- **Sửa lỗi giao diện danh sách:** ô Tên / Mã cấu hình và Nguồn hình thành dữ liệu bị khóa bề rộng cố định (170px / 195px) nên chữ bị rút gọn "…" trong khi cột còn khoảng trống. Nay nội dung lấp đầy bề rộng cột (cột chiếm 19% / 21% bảng), chỉ rút gọn khi thật sự hết chỗ; vẫn không tràn ngang ở 1536px.
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (bảng nguồn, cấu hình mc-5 → mc-17, lịch sử chạy, bộ sinh dữ liệu mẫu), `DataMergeDetail.tsx` (phân trang Dữ liệu đích), `DataMergePage.tsx` (bề rộng cột); `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (4.4).
+
+**Kiểm tra:** tsc không lỗi; danh sách hiện 1-10/17, thẻ 17 · 10 · 4 · 3, cột Tên / Nguồn không còn khoảng trống (1920px), bảng không tràn ở 1536px; chi tiết HN_LY_LICH_TU_PHAP: Dữ liệu đích 1-10/58, Lịch sử chạy có phân trang, mới nhất lên đầu.
+
+---
+
+## Hợp nhất dữ liệu — chỉnh sửa theo file góp ý (trạng thái, popup thêm bảng, Join/Union, ORDER BY, màn chi tiết) (Ngày thực hiện: 07/12/2026) — 276
+
+**Nội dung (PM yêu cầu – file "Chỉnh sửa.docx"):**
+- **Danh sách:** tách cột Trạng thái thành *Trạng thái dịch vụ* (Hoạt động / Ngưng hoạt động / Bản nháp) và *Trạng thái dữ liệu* (Rỗng / Cập nhật thành công / Lỗi cập nhật / Đang xử lý); bỏ hẳn *Cần cấu hình lại* (HN_CHINH_SACH chuyển sang Ngưng hoạt động + Lỗi cập nhật). Menu ⋯ thêm **Ngưng hoạt động / Hoạt động** (hỏi xác nhận, khóa khi Bản nháp); ngưng hoạt động thì khóa Thực thi, lịch biểu không chạy. Thẻ thống kê: Tổng · Đang hoạt động · Ngưng hoạt động · Bản nháp; bộ lọc: CSDL đích · Trạng thái dịch vụ · Trạng thái dữ liệu. Thực thi → Đang xử lý → Cập nhật thành công; Xóa dữ liệu → Rỗng. Thu hẹp cột Tên / Nguồn hình thành để bảng không tràn ở màn 1536px.
+- **Bước ② popup Thêm bảng:** Loại nguồn bỏ *Tất cả loại nguồn* (mặc định Trong ngành); CSDL nguồn gõ tìm được; thêm ô tìm theo tên bảng / dịch vụ thu thập; bỏ cột Bản ghi; *Tình trạng* → *Trạng thái dữ liệu* (cả bảng nguồn ở bước ②).
+- **Bước ④ Join:** bảng điều kiện có cột *Mệnh đề* ở đầu (ON / AND); dòng ON chỉ có toán tử `=` (cố định); cột Điều kiện ghép hiện dạng câu lệnh nhiều dòng (`LEFT JOIN …` / `ON …` / `AND …`). Đổi chỗ: Điều kiện lọc (WHERE) lên trước Cột lấy ra (SELECT).
+- **Bước ④ Union:** thêm **Điều kiện lọc từng bảng** (WHERE riêng mỗi nguồn, trước khi gộp); WHERE chung đổi thành *lọc sau khi gộp*.
+- **ORDER BY** cho cả Join và Union (cột · Tăng dần / Giảm dần) + khối **Câu lệnh tương ứng** (chỉ xem) ở bước ④; bước ⑥ hiện câu lệnh thay cho tóm tắt.
+- **Chi tiết:** Tổng quan bỏ cột Khóa nguồn, Lần chạy gần nhất; điều kiện ghép dạng câu lệnh; điều kiện lọc thay bằng *Câu lệnh tương ứng*; đầu trang thêm nhãn trạng thái dữ liệu. Tab Xử lý nguồn làm giống bước ③ (chọn nguồn → tab Làm sạch / Chuẩn hóa / Biến đổi), chỉ xem. Tab Dữ liệu đích bỏ khối *Bản ghi nguồn không ghép được / không được chọn*.
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (`MergeStatus` active/inactive/draft, `dataStatus`, `sourceFilters`, `orderBy`, `SORT_DIR_LABEL`, hàm sinh câu lệnh `sqlLines` / `sqlJoinLines` / `sqlWhereLines` / `sqlOrderLine`, `mergeActionReasons.toggle`), `DataMergePage.tsx`, `DataMergeWizard.tsx`, `DataMergeDetail.tsx`, `MergeSourceRules.tsx` (`readOnly`); `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (4.2, 4.3, 4.4, 5.1, 7.11, 7.12, 8).
+
+**Kiểm tra:** tsc không lỗi; trên app (1536×864): danh sách 2 cột trạng thái, không tràn ngang; menu ⋯ HN_KHAI_SINH → Ngưng hoạt động → xác nhận → thẻ Ngưng hoạt động = 2; popup Thêm bảng: Loại nguồn chỉ 2 lựa chọn, CSDL nguồn gõ tìm, tìm "kết hôn" ra 1 bảng; bước ④ HN_CHINH_SACH: dòng ON / AND, dòng ON `=` cố định, câu lệnh ghép nhiều dòng; đổi sang Union → lọc từng bảng, câu lệnh `SELECT * FROM (… WHERE … UNION ALL …) t`; chi tiết HN_CONG_DAN: câu lệnh có WHERE + ORDER BY, tab Xử lý nguồn dạng bước ③ chỉ xem, tab Dữ liệu đích không còn khối không ghép được.
+
+---
+
+## Hợp nhất dữ liệu — gộp Chuyển đổi / Cập nhật dữ liệu thành 1 nút Thực thi (Ngày thực hiện: 07/12/2026) — 275
+
+**Nội dung (PM yêu cầu):**
+- Danh sách và màn Chi tiết chỉ còn **1 nút ▶ Thực thi**, bỏ nút ⟳ *Cập nhật dữ liệu* và nút *Chuyển đổi dữ liệu*. Hệ thống tự biết: bảng đích chưa có dữ liệu → chạy toàn bộ; đã có → chạy tăng dần.
+- Nút khóa khi cấu hình là Bản nháp / Cần cấu hình lại (tooltip nêu lý do). Popup *Xác nhận thực thi* (phụ đề nói rõ chạy toàn bộ hay tăng dần), thông báo *Đã khởi tạo yêu cầu thực thi*.
+- Lịch sử chạy vẫn ghi loại *Chuyển đổi* (lần đầu) / *Cập nhật* (tăng dần).
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (`mergeActionReasons.run`), `DataMergePage.tsx`, `DataMergeDetail.tsx`; `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (4.2, 4.4, 7.3, 7.4, 7.12).
+
+**Kiểm tra:** tsc không lỗi; trên app: 4 dòng đều có nút Thực thi (HN_CHINH_SACH, HN_KET_HON khóa), bấm ở HN_KHAI_SINH mở popup *Xác nhận thực thi*.
+
+---
+
+
+## Hợp nhất dữ liệu — danh sách: cột Nguồn hình thành dữ liệu, bỏ cột Kiểu và Dữ liệu đích (Ngày thực hiện: 07/12/2026) — 274
+
+**Nội dung (PM yêu cầu):**
+- Cột **Loại nguồn** đổi thành **Nguồn hình thành dữ liệu**: liệt kê các bảng nguồn dạng `CSDL nguồn - Bảng dữ liệu`, cách nhau bởi `;` (VD: *CSDL Hộ tịch điện tử - Khai sinh; CSDL Hộ tịch cấp tỉnh - Khai sinh (hệ thống tỉnh)*); tối đa 2 dòng, rê chuột hiện tooltip đủ danh sách.
+- Bỏ cột **Kiểu** (JOIN / UNION) và cột **Dữ liệu đích** (số bản ghi + kết quả lần chạy) – các thông tin này xem ở màn Chi tiết. Bộ lọc *Loại nguồn* / *Kiểu hợp nhất* giữ nguyên.
+
+**File sửa:** `processing/merge/DataMergePage.tsx`; `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (4.1, 4.2).
+
+**Kiểm tra:** tsc không lỗi; trên app: danh sách 4 cấu hình hiện cột Nguồn hình thành dữ liệu đúng nguồn, không còn cột Kiểu / Dữ liệu đích.
+
+---
+
 ## Hợp nhất dữ liệu — đồng bộ giao diện với hệ thống (font, bảng, tooltip, ô chỉ xem) (Ngày thực hiện: 03/12/2026) — 273
 
 **Nội dung (PM yêu cầu: font chữ, nút, màu trạng thái, bảng biểu, tooltip phải đồng bộ với hệ thống):**

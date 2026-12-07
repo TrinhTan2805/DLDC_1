@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import {
-  Check, FileText, Database, Table2, KeyRound, ClipboardCheck, Sparkles, AlertTriangle, Info, Rows3, Plus, Trash2, Eraser,
+  Check, FileText, Database, Table2, KeyRound, ClipboardCheck, Sparkles, AlertTriangle, Rows3, Plus, Trash2, Eraser,
   ChevronUp, GitMerge, ArrowUp, X, SquarePen,
 } from 'lucide-react';
 import { BaseModal } from '../../../common/BaseModal';
@@ -14,12 +14,12 @@ import {
 import { initialTargetDatabases } from '../mockTargetDatabases';
 import {
   MergeConfig, MergeTargetColumn, MergeSourceRef, JoinStep, JoinType, CombineType, OnCondition, WhereCondition, UnionColumn, ColumnMapping, ValueMode,
-  JoinOperator, FilterOperator, DuplicateRule, ResultColumn,
+  JoinOperator, FilterOperator, DuplicateRule, ResultColumn, OrderByItem, SortDir,
   mergeSourceDatasets, mergeTargetTables, findDataset, getSourceGroup, typeFamily, countRules, ruleIncomplete, sourceKeyOf,
-  tableColumns, columnsBeforeJoin, resultColumns, allJoinColumns, describeSelect, columnLabel, splitRef, usedSources, describeOn, describeJoinStep, describeWhere, describeMapping,
+  tableColumns, columnsBeforeJoin, resultColumns, allJoinColumns, columnLabel, splitRef, usedSources, describeMapping,
   mappingFilled, isOptionalColumn, isSourceKeyColumn, hasUnionOrFull, operandLabel,
-  RULE_GROUP_LABEL, TECH_COLUMNS, COLLECT_DATA_STATUS_LABEL, COMBINE_TITLE, COMBINE_DESC, JOIN_TYPE_LABEL, JOIN_TYPE_DESC, JOIN_OPERATORS,
-  FILTER_OPERATOR_LABEL, VALUE_MODE_LABEL, DUPLICATE_RULE_LABEL, filterNeedsValue, unionLabel,
+  RULE_GROUP_LABEL, COLLECT_DATA_STATUS_LABEL, COMBINE_TITLE, COMBINE_DESC, JOIN_TYPE_LABEL, JOIN_TYPE_DESC, JOIN_OPERATORS,
+  FILTER_OPERATOR_LABEL, VALUE_MODE_LABEL, DUPLICATE_RULE_LABEL, SORT_DIR_LABEL, filterNeedsValue, unionLabel, sqlJoinLines, sqlLines,
 } from './mockDataMerge';
 import { MergeSourceRules } from './MergeSourceRules';
 
@@ -83,7 +83,8 @@ const joinComplete = (j: JoinStep) => !!j.table && j.conditions.length > 0 && j.
 
 const emptyConfig = (): MergeConfig => ({
   id: '', code: '', name: '', description: '', status: 'draft', targetDbId: '', targetTable: '',
-  sources: [], combineType: 'join', baseTable: '', joins: [], unionAll: true, unionColumns: [], filters: [], selectColumns: [],
+  dataStatus: 'EMPTY',
+  sources: [], combineType: 'join', baseTable: '', joins: [], unionAll: true, unionColumns: [], filters: [], sourceFilters: {}, orderBy: [], selectColumns: [],
   mappings: {}, targetKey: { mode: 'auto', column: '' },
   duplicateRule: 'keep_old', duplicateTimeColumn: '', sourcePriority: [], dataCount: 0,
   schedule: 'Thủ công', createdBy: 'Nguyễn Văn A', createdAt: '',
@@ -122,18 +123,15 @@ const refersTo = (ref: string, table: string) => splitRef(ref).operand === table
 const dropConditionsOf = (j: JoinStep, table: string): JoinStep =>
   ({ ...j, conditions: j.conditions.filter(x => !refersTo(x.left, table) && !(x.rightKind === 'column' && refersTo(x.right, table))) });
 
-// Bảng mới gợi ý từ kết quả kết hợp: cột ID tự động làm khóa + mỗi tên cột 1 lần, ánh xạ sẵn (trùng tên → theo độ ưu tiên)
+// Bảng mới tạo theo kết quả kết hợp (câu SELECT ở bước ④): mỗi cột kết quả = 1 cột đích, Cách lấy = Theo cột.
+// Chưa có khóa chính – người dùng tự chọn; tên cột trùng thì thêm hậu tố _2, _3…
 const suggestTable = (c: MergeConfig) => {
-  const cols: MergeTargetColumn[] = [{ name: 'ID', type: 'NUMBER(18)', isKey: true, nullable: false }];
+  const cols: MergeTargetColumn[] = [];
   const mappings: Record<string, ColumnMapping> = {};
   resultColumns(c).forEach(x => {
-    const name = splitRef(x.ref).field;
-    const same = cols.find(k => isSimilar(k.name, name));
-    if (same) {
-      const m = mappings[same.name];
-      if (m) mappings[same.name] = { ...m, mode: 'priority', columns: [...m.columns, x.ref] };
-      return;
-    }
+    const base = splitRef(x.ref).field;
+    let name = base;
+    for (let n = 2; cols.some(k => k.name.toUpperCase() === name.toUpperCase()); n++) name = `${base}_${n}`;
     cols.push({ name, type: x.type, nullable: true });
     mappings[name] = { mode: 'column', columns: [x.ref], value: '' };
   });
@@ -181,7 +179,8 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
   const [errors, setErrors] = useState<Record<string, string>>({});
   // Bước 2: popup Thêm mới bảng nguồn
   const [addOpen, setAddOpen] = useState(false);
-  const [addGroup, setAddGroup] = useState('');
+  const [addGroup, setAddGroup] = useState('Trong ngành');
+  const [addKeyword, setAddKeyword] = useState('');
   const [addDb, setAddDb] = useState('');
   const [addChecked, setAddChecked] = useState<string[]>([]);
   // Bước 3
@@ -197,7 +196,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
 
   useEffect(() => {
     if (!isOpen) return;
-    const base = initial ? JSON.parse(JSON.stringify(initial)) as MergeConfig : emptyConfig();
+    const base = initial ? { ...emptyConfig(), ...JSON.parse(JSON.stringify(initial)) } as MergeConfig : emptyConfig();
     const isNew = !!initial && !mergeTargetTables.some(t => t.dbId === initial.targetDbId && t.name === initial.targetTable);
     setCfg(base);
     setStep(1);
@@ -248,6 +247,8 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
       joins: isBase ? [] : prev.joins.filter(j => j.table !== id).map(j => dropConditionsOf(j, id)),
       unionColumns: prev.unionColumns.map(u => ({ ...u, refs: Object.fromEntries(Object.entries(u.refs).filter(([k]) => k !== id)) })),
       filters: prev.filters.filter(f => !refersTo(f.field, id)),
+      sourceFilters: Object.fromEntries(Object.entries(prev.sourceFilters).filter(([k]) => k !== id)),
+      orderBy: prev.orderBy.filter(o => !refersTo(o.field, id)),
       selectColumns: prev.selectColumns.filter(r => !refersTo(r, id)),
       mappings,
       targetKey: refersTo(prev.targetKey.column, id) ? { mode: 'auto', column: '' } : prev.targetKey,
@@ -267,9 +268,11 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
     return used.length ? `Đã cấu hình ở bước ${used.join(', ')} – gỡ cấu hình trước khi xóa` : undefined;
   };
   // Popup: Loại nguồn lọc CSDL nguồn; chọn CSDL nguồn thì hiện danh sách bảng
-  const addDbOptions = Array.from(new Set(mergeSourceDatasets.filter(d => !addGroup || d.group === addGroup).map(d => d.sourceDb)));
-  const addTables = addDb ? mergeSourceDatasets.filter(d => d.sourceDb === addDb && (!addGroup || d.group === addGroup)) : [];
-  const openAdd = () => { setAddGroup(''); setAddDb(''); setAddChecked([]); setAddOpen(true); };
+  const addDbOptions = Array.from(new Set(mergeSourceDatasets.filter(d => d.group === addGroup).map(d => d.sourceDb)));
+  // Tìm theo tên bảng hoặc dịch vụ thu thập
+  const addTables = addDb ? mergeSourceDatasets.filter(d => d.sourceDb === addDb && d.group === addGroup
+    && (!addKeyword.trim() || normalizeSearch(`${d.name} ${d.serviceName}`).includes(normalizeSearch(addKeyword)))) : [];
+  const openAdd = () => { setAddGroup('Trong ngành'); setAddDb(''); setAddKeyword(''); setAddChecked([]); setAddOpen(true); };
   const addSelected = () => {
     const ids = addChecked.filter(id => !selectedIds.includes(id));
     if (!ids.length) return;
@@ -284,7 +287,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
   const changeCombineType = (t: CombineType) => {
     if (t === cfg.combineType) return;
     const apply = () => setCfg(prev => ensureCombine({
-      ...prev, combineType: t, baseTable: '', joins: [], unionColumns: [], filters: [], selectColumns: [],
+      ...prev, combineType: t, baseTable: '', joins: [], unionColumns: [], filters: [], sourceFilters: {}, orderBy: [], selectColumns: [],
       mappings: {}, targetKey: { mode: 'auto', column: '' }, duplicateTimeColumn: '',
       ...(tableMode === 'new' ? { newTableColumns: [] } : {}),
     }));
@@ -295,7 +298,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
   };
   const changeBase = (id: string) => {
     if (id === cfg.baseTable) return;
-    const apply = () => setCfg(prev => ensureCombine({ ...prev, baseTable: id, joins: [], filters: [], selectColumns: [] }));
+    const apply = () => setCfg(prev => ensureCombine({ ...prev, baseTable: id, joins: [], filters: [], orderBy: [], selectColumns: [] }));
     if (cfg.joins.some(j => j.conditions.some(conditionFilled))) ask('Đổi bảng chính', 'Điều kiện ghép đã nhập sẽ bị xóa. Bạn có muốn tiếp tục?', 'Đổi bảng', apply);
     else apply();
   };
@@ -303,11 +306,11 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
     setCfg(prev => ({ ...prev, joins: prev.joins.map((j, k) => (k === i ? { ...j, ...patch } : j)) }));
   const changeJoinTable = (i: number, table: string) => setCfg(prev => {
     const old = prev.joins[i].table;
-    return { ...prev, selectColumns: prev.selectColumns.filter(r => !refersTo(r, old)), joins: prev.joins.map((j, k) => (k === i ? { ...j, table, conditions: [emptyOn(), ...j.conditions.slice(1).filter(x => !refersTo(x.left, old))] } : k > i ? dropConditionsOf(j, old) : j)) };
+    return { ...prev, selectColumns: prev.selectColumns.filter(r => !refersTo(r, old)), filters: prev.filters.filter(f => !refersTo(f.field, old)), orderBy: prev.orderBy.filter(o => !refersTo(o.field, old)), joins: prev.joins.map((j, k) => (k === i ? { ...j, table, conditions: [emptyOn(), ...j.conditions.slice(1).filter(x => !refersTo(x.left, old))] } : k > i ? dropConditionsOf(j, old) : j)) };
   });
   const removeJoin = (i: number) => setCfg(prev => {
     const old = prev.joins[i].table;
-    return { ...prev, selectColumns: prev.selectColumns.filter(r => !refersTo(r, old)), joins: prev.joins.filter((_, k) => k !== i).map((j, k) => (k >= i ? dropConditionsOf(j, old) : j)) };
+    return { ...prev, selectColumns: prev.selectColumns.filter(r => !refersTo(r, old)), filters: prev.filters.filter(f => !refersTo(f.field, old)), orderBy: prev.orderBy.filter(o => !refersTo(o.field, old)), joins: prev.joins.filter((_, k) => k !== i).map((j, k) => (k >= i ? dropConditionsOf(j, old) : j)) };
   });
   // Cột lấy ra (SELECT)
   const allCols = cfg.combineType === 'join' ? allJoinColumns(cfg) : [];
@@ -342,7 +345,147 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
   };
   const setUnionCol = (j: number, patch: Partial<UnionColumn>) =>
     update({ unionColumns: cfg.unionColumns.map((u, k) => (k === j ? { ...u, ...patch } : u)) });
-  const setWhere = (k: number, patch: Partial<WhereCondition>) => update({ filters: cfg.filters.map((f, n) => (n === k ? { ...f, ...patch } : f)) });
+  const orderOptions = cfg.combineType === 'join' ? allCols : resultCols;
+  const setOrder = (k: number, patch: Partial<OrderByItem>) => update({ orderBy: cfg.orderBy.map((o, n) => (n === k ? { ...o, ...patch } : o)) });
+
+  const renderWhere = (list: WhereCondition[], options: ResultColumn[], onChange: (next: WhereCondition[]) => void, name: string) => {
+    const set = (k: number, patch: Partial<WhereCondition>) => onChange(list.map((f, n) => (n === k ? { ...f, ...patch } : f)));
+    return (
+      <>
+        {list.length > 0 && (
+          <div className={`${TABLE_WRAP_CLS} mb-3`}>
+            <table className="w-full border-collapse collection-table text-[13px]">
+              <thead className={TABLE_HEAD_BG}>
+                <tr className={TABLE_HEAD_ROW_CLS}>
+                  <th className={`${TH} w-14 !text-center`}>STT</th>
+                  <th className={TH}>Cột</th>
+                  <th className={`${TH} w-[210px]`}>Điều kiện</th>
+                  <th className={TH}>Giá trị</th>
+                  <th className={`${TH} w-[80px] !text-center`}>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((f, k) => (
+                  <tr key={k} className={EDIT_ROW}>
+                    <td className={`${TD} py-2 leading-10 text-center`}>{k + 1}</td>
+                    <td className={`${TD} py-2`}>
+                      <select aria-label={`Cột lọc ${k + 1} ${name}`} className={INPUT_CLS} value={f.field} onChange={e => set(k, { field: e.target.value })}>
+                        <option value="" disabled hidden>-- Chọn cột --</option>
+                        {options.map(o => <option key={o.ref} value={o.ref}>{o.label} ({o.type})</option>)}
+                      </select>
+                    </td>
+                    <td className={`${TD} py-2`}>
+                      <select aria-label={`Điều kiện lọc ${k + 1} ${name}`} className={INPUT_CLS} value={f.operator}
+                        onChange={e => set(k, { operator: e.target.value as FilterOperator, value: filterNeedsValue(e.target.value as FilterOperator) ? f.value : '' })}>
+                        {(Object.keys(FILTER_OPERATOR_LABEL) as FilterOperator[]).map(o => <option key={o} value={o}>{FILTER_OPERATOR_LABEL[o]}</option>)}
+                      </select>
+                    </td>
+                    <td className={`${TD} py-2`}>
+                      <input aria-label={`Giá trị lọc ${k + 1} ${name}`} className={INPUT_CLS} value={f.value} disabled={!filterNeedsValue(f.operator)}
+                        placeholder={filterNeedsValue(f.operator) ? (f.operator === 'in' ? 'Giá trị 1; Giá trị 2' : 'Nhập giá trị') : ''}
+                        onChange={e => set(k, { value: e.target.value })} />
+                    </td>
+                    <td className={`${TD} py-2 text-center`}>
+                      <div className="h-10 inline-flex items-center">
+                        <RowIconAction label="Xóa điều kiện lọc" onClick={() => onChange(list.filter((_, n) => n !== k))}><Trash2 className="w-4 h-4" /></RowIconAction>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <button type="button" className={`${BTN_OUTLINE} ${list.length ? '' : ''}`} onClick={() => onChange([...list, emptyWhere()])}>
+          <Plus className="w-4 h-4" /> Thêm điều kiện lọc
+        </button>
+      </>
+    );
+  };
+
+  // Union: 1 bảng điều kiện lọc chung, cột "Áp dụng cho" = Kết quả sau khi gộp (WHERE ngoài) hoặc 1 bảng nguồn (WHERE trong câu SELECT con)
+  const RESULT_SCOPE = '__result';
+  const renderUnionWhere = () => {
+    const rows = [
+      ...cfg.sources.flatMap(src => (cfg.sourceFilters[src.datasetId] || []).map((f, idx) => ({ scope: src.datasetId, idx, f }))),
+      ...cfg.filters.map((f, idx) => ({ scope: RESULT_SCOPE, idx, f })),
+    ];
+    const listOf = (c: MergeConfig, scope: string) => (scope === RESULT_SCOPE ? c.filters : c.sourceFilters[scope] || []);
+    const withList = (c: MergeConfig, scope: string, list: WhereCondition[]): MergeConfig =>
+      scope === RESULT_SCOPE ? { ...c, filters: list } : { ...c, sourceFilters: { ...c.sourceFilters, [scope]: list } };
+    const setRow = (scope: string, idx: number, patch: Partial<WhereCondition>) =>
+      setCfg(prev => withList(prev, scope, listOf(prev, scope).map((f, n) => (n === idx ? { ...f, ...patch } : f))));
+    const removeRow = (scope: string, idx: number) => setCfg(prev => withList(prev, scope, listOf(prev, scope).filter((_, n) => n !== idx)));
+    // Đổi phạm vi: chuyển dòng sang danh sách mới, chọn lại cột
+    const moveRow = (scope: string, idx: number, to: string) => setCfg(prev => {
+      const f = listOf(prev, scope)[idx];
+      const removed = withList(prev, scope, listOf(prev, scope).filter((_, n) => n !== idx));
+      return withList(removed, to, [...listOf(removed, to), { ...f, field: '' }]);
+    });
+    const scopeLabel = (scope: string) => (scope === RESULT_SCOPE ? 'Kết quả sau khi gộp' : findDataset(scope)?.name || scope);
+    return (
+      <>
+        {rows.length > 0 && (
+          <div className={`${TABLE_WRAP_CLS} mb-3`}>
+            <table className="w-full border-collapse collection-table text-[13px]">
+              <thead className={TABLE_HEAD_BG}>
+                <tr className={TABLE_HEAD_ROW_CLS}>
+                  <th className={`${TH} w-14 !text-center`}>STT</th>
+                  <th className={`${TH} w-[230px]`}>Áp dụng cho</th>
+                  <th className={TH}>Cột</th>
+                  <th className={`${TH} w-[210px]`}>Điều kiện</th>
+                  <th className={TH}>Giá trị</th>
+                  <th className={`${TH} w-[80px] !text-center`}>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ scope, idx, f }, k) => {
+                  const options = scope === RESULT_SCOPE ? resultCols : tableColumns(scope);
+                  return (
+                    <tr key={`${scope}-${idx}`} className={EDIT_ROW}>
+                      <td className={`${TD} py-2 leading-10 text-center`}>{k + 1}</td>
+                      <td className={`${TD} py-2`}>
+                        <select aria-label={`Áp dụng cho điều kiện ${k + 1}`} className={INPUT_CLS} value={scope}
+                          onChange={e => { if (e.target.value !== scope) moveRow(scope, idx, e.target.value); }}>
+                          <option value={RESULT_SCOPE}>{scopeLabel(RESULT_SCOPE)}</option>
+                          {cfg.sources.map(src => <option key={src.datasetId} value={src.datasetId}>{scopeLabel(src.datasetId)}</option>)}
+                        </select>
+                      </td>
+                      <td className={`${TD} py-2`}>
+                        <select aria-label={`Cột lọc ${k + 1}`} className={INPUT_CLS} value={f.field} onChange={e => setRow(scope, idx, { field: e.target.value })}>
+                          <option value="" disabled hidden>-- Chọn cột --</option>
+                          {options.map(o => <option key={o.ref} value={o.ref}>{o.label} ({o.type})</option>)}
+                        </select>
+                      </td>
+                      <td className={`${TD} py-2`}>
+                        <select aria-label={`Điều kiện lọc ${k + 1}`} className={INPUT_CLS} value={f.operator}
+                          onChange={e => setRow(scope, idx, { operator: e.target.value as FilterOperator, value: filterNeedsValue(e.target.value as FilterOperator) ? f.value : '' })}>
+                          {(Object.keys(FILTER_OPERATOR_LABEL) as FilterOperator[]).map(o => <option key={o} value={o}>{FILTER_OPERATOR_LABEL[o]}</option>)}
+                        </select>
+                      </td>
+                      <td className={`${TD} py-2`}>
+                        <input aria-label={`Giá trị lọc ${k + 1}`} className={INPUT_CLS} value={f.value} disabled={!filterNeedsValue(f.operator)}
+                          placeholder={filterNeedsValue(f.operator) ? (f.operator === 'in' ? 'Giá trị 1; Giá trị 2' : 'Nhập giá trị') : ''}
+                          onChange={e => setRow(scope, idx, { value: e.target.value })} />
+                      </td>
+                      <td className={`${TD} py-2 text-center`}>
+                        <div className="h-10 inline-flex items-center">
+                          <RowIconAction label="Xóa điều kiện lọc" onClick={() => removeRow(scope, idx)}><Trash2 className="w-4 h-4" /></RowIconAction>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <button type="button" className={BTN_OUTLINE} onClick={() => update({ filters: [...cfg.filters, emptyWhere()] })}>
+          <Plus className="w-4 h-4" /> Thêm điều kiện lọc
+        </button>
+      </>
+    );
+  };
 
   // --- Bước 5: bảng đích & ánh xạ ---
   const hasMapping = Object.values(cfg.mappings).some(mappingFilled) || !!cfg.targetKey.column;
@@ -355,7 +498,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
     setTableMode(m);
     setCfg(prev => ({
       ...prev, targetTable: '', ...resetMapping,
-      ...(m === 'new' ? (prev.newTableColumns || []).length ? {} : suggestTable(prev) : {}),
+      ...(m === 'new' ? suggestTable(prev) : {}),
     }));
   });
   const setNewCol = (i: number, patch: Partial<MergeTargetColumn>) => setCfg(prev => {
@@ -368,8 +511,16 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
       mappings[patch.name] = mappings[old.name];
       delete mappings[old.name];
     }
-    if (patch.isKey) delete mappings[next[i].name];
-    return { ...prev, newTableColumns: next, mappings };
+    let targetKey = prev.targetKey;
+    if (patch.isKey) {
+      const oldKey = cols.find(c => c.isKey);
+      if (oldKey && oldKey !== old && prev.targetKey.mode === 'column' && prev.targetKey.column)
+        mappings[oldKey.name] = { mode: 'column', columns: [prev.targetKey.column], value: '' };
+      const ref = mappings[next[i].name]?.columns[0];
+      targetKey = ref ? { mode: 'column', column: ref } : { mode: 'auto', column: '' };
+      delete mappings[next[i].name];
+    }
+    return { ...prev, newTableColumns: next, mappings, targetKey };
   });
   const removeNewCol = (i: number) => setCfg(prev => {
     const cols = prev.newTableColumns || [];
@@ -426,7 +577,15 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
         else if (c.unionColumns.some(u => !Object.values(u.refs).some(Boolean))) e.union = 'Mỗi cột kết quả cần lấy từ ít nhất 1 nguồn';
       }
       if (c.combineType === 'join' && c.joins.length && !c.selectColumns.length) e.select = 'Vui lòng chọn ít nhất 1 cột lấy ra';
-      if (c.filters.some(f => !f.field || (filterNeedsValue(f.operator) && !f.value.trim()))) e.where = 'Điều kiện lọc chưa đủ cột / giá trị';
+      const badWhere = (l: WhereCondition[] = []) => l.some(f => !f.field || (filterNeedsValue(f.operator) && !f.value.trim()));
+      if (badWhere(c.filters)) e.where = 'Điều kiện lọc chưa đủ cột / giá trị';
+      if (c.combineType === 'union') {
+        const bad = c.sources.filter(x => badWhere(c.sourceFilters[x.datasetId]));
+        if (bad.length) e.sourceWhere = `Điều kiện lọc chưa đủ cột / giá trị ở bảng: ${bad.map(x => findDataset(x.datasetId)?.name).join(', ')}`;
+      }
+      const okOrder = new Set((c.combineType === 'join' ? allJoinColumns(c) : resultColumns(c)).map(o => o.ref));
+      if (c.orderBy.some(o => !o.field)) e.order = 'Vui lòng chọn cột sắp xếp';
+      else if (c.orderBy.some(o => !okOrder.has(o.field))) e.order = 'Cột sắp xếp không còn trong kết quả kết hợp';
       const unused = c.sources.filter(x => !usedSources(c).has(x.datasetId));
       if (!e.combine && !e.union && unused.length) e.combine = `Nguồn chưa tham gia kết hợp: ${unused.map(x => findDataset(x.datasetId)?.name).join(', ')}`;
     }
@@ -439,6 +598,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
         if (!cols.length) e.columns = 'Bảng mới cần ít nhất 1 cột';
         else if (cols.some(x => !x.name.trim() || !x.type.trim())) e.columns = 'Vui lòng nhập đủ tên cột và kiểu dữ liệu';
         else if (new Set(cols.map(x => x.name.trim().toUpperCase())).size !== cols.length) e.columns = 'Tên cột bị trùng';
+        else if (!cols.some(x => x.isKey)) e.columns = 'Vui lòng chọn 1 cột làm khóa chính cho bảng mới';
         else if (cols.filter(x => x.isKey).length !== 1) e.columns = 'Bảng cần đúng 1 cột khóa chính';
       } else if (c.targetTable && !targetColumns.some(x => x.isKey)) e.columns = 'Bảng đích chưa có khóa chính, không thể dùng làm đích hợp nhất';
       if (keyCol && c.targetKey.mode === 'column' && !c.targetKey.column) e.key = 'Vui lòng chọn cột làm khóa chính';
@@ -471,6 +631,13 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
   };
   const save = (activate: boolean) => {
     if (!validate(1)) { setStep(1); return; }
+    const newCols = cfg.newTableColumns || [];
+    if (!activate && tableMode === 'new' && newCols.length && !newCols.some(x => x.isKey)) {
+      setStep(5);
+      setErrors({ columns: 'Vui lòng chọn 1 cột làm khóa chính cho bảng mới' });
+      toast.warning('Vui lòng chọn 1 cột làm khóa chính cho bảng mới');
+      return;
+    }
     if (activate) {
       for (let s = 2; s < LAST_STEP; s++) if (!validate(s)) { setStep(s); toast.warning('Cấu hình chưa đầy đủ, chưa thể kích hoạt'); return; }
     }
@@ -482,7 +649,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
   const errorBox = (key: string) => errors[key] && <p className={ERROR_TEXT}>{errors[key]}</p>;
   const ruleDs = findDataset(ruleSource);
   const keyText = cfg.targetKey.mode === 'auto' ? 'Tự động' : columnLabel(cfg, cfg.targetKey.column) || '-';
-  const whereText = describeWhere(cfg);
 
   const footer = (
     <div className="flex items-center justify-between w-full gap-3">
@@ -587,7 +753,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                       <th className={TH}>Hệ thống nguồn</th>
                       <th className={`${TH} min-w-[240px]`}>Dịch vụ thu thập</th>
                       <th className={TH}>Thu thập gần nhất</th>
-                      <th className={TH}>Tình trạng</th>
+                      <th className={TH}>Trạng thái dữ liệu</th>
                       <th className={`${TH} w-[80px] !text-center`}>Thao tác</th>
                     </tr>
                   </thead>
@@ -630,10 +796,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
         {/* ③ Xử lý nguồn */}
         {step === 3 && (
           <div className="space-y-4">
-            <p className={`flex items-start gap-2 ${HINT}`}>
-              <Info className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>Hợp nhất lấy <strong className="text-[#020817] font-medium">dữ liệu thu thập gốc</strong> của từng nguồn và xử lý theo quy tắc khai báo tại đây, trước khi kết hợp.</span>
-            </p>
             <div role="tablist" aria-label="Nguồn cần xử lý" className="flex items-center gap-2 flex-wrap">
               {cfg.sources.map(s => {
                 const c = countRules(s.rules);
@@ -713,7 +875,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                           const before = columnsBeforeJoin(cfg, i);
                           const own = j.table ? tableColumns(j.table) : [];
                           const typeOf = (ref: string) => [...before, ...own].find(c => c.ref === ref)?.type;
-                          const summary = describeOn({ ...j, conditions: j.conditions.filter(conditionFilled) });
+                          const hasCond = j.conditions.some(conditionFilled);
                           return (
                             <Fragment key={j.id}>
                               <tr className={`${EDIT_ROW} ${open ? '!border-b-0' : ''}`}>
@@ -731,7 +893,10 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                                 </td>
                                 <td className={`${TD} py-2 max-w-0`}>
                                   <div className="min-h-10 flex items-center">
-                                    {summary ? <TruncatedText text={summary} /> : <span className="text-[#D97706]">Chưa có điều kiện ghép</span>}
+                                    {/* Câu lệnh: LEFT JOIN Bảng / ON a = b / AND c = 1 */}
+                                    {hasCond
+                                      ? <div className="py-1 whitespace-pre-wrap break-words leading-5">{sqlJoinLines(j).join('\n')}</div>
+                                      : <span className="text-[#D97706]">Chưa có điều kiện ghép</span>}
                                   </div>
                                   {errorBox(`join-${i}`)}
                                 </td>
@@ -755,8 +920,9 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                                         <thead className={TABLE_HEAD_BG}>
                                           <tr className={TABLE_HEAD_ROW_CLS}>
                                             <th className={`${TH} w-14 !text-center`}>STT</th>
+                                            <th className={`${TH} w-[90px]`}>Mệnh đề</th>
                                             <th className={TH}>Cột</th>
-                                            <th className={`${TH} w-[120px]`}>Điều kiện</th>
+                                            <th className={`${TH} w-[110px]`}>Điều kiện</th>
                                             <th className={TH}>Cột {operandLabel(j.table)} / Giá trị</th>
                                             <th className={`${TH} w-[80px] !text-center`}>Thao tác</th>
                                           </tr>
@@ -771,6 +937,9 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                                               <tr key={k} className={EDIT_ROW}>
                                                 <td className={`${TD} py-2 leading-10 text-center`}>{k + 1}</td>
                                                 <td className={`${TD} py-2`}>
+                                                  <input aria-label={`Mệnh đề ${k + 1} bảng nối ${i + 1}`} className={`${INPUT_CLS} ${VIEW_FIELD_CLS}`} disabled value={isOn ? 'ON' : 'AND'} />
+                                                </td>
+                                                <td className={`${TD} py-2`}>
                                                   <select aria-label={`Cột, điều kiện ${k + 1} bảng nối ${i + 1}`} className={INPUT_CLS} value={c.left} onChange={e => setOn(i, k, { left: e.target.value })}>
                                                     <option value="" disabled hidden>-- Chọn cột --</option>
                                                     {(isOn ? before : [...before, ...own]).map(o => <option key={o.ref} value={o.ref}>{o.label} ({o.type})</option>)}
@@ -778,7 +947,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                                                 </td>
                                                 <td className={`${TD} py-2`}>
                                                   {isOn ? (
-                                                    <input aria-label={`Điều kiện ${k + 1} bảng nối ${i + 1}`} className={`${INPUT_CLS} ${VIEW_FIELD_CLS}`} disabled value="ON" />
+                                                    <input aria-label={`Điều kiện ${k + 1} bảng nối ${i + 1}`} className={`${INPUT_CLS} ${VIEW_FIELD_CLS}`} disabled value="=" />
                                                   ) : (
                                                     <select aria-label={`Điều kiện ${k + 1} bảng nối ${i + 1}`} className={`${INPUT_CLS}`} value={c.operator} onChange={e => setOn(i, k, { operator: e.target.value as JoinOperator })}>
                                                       {JOIN_OPERATORS.map(o => <option key={o} value={o}>{o}</option>)}
@@ -813,7 +982,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                                       <button type="button" className={`${BTN_OUTLINE} !h-8`} onClick={() => setJoin(i, { conditions: [...j.conditions, emptyValueCondition()] })}>
                                         <Plus className="w-4 h-4" /> Thêm điều kiện
                                       </button>
-                                      {j.type !== 'inner' && <p className={HINT}>Điều kiện trên cột của {operandLabel(j.table)} (VD trạng thái = 1) nên đặt ở đây thay vì ở điều kiện lọc.</p>}
                                     </div>
                                   </td>
                                 </tr>
@@ -829,61 +997,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                   </button>
                 </div>
 
-                {/* Cột lấy ra (SELECT): 1 danh sách TenBang.TenCot, mặc định không tick; cột đang dùng ở Ánh xạ thì khóa */}
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-2">
-                    <div className={LABEL_CLS}>
-                      Cột lấy ra (SELECT) <span className={REQUIRED_MARK}>*</span>
-                      <span className="ml-2 font-normal text-[#64748B]">Đã chọn {cfg.selectColumns.length}/{allCols.length} cột</span>
-                    </div>
-                    <input aria-label="Tìm cột lấy ra" className={`${INPUT_CLS} !w-[280px]`} placeholder="Tìm theo Bảng.Cột" value={selectKeyword}
-                      onChange={e => setSelectKeyword(e.target.value)} />
-                  </div>
-                  <div className={TABLE_WRAP_CLS}>
-                    <div className="max-h-[320px] overflow-y-auto custom-scrollbar">
-                      <table className="w-full border-collapse collection-table text-[13px]">
-                        <thead className={`${TABLE_HEAD_BG} sticky top-0 z-[1]`}>
-                          <tr className={TABLE_HEAD_ROW_CLS}>
-                            <th className={`${TH} w-14 !text-center`}>
-                              <input type="checkbox" aria-label="Chọn tất cả cột" className={CHECKBOX} disabled={!visibleCols.length}
-                                checked={visibleCols.length > 0 && visibleCols.every(o => cfg.selectColumns.includes(o.ref))}
-                                ref={el => { if (el) el.indeterminate = visibleCols.some(o => cfg.selectColumns.includes(o.ref)) && !visibleCols.every(o => cfg.selectColumns.includes(o.ref)); }}
-                                onChange={e => toggleAllSelect(e.target.checked)} />
-                            </th>
-                            <th className={TH}>Tên cột</th>
-                            <th className={TH}>Kiểu dữ liệu</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {visibleCols.length === 0 && <tr><td colSpan={3} className="py-6 text-center text-[13px] text-[#64748B]">{allCols.length ? 'Không tìm thấy cột phù hợp' : 'Chọn bảng chính và bảng nối trước'}</td></tr>}
-                          {visibleCols.map(o => {
-                            const checked = cfg.selectColumns.includes(o.ref);
-                            const lockedCol = checked && usedInMapping(o.ref);
-                            const box = (
-                              <input type="checkbox" aria-label={`Chọn cột ${o.label}`} className={CHECKBOX} checked={checked} disabled={lockedCol}
-                                onChange={() => toggleSelect(o.ref)} />
-                            );
-                            return (
-                              <tr key={o.ref} className="h-10 bg-white border-b border-[#E0E0E0] last:border-b-0 hover:bg-[#F8FAFC]">
-                                <td className={`${TD} text-center`}>
-                                  {lockedCol ? (
-                                    <Tooltip>
-                                      <TooltipTrigger asChild><span className="inline-flex">{box}</span></TooltipTrigger>
-                                      <TooltipContent side="right" sideOffset={4} className={TOOLTIP_CLS}>Đang dùng ở Ánh xạ</TooltipContent>
-                                    </Tooltip>
-                                  ) : box}
-                                </td>
-                                <td className={`${TD}`}>{o.label}</td>
-                                <td className={`${TD} text-[#64748B]`}>{o.type}</td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  {errorBox('select')}
-                </div>
               </>
             )}
 
@@ -950,45 +1063,105 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
             )}
             {errorBox('combine')}
 
-            {/* Điều kiện lọc (WHERE) – 1 bộ chung trên kết quả kết hợp */}
+            {/* Điều kiện lọc (WHERE): Join – trên kết quả nối; Union – 1 bảng chung, chọn Áp dụng cho (kết quả sau khi gộp / từng bảng) */}
             <div>
               <div className={`${LABEL_CLS} mb-2`}>Điều kiện lọc (WHERE)</div>
-              {cfg.filters.length > 0 && (
+              {cfg.combineType === 'union'
+                ? renderUnionWhere()
+                : renderWhere(cfg.filters, allCols, list => update({ filters: list }), 'kết quả')}
+              {errorBox('where')}
+              {cfg.combineType === 'union' && errorBox('sourceWhere')}
+            </div>
+
+            {/* Cột lấy ra (SELECT): 1 danh sách TenBang.TenCot, mặc định không tick; cột đang dùng ở Ánh xạ thì khóa */}
+            {cfg.combineType === 'join' && (
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <div className={LABEL_CLS}>
+                    Cột lấy ra (SELECT) <span className={REQUIRED_MARK}>*</span>
+                    <span className="ml-2 font-normal text-[#64748B]">Đã chọn {cfg.selectColumns.length}/{allCols.length} cột</span>
+                  </div>
+                  <input aria-label="Tìm cột lấy ra" className={`${INPUT_CLS} !w-[280px]`} placeholder="Tìm theo Bảng.Cột" value={selectKeyword}
+                    onChange={e => setSelectKeyword(e.target.value)} />
+                </div>
+                <div className={TABLE_WRAP_CLS}>
+                  <div className="max-h-[320px] overflow-y-auto custom-scrollbar">
+                    <table className="w-full border-collapse collection-table text-[13px]">
+                      <thead className={`${TABLE_HEAD_BG} sticky top-0 z-[1]`}>
+                        <tr className={TABLE_HEAD_ROW_CLS}>
+                          <th className={`${TH} w-14 !text-center`}>
+                            <input type="checkbox" aria-label="Chọn tất cả cột" className={CHECKBOX} disabled={!visibleCols.length}
+                              checked={visibleCols.length > 0 && visibleCols.every(o => cfg.selectColumns.includes(o.ref))}
+                              ref={el => { if (el) el.indeterminate = visibleCols.some(o => cfg.selectColumns.includes(o.ref)) && !visibleCols.every(o => cfg.selectColumns.includes(o.ref)); }}
+                              onChange={e => toggleAllSelect(e.target.checked)} />
+                          </th>
+                          <th className={TH}>Tên cột</th>
+                          <th className={TH}>Kiểu dữ liệu</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {visibleCols.length === 0 && <tr><td colSpan={3} className="py-6 text-center text-[13px] text-[#64748B]">{allCols.length ? 'Không tìm thấy cột phù hợp' : 'Chọn bảng chính và bảng nối trước'}</td></tr>}
+                        {visibleCols.map(o => {
+                          const checked = cfg.selectColumns.includes(o.ref);
+                          const lockedCol = checked && usedInMapping(o.ref);
+                          const box = (
+                            <input type="checkbox" aria-label={`Chọn cột ${o.label}`} className={CHECKBOX} checked={checked} disabled={lockedCol}
+                              onChange={() => toggleSelect(o.ref)} />
+                          );
+                          return (
+                            <tr key={o.ref} className="h-10 bg-white border-b border-[#E0E0E0] last:border-b-0 hover:bg-[#F8FAFC]">
+                              <td className={`${TD} text-center`}>
+                                {lockedCol ? (
+                                  <Tooltip>
+                                    <TooltipTrigger asChild><span className="inline-flex">{box}</span></TooltipTrigger>
+                                    <TooltipContent side="right" sideOffset={4} className={TOOLTIP_CLS}>Đang dùng ở Ánh xạ</TooltipContent>
+                                  </Tooltip>
+                                ) : box}
+                              </td>
+                              <td className={`${TD}`}>{o.label}</td>
+                              <td className={`${TD} text-[#64748B]`}>{o.type}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                {errorBox('select')}
+              </div>
+            )}
+
+            {/* Sắp xếp (ORDER BY) */}
+            <div>
+              <div className={`${LABEL_CLS} mb-2`}>Sắp xếp (ORDER BY)</div>
+              {cfg.orderBy.length > 0 && (
                 <div className={`${TABLE_WRAP_CLS} mb-3`}>
                   <table className="w-full border-collapse collection-table text-[13px]">
                     <thead className={TABLE_HEAD_BG}>
                       <tr className={TABLE_HEAD_ROW_CLS}>
                         <th className={`${TH} w-14 !text-center`}>STT</th>
                         <th className={TH}>Cột</th>
-                        <th className={`${TH} w-[210px]`}>Điều kiện</th>
-                        <th className={TH}>Giá trị</th>
+                        <th className={`${TH} w-[220px]`}>Thứ tự</th>
                         <th className={`${TH} w-[80px] !text-center`}>Thao tác</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {cfg.filters.map((f, k) => (
+                      {cfg.orderBy.map((o, k) => (
                         <tr key={k} className={EDIT_ROW}>
                           <td className={`${TD} py-2 leading-10 text-center`}>{k + 1}</td>
                           <td className={`${TD} py-2`}>
-                            <select aria-label={`Cột lọc ${k + 1}`} className={INPUT_CLS} value={f.field} onChange={e => setWhere(k, { field: e.target.value })}>
-                              <option value="" disabled hidden>-- Chọn cột --</option>
-                              {(cfg.combineType === 'join' ? allCols : resultCols).map(o => <option key={o.ref} value={o.ref}>{o.label} ({o.type})</option>)}
-                            </select>
+                            <SearchableSelect value={o.field} onChange={v => setOrder(k, { field: v })} ariaLabel={`Cột sắp xếp ${k + 1}`}
+                              options={orderOptions.filter(c => c.ref === o.field || !cfg.orderBy.some(x => x.field === c.ref)).map(c => ({ value: c.ref, label: `${c.label} (${c.type})` }))}
+                              placeholder="-- Chọn cột --" searchPlaceholder="Tìm theo Bảng.Cột" contentClassName={POPOVER_Z} />
                           </td>
                           <td className={`${TD} py-2`}>
-                            <select aria-label={`Điều kiện lọc ${k + 1}`} className={INPUT_CLS} value={f.operator}
-                              onChange={e => setWhere(k, { operator: e.target.value as FilterOperator, value: filterNeedsValue(e.target.value as FilterOperator) ? f.value : '' })}>
-                              {(Object.keys(FILTER_OPERATOR_LABEL) as FilterOperator[]).map(o => <option key={o} value={o}>{FILTER_OPERATOR_LABEL[o]}</option>)}
+                            <select aria-label={`Thứ tự sắp xếp ${k + 1}`} className={INPUT_CLS} value={o.dir} onChange={e => setOrder(k, { dir: e.target.value as SortDir })}>
+                              {(Object.keys(SORT_DIR_LABEL) as SortDir[]).map(d => <option key={d} value={d}>{SORT_DIR_LABEL[d]}</option>)}
                             </select>
-                          </td>
-                          <td className={`${TD} py-2`}>
-                            <input aria-label={`Giá trị lọc ${k + 1}`} className={INPUT_CLS} value={f.value} disabled={!filterNeedsValue(f.operator)}
-                              placeholder={filterNeedsValue(f.operator) ? (f.operator === 'in' ? 'Giá trị 1; Giá trị 2' : 'Nhập giá trị') : ''}
-                              onChange={e => setWhere(k, { value: e.target.value })} />
                           </td>
                           <td className={`${TD} py-2 text-center`}>
                             <div className="h-10 inline-flex items-center">
-                              <RowIconAction label="Xóa điều kiện lọc" onClick={() => update({ filters: cfg.filters.filter((_, n) => n !== k) })}><Trash2 className="w-4 h-4" /></RowIconAction>
+                              <RowIconAction label="Xóa cột sắp xếp" onClick={() => update({ orderBy: cfg.orderBy.filter((_, n) => n !== k) })}><Trash2 className="w-4 h-4" /></RowIconAction>
                             </div>
                           </td>
                         </tr>
@@ -997,10 +1170,16 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                   </table>
                 </div>
               )}
-              {errorBox('where')}
-              <button type="button" className={BTN_OUTLINE} onClick={() => update({ filters: [...cfg.filters, emptyWhere()] })}>
-                <Plus className="w-4 h-4" /> Thêm điều kiện lọc
+              {errorBox('order')}
+              <button type="button" className={BTN_OUTLINE} disabled={!orderOptions.length} onClick={() => update({ orderBy: [...cfg.orderBy, { field: '', dir: 'asc' }] })}>
+                <Plus className="w-4 h-4" /> Thêm cột sắp xếp
               </button>
+            </div>
+
+            {/* Câu lệnh tương ứng – chỉ xem */}
+            <div>
+              <div className={`${LABEL_CLS} mb-2`}>Câu lệnh tương ứng</div>
+              <pre className="p-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[13px] leading-5 text-[#020817] whitespace-pre-wrap break-words font-[inherit]">{sqlLines(cfg).join('\n')}</pre>
             </div>
           </div>
         )}
@@ -1056,15 +1235,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
             {(tableMode === 'new' || cfg.targetTable) && (
               <>
                 <div className="flex items-start justify-between gap-3">
-                  <p className={`flex items-start gap-2 ${HINT}`}>
-                    <Info className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>
-                      {tableMode === 'new'
-                        ? 'Hệ thống tạo cột và ánh xạ sẵn theo kết quả bước Kết hợp; cột thêm sau thì tự chọn giá trị nguồn. '
-                        : 'Chọn giá trị nguồn cho từng cột từ kết quả bước Kết hợp. '}
-                      <strong className="text-[#020817] font-medium">Theo độ ưu tiên</strong>: lấy cột đầu tiên có dữ liệu. Cột không cho phép trống mà kết quả trống thì dòng đó không được ghi.
-                    </span>
-                  </p>
+                  <span />
                   {tableMode === 'new' && (
                     <button type="button" className={`${BTN_OUTLINE} shrink-0`} onClick={recreateColumns}>
                       <Sparkles className="w-4 h-4" /> Tạo lại cột theo kết quả kết hợp
@@ -1110,7 +1281,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                                   </td>
                                   <td className={`${TD} py-2 text-center leading-10`}>
                                     <input type="radio" name="new-table-key" aria-label={`Khóa chính cột ${i + 1}`} className={CHECKBOX}
-                                      checked={!!t.isKey} onChange={() => setNewCol(i, { isKey: true, nullable: false })} />
+                                      checked={!!t.isKey} onChange={() => { setNewCol(i, { isKey: true, nullable: false }); setErrors(prev => ({ ...prev, columns: '' })); }} />
                                   </td>
                                 </>
                               ) : (
@@ -1190,7 +1361,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                       <Plus className="w-4 h-4" /> Thêm cột
                     </button>
                   ) : <span />}
-                  <p className={`${HINT} text-right`}>+ {TECH_COLUMNS.length} cột hệ thống tự ghi: {TECH_COLUMNS.map(t => t.name).join(', ')}</p>
                 </div>
               </>
             )}
@@ -1217,28 +1387,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                     </div>
                   )}
                 </div>
-                {cfg.duplicateRule === 'source_priority' && (
-                  <div>
-                    <div className={`${LABEL_CLS} mb-2`}>Thứ tự ưu tiên nguồn</div>
-                    <ol className="space-y-2">
-                      {(cfg.sourcePriority.length ? cfg.sourcePriority : selectedIds).filter(id => selectedIds.includes(id)).map((id, i, arr) => (
-                        <li key={id} className="flex items-center gap-3 h-10 px-3 rounded-lg border border-[#E2E8F0] bg-white text-[13px]">
-                          <span className="w-6 h-6 rounded-full bg-[#EAF3FF] text-blue-600 text-[12px] font-semibold flex items-center justify-center">{i + 1}</span>
-                          <span className="flex-1 text-[#020817]">{findDataset(id)?.name} · <span className="text-[#64748B]">{findDataset(id)?.sourceDb}</span></span>
-                          <button type="button" disabled={i === 0} className={`${BTN_OUTLINE} !h-8 !px-3`}
-                            onClick={() => { const a = [...arr]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; update({ sourcePriority: a }); }}>
-                            Lên
-                          </button>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
-                <p className={HINT}>
-                  {cfg.duplicateRule === 'latest' ? 'Dòng có thời gian mới hơn được giữ; cùng thời gian thì xét theo thứ tự nguồn. Dùng thời gian của dữ liệu để chạy lại bao nhiêu lần cũng cùng kết quả.'
-                    : cfg.duplicateRule === 'error' ? 'Các dòng trùng khóa không được ghi và đưa vào danh sách lỗi.'
-                      : 'Dòng không được chọn vẫn lưu ở vùng tạm; khi dòng đang giữ bị xóa ở nguồn, dòng kế tiếp được lấy lên thay.'}
-                </p>
               </div>
             )}
           </div>
@@ -1267,18 +1415,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
             </div>
             <div>
               <h4 className={SECTION_TITLE}>Kết hợp – {cfg.combineType === 'join' ? 'Join' : unionLabel(cfg.unionAll)}</h4>
-              <div className="p-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] leading-6 text-[#020817] break-words">
-                {cfg.combineType === 'join' ? (
-                  <>
-                    <div>{operandLabel(cfg.baseTable)}</div>
-                    {cfg.joins.map(j => <div key={j.id} className="pl-4">{describeJoinStep(j)}</div>)}
-                  </>
-                ) : (
-                  <div>{cfg.sources.map(s => operandLabel(s.datasetId)).join(` ${unionLabel(cfg.unionAll).toUpperCase()} `)} · {cfg.unionColumns.length} cột ghép</div>
-                )}
-                {cfg.combineType === 'join' && <div>SELECT {cfg.selectColumns.length} cột: {describeSelect(cfg) || '-'}</div>}
-                {whereText && <div>WHERE {whereText}</div>}
-              </div>
+              <pre className="p-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[13px] leading-6 text-[#020817] whitespace-pre-wrap break-words font-[inherit]">{sqlLines(cfg).join('\n')}</pre>
             </div>
             <div className="grid grid-cols-2 gap-6">
               <div>
@@ -1333,10 +1470,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                 </div>
               </div>
             </div>
-            <p className={`flex items-start gap-2 ${HINT}`}>
-              <Info className="w-4 h-4 shrink-0 mt-0.5" />
-              Lịch chạy thiết lập bằng nút Thêm lịch biểu ở danh sách hoặc màn chi tiết sau khi lưu (giống màn Xử lý dữ liệu).
-            </p>
           </div>
         )}
       </div>
@@ -1363,23 +1496,30 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
             <div>
               <label className={LABEL_CLS}>Loại nguồn</label>
               <select aria-label="Loại nguồn" className={INPUT_CLS} value={addGroup}
-                onChange={e => { const g = e.target.value; setAddGroup(g); setAddChecked([]); if (addDb && !mergeSourceDatasets.some(d => d.sourceDb === addDb && (!g || d.group === g))) setAddDb(''); }}>
-                <option value="">Tất cả loại nguồn</option>
+                onChange={e => { const g = e.target.value; setAddGroup(g); setAddChecked([]); if (addDb && !mergeSourceDatasets.some(d => d.sourceDb === addDb && d.group === g)) setAddDb(''); }}>
                 <option value="Trong ngành">Trong ngành</option>
                 <option value="Ngoài ngành">Ngoài ngành</option>
               </select>
             </div>
             <div>
               <label className={LABEL_CLS}>CSDL nguồn <span className={REQUIRED_MARK}>*</span></label>
-              <select aria-label="CSDL nguồn" className={INPUT_CLS} value={addDb} onChange={e => { setAddDb(e.target.value); setAddChecked([]); }}>
-                <option value="" disabled hidden>-- Chọn CSDL nguồn --</option>
-                {addDbOptions.map(o => <option key={o} value={o}>{o}</option>)}
-              </select>
+              <SearchableSelect
+                value={addDb}
+                onChange={v => { setAddDb(v); setAddChecked([]); setAddKeyword(''); }}
+                options={addDbOptions.map(o => ({ value: o, label: o }))}
+                ariaLabel="CSDL nguồn"
+                placeholder="-- Chọn CSDL nguồn --"
+                searchPlaceholder="Tìm CSDL nguồn"
+                contentClassName={POPOVER_Z}
+              />
             </div>
           </div>
           {!addDb ? (
             <div className="py-10 text-center text-[13px] text-[#64748B] rounded-2xl border border-dashed border-[#CBD5E1]">Chọn CSDL nguồn để xem danh sách bảng dữ liệu</div>
           ) : (
+            <>
+            <input aria-label="Tìm bảng dữ liệu" className={INPUT_CLS} placeholder="Tìm theo tên bảng dữ liệu, dịch vụ thu thập" value={addKeyword}
+              onChange={e => setAddKeyword(e.target.value)} />
             <div className={TABLE_WRAP_CLS}>
               <div className="max-h-[380px] overflow-y-auto custom-scrollbar">
                 <table className="w-full border-collapse collection-table text-[13px]">
@@ -1388,13 +1528,12 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                       <th className={`${TH} w-12 !text-center`}>Chọn</th>
                       <th className={TH}>Tên bảng dữ liệu</th>
                       <th className={`${TH} min-w-[240px]`}>Dịch vụ thu thập</th>
-                      <th className={`${TH} !text-right`}>Bản ghi</th>
                       <th className={TH}>Thu thập gần nhất</th>
-                      <th className={TH}>Tình trạng</th>
+                      <th className={TH}>Trạng thái dữ liệu</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {addTables.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-[13px] text-[#64748B]">Không có bảng dữ liệu</td></tr>}
+                    {addTables.length === 0 && <tr><td colSpan={5} className="py-8 text-center text-[13px] text-[#64748B]">{addKeyword.trim() ? 'Không tìm thấy bảng phù hợp' : 'Không có bảng dữ liệu'}</td></tr>}
                     {addTables.map(d => {
                       const added = selectedIds.includes(d.id);
                       const noKey = !d.keyFields?.length;
@@ -1420,7 +1559,6 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                             )}
                           </td>
                           <td className={`${TD} max-w-[320px]`}><TruncatedText text={d.serviceName} /></td>
-                          <td className={`${TD} text-right tabular-nums whitespace-nowrap`}>{d.records.toLocaleString('vi-VN')}</td>
                           <td className={`${TD} whitespace-nowrap`}>{d.processedAt || <span className="text-[#64748B]">Chưa có dữ liệu thu thập</span>}</td>
                           <td className={TD}><Badge label={COLLECT_DATA_STATUS_LABEL[d.dataStatus]} /></td>
                         </tr>
@@ -1430,6 +1568,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                 </table>
               </div>
             </div>
+            </>
           )}
         </div>
       </BaseModal>
