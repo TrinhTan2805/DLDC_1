@@ -2,8 +2,8 @@
 // Không sửa mock dùng chung của các màn khác; CSDL đích chỉ đọc từ mockTargetDatabases.
 
 export type SourceGroup = 'Trong ngành' | 'Ngoài ngành';
-// Không có Tạm dừng (giống màn Xử lý dữ liệu): ngừng chạy tự động thì tắt ở Lịch biểu
-export type MergeStatus = 'active' | 'draft' | 'needs_config';
+// Trạng thái dịch vụ: Hoạt động / Ngưng hoạt động (bật tắt ở menu ⋯) / Bản nháp
+export type MergeStatus = 'active' | 'inactive' | 'draft';
 // Mỗi cấu hình chỉ 1 loại kết hợp: Join (nối thông tin) hoặc Union (gộp dòng)
 export type CombineType = 'join' | 'union';
 export type JoinType = 'left' | 'inner' | 'full';
@@ -14,7 +14,7 @@ export type FilterOperator = '=' | '<>' | '>' | '>=' | '<' | '<=' | 'contains' |
 // Cách lấy giá trị cho 1 cột đích
 export type ValueMode = 'column' | 'priority' | 'fixed';
 export type TargetKeyMode = 'auto' | 'column';
-export type DuplicateRule = 'keep_old' | 'latest' | 'source_priority' | 'error';
+export type DuplicateRule = 'keep_old' | 'latest'; // khi trùng khóa chính: Giữ dòng cũ / Cập nhật theo dòng mới nhất
 
 // Trạng thái dữ liệu của dịch vụ thu thập – cùng nhãn với màn Thiết lập thu thập
 export type CollectDataStatus = 'DATA_UPDATED' | 'DATA_UPDATE_FAILED' | 'PROCESSING' | 'EMPTY';
@@ -80,6 +80,13 @@ export interface WhereCondition {
   operator: FilterOperator;
   value: string;
 }
+// Sắp xếp kết quả (ORDER BY)
+export type SortDir = 'asc' | 'desc';
+export interface OrderByItem {
+  field: ColumnRef;
+  dir: SortDir;
+}
+export const SORT_DIR_LABEL: Record<SortDir, string> = { asc: 'Tăng dần (ASC)', desc: 'Giảm dần (DESC)' };
 // Join: mỗi bảng nối thêm vào bảng chính là 1 dòng
 export interface JoinStep {
   id: string;
@@ -125,7 +132,8 @@ export interface MergeConfig {
   code: string;
   name: string;
   description: string;
-  status: MergeStatus;
+  status: MergeStatus; // trạng thái dịch vụ
+  dataStatus: CollectDataStatus; // trạng thái dữ liệu bảng đích của cấu hình
   targetDbId: string;
   targetTable: string;
   newTableColumns?: MergeTargetColumn[]; // cấu trúc bảng tạo mới
@@ -135,7 +143,9 @@ export interface MergeConfig {
   joins: JoinStep[]; // Join: các bảng nối thêm theo thứ tự
   unionAll: boolean; // Union: true = giữ tất cả dòng, false = bỏ dòng trùng hoàn toàn
   unionColumns: UnionColumn[]; // Union: ghép cột
-  filters: WhereCondition[]; // điều kiện lọc chung
+  filters: WhereCondition[]; // điều kiện lọc chung (Union: lọc trên kết quả sau khi gộp)
+  sourceFilters: Record<string, WhereCondition[]>; // Union: điều kiện lọc riêng từng bảng, áp trước khi gộp
+  orderBy: OrderByItem[]; // sắp xếp kết quả (ORDER BY)
   selectColumns: ColumnRef[]; // Join: cột lấy ra (SELECT) – chỉ các cột này sang bước Bảng đích & ánh xạ
   mappings: Record<string, ColumnMapping>; // theo tên cột đích
   // Khóa chính bảng đích: tự động hoặc lấy theo 1 cột kết quả. Căn cứ cập nhật vẫn là khóa từng nguồn (DIP_RefId).
@@ -147,11 +157,13 @@ export interface MergeConfig {
   schedule: string;
   createdBy: string;
   createdAt: string;
-  lastRun?: { at: string; result: 'success' | 'partial' | 'failed' };
+  lastRun?: { at: string; result: RunResult };
 }
 
 // Hoạt động trên dữ liệu bảng đích – cùng bộ nút với màn Xử lý dữ liệu
-export type RunActivity = 'convert' | 'update' | 'clear';
+export type RunActivity = 'convert' | 'clear';
+// Trạng thái xử lý của 1 lần chạy: Bỏ qua = đến lịch nhưng không thực hiện (nguồn không có dữ liệu mới / cấu hình ngưng hoạt động)
+export type RunResult = 'success' | 'failed' | 'skipped';
 
 export interface MergeRunLog {
   id: string; // mã yêu cầu
@@ -161,29 +173,25 @@ export interface MergeRunLog {
   startedAt: string;
   endedAt: string;
   duration: string;
-  result: 'success' | 'partial' | 'failed';
+  result: RunResult;
   errorCode?: string;
   clearedRecords?: number; // Xóa dữ liệu: số bản ghi đã xóa
-  perSource: { datasetId: string; inserted: number; updated: number; deleted: number; unmatched?: number }[];
-  duplicates?: number; // dòng không được chọn do trùng khóa chính
-  rejected?: number; // dòng bị loại do thiếu giá trị bắt buộc
+  // Theo từng nguồn: số bản ghi thu thập (bảng nguồn có lúc chạy) và số bản ghi đã xử lý (sau quy tắc Xử lý nguồn, đưa vào hợp nhất)
+  perSource: { datasetId: string; collected: number; processed: number }[];
+  merged?: number; // số bản ghi đã hợp nhất (kết quả Join / Union ghi vào bảng đích)
   createdBy: string;
 }
 
 export const MERGE_STATUS_LABEL: Record<MergeStatus, string> = {
   active: 'Hoạt động',
+  inactive: 'Ngưng hoạt động',
   draft: 'Bản nháp',
-  needs_config: 'Cần cấu hình lại',
 };
-export const MERGE_STATUS_VARIANT: Record<MergeStatus, string> = { active: 'green', draft: 'slate', needs_config: 'orange' };
-export const RUN_RESULT_LABEL: Record<'success' | 'partial' | 'failed', string> = {
-  success: 'Thành công',
-  partial: 'Thành công một phần',
-  failed: 'Lỗi',
-};
-export const RUN_ACTIVITY_LABEL: Record<RunActivity, string> = { convert: 'Chuyển đổi dữ liệu', update: 'Cập nhật dữ liệu', clear: 'Xóa dữ liệu' };
-export const RUN_ACTIVITY_VARIANT: Record<RunActivity, string> = { convert: 'emerald', update: 'indigo', clear: 'red' };
-export const RUN_RESULT_VARIANT: Record<'success' | 'partial' | 'failed', string> = { success: 'emerald', partial: 'amber', failed: 'red' };
+export const MERGE_STATUS_VARIANT: Record<MergeStatus, string> = { active: 'green', inactive: 'slate', draft: 'slate' };
+export const RUN_RESULT_LABEL: Record<RunResult, string> = { success: 'Thành công', failed: 'Thất bại', skipped: 'Bỏ qua' };
+export const RUN_ACTIVITY_LABEL: Record<RunActivity, string> = { convert: 'Chuyển đổi dữ liệu', clear: 'Xóa dữ liệu' };
+export const RUN_ACTIVITY_VARIANT: Record<RunActivity, string> = { convert: 'emerald', clear: 'red' };
+export const RUN_RESULT_VARIANT: Record<RunResult, string> = { success: 'emerald', failed: 'red', skipped: 'slate' };
 
 export const COMBINE_LABEL: Record<CombineType, 'JOIN' | 'UNION'> = { join: 'JOIN', union: 'UNION' };
 export const COMBINE_TITLE: Record<CombineType, string> = { join: 'Join – nối thông tin', union: 'Union – gộp dòng' };
@@ -219,8 +227,6 @@ export const VALUE_MODE_LABEL: Record<ValueMode, string> = { column: 'Theo cột
 export const DUPLICATE_RULE_LABEL: Record<DuplicateRule, string> = {
   keep_old: 'Giữ dòng cũ',
   latest: 'Cập nhật theo dòng mới nhất',
-  source_priority: 'Ưu tiên theo nguồn',
-  error: 'Báo lỗi, không ghi',
 };
 
 export const mergeSourceDatasets: MergeSourceDataset[] = [
@@ -331,7 +337,7 @@ export const initialMergeConfigs: MergeConfig[] = [
   {
     id: 'mc-1', code: 'HN_KHAI_SINH', name: 'Hợp nhất hồ sơ khai sinh toàn quốc',
     description: 'Gộp khai sinh từ CSDL Hộ tịch điện tử và hệ thống hộ tịch cấp tỉnh vào một bảng.',
-    status: 'active', targetDbId: '1', targetTable: 'HS_KHAI_SINH',
+    status: 'active', dataStatus: 'DATA_UPDATED', targetDbId: '1', targetTable: 'HS_KHAI_SINH',
     sources: [
       {
         datasetId: ks,
@@ -359,12 +365,14 @@ export const initialMergeConfigs: MergeConfig[] = [
       { name: 'NGAY_DANG_KY', refs: { [ks]: 'NGAY_DANG_KY', [kst]: 'NGAYDANGKY' } },
     ],
     filters: [{ field: colRef(UNION_OPERAND, 'NGAY_DANG_KY'), operator: '>=', value: '01/01/2016' }],
+    sourceFilters: { [kst]: [{ field: colRef(kst, 'MA_DINH_DANH'), operator: 'not_null', value: '' }] },
+    orderBy: [{ field: colRef(UNION_OPERAND, 'NGAY_DANG_KY'), dir: 'desc' }],
     mappings: {
       HO_TEN: col('HO_TEN', UNION_OPERAND), NGAY_SINH: col('NGAY_SINH', UNION_OPERAND), GIOI_TINH: col('GIOI_TINH', UNION_OPERAND), NOI_SINH: col('NOI_SINH', UNION_OPERAND),
       DAN_TOC: col('DAN_TOC', UNION_OPERAND), HO_TEN_CHA: col('HO_TEN_CHA', UNION_OPERAND), HO_TEN_ME: col('HO_TEN_ME', UNION_OPERAND), NGAY_DANG_KY: col('NGAY_DANG_KY', UNION_OPERAND),
     },
     targetKey: { mode: 'column', column: colRef(UNION_OPERAND, 'MA_SO_DINH_DANH') },
-    duplicateRule: 'source_priority', duplicateTimeColumn: '', sourcePriority: [ks, kst],
+    duplicateRule: 'latest', duplicateTimeColumn: colRef(UNION_OPERAND, 'NGAY_DANG_KY'), sourcePriority: [],
     dataCount: 11406,
     schedule: 'Hàng ngày 01:00', createdBy: 'Nguyễn Văn A', createdAt: '20/10/2026 09:15',
     lastRun: { at: '28/10/2026 01:00', result: 'success' },
@@ -372,7 +380,7 @@ export const initialMergeConfigs: MergeConfig[] = [
   {
     id: 'mc-2', code: 'HN_CONG_DAN', name: 'Hợp nhất thông tin công dân',
     description: 'Ghép thông tin công dân với khai sinh và bảo hiểm xã hội theo số CCCD.',
-    status: 'active', targetDbId: '1', targetTable: 'DIP_PERSON',
+    status: 'active', dataStatus: 'DATA_UPDATED', targetDbId: '1', targetTable: 'DIP_PERSON',
     sources: [
       {
         datasetId: cd,
@@ -403,6 +411,7 @@ export const initialMergeConfigs: MergeConfig[] = [
       },
     ],
     filters: [{ field: colRef(cd, 'SO_CCCD'), operator: 'not_null', value: '' }],
+    sourceFilters: {}, orderBy: [{ field: colRef(cd, 'HO_TEN'), dir: 'asc' }],
     mappings: {
       CCCD: col('SO_CCCD', cd),
       HO_TEN: { mode: 'priority', columns: [colRef(cd, 'HO_TEN'), colRef(bh, 'HO_TEN'), colRef(ks, 'HO_TEN')], value: '' },
@@ -414,14 +423,14 @@ export const initialMergeConfigs: MergeConfig[] = [
     duplicateRule: 'keep_old', duplicateTimeColumn: '', sourcePriority: [],
     dataCount: 12450,
     schedule: 'Sau khi nguồn cập nhật', createdBy: 'Trần Thị Bình', createdAt: '22/10/2026 14:40',
-    lastRun: { at: '27/10/2026 15:20', result: 'partial' },
+    lastRun: { at: '27/10/2026 15:20', result: 'success' },
   },
   {
     id: 'mc-3', code: 'HN_CHINH_SACH', name: 'Phân tích dân cư hưởng chính sách',
     description: 'Ghép công dân với dữ liệu người có công phục vụ báo cáo.',
-    status: 'needs_config', targetDbId: '2', targetTable: 'FACT_DAN_CU',
+    status: 'inactive', dataStatus: 'DATA_UPDATE_FAILED', targetDbId: '2', targetTable: 'FACT_DAN_CU',
     sources: [{ datasetId: cd }, { datasetId: ncc }],
-    combineType: 'join', baseTable: cd, unionAll: true, unionColumns: [], filters: [],
+    combineType: 'join', baseTable: cd, unionAll: true, unionColumns: [], filters: [], sourceFilters: {}, orderBy: [],
     selectColumns: [colRef(cd, 'SO_CCCD'), colRef(cd, 'HO_TEN'), colRef(cd, 'NGAY_SINH'), colRef(ncc, 'DIEN_CHINH_SACH')],
     joins: [
       {
@@ -441,9 +450,9 @@ export const initialMergeConfigs: MergeConfig[] = [
   {
     id: 'mc-4', code: 'HN_KET_HON', name: 'Hợp nhất kết hôn (nháp)',
     description: 'Đang cấu hình.',
-    status: 'draft', targetDbId: '1', targetTable: 'HS_KHAI_SINH',
+    status: 'draft', dataStatus: 'EMPTY', targetDbId: '1', targetTable: 'HS_KHAI_SINH',
     sources: [{ datasetId: 'ds-kethon-htdt' }, { datasetId: 'ds-khaitu-htdt' }],
-    combineType: 'join', baseTable: '', joins: [], unionAll: true, unionColumns: [], filters: [], selectColumns: [],
+    combineType: 'join', baseTable: '', joins: [], unionAll: true, unionColumns: [], filters: [], sourceFilters: {}, orderBy: [], selectColumns: [],
     mappings: {},
     targetKey: { mode: 'auto', column: '' },
     duplicateRule: 'keep_old', duplicateTimeColumn: '', sourcePriority: [],
@@ -454,32 +463,26 @@ export const initialMergeConfigs: MergeConfig[] = [
 
 export const mergeRunLogs: MergeRunLog[] = [
   {
-    id: '3105', configId: 'mc-1', activity: 'update', createdAt: '28/10/2026 01:00:00', startedAt: '28/10/2026 01:00:05', endedAt: '28/10/2026 01:01:17', duration: '1 phút 12 giây', result: 'success',
-    perSource: [{ datasetId: ks, inserted: 120, updated: 35, deleted: 4 }, { datasetId: kst, inserted: 48, updated: 6, deleted: 0 }],
-    duplicates: 17, rejected: 2, createdBy: 'Hệ thống (lịch)',
+    id: '3105', configId: 'mc-1', activity: 'convert', createdAt: '28/10/2026 01:00:00', startedAt: '28/10/2026 01:00:05', endedAt: '28/10/2026 01:01:17', duration: '1 phút 12 giây', result: 'success',
+    perSource: [{ datasetId: ks, collected: 8120, processed: 8096 }, { datasetId: kst, collected: 3460, processed: 3431 }], merged: 11315, createdBy: 'Hệ thống (lịch)',
   },
   {
     id: '3088', configId: 'mc-1', activity: 'convert', createdAt: '27/10/2026 01:00:00', startedAt: '27/10/2026 01:00:03', endedAt: '27/10/2026 01:04:43', duration: '4 phút 40 giây', result: 'success',
-    perSource: [{ datasetId: ks, inserted: 8000, updated: 0, deleted: 0 }, { datasetId: kst, inserted: 3406, updated: 0, deleted: 0 }],
-    duplicates: 212, rejected: 9, createdBy: 'Nguyễn Văn A',
+    perSource: [{ datasetId: ks, collected: 8000, processed: 7978 }, { datasetId: kst, collected: 3406, processed: 3380 }], merged: 11146, createdBy: 'Nguyễn Văn A',
   },
   {
     id: '3087', configId: 'mc-1', activity: 'clear', createdAt: '27/10/2026 00:52:10', startedAt: '27/10/2026 00:52:12', endedAt: '27/10/2026 00:52:20', duration: '8 giây', result: 'success',
     perSource: [], clearedRecords: 11380, createdBy: 'Nguyễn Văn A',
   },
   {
-    id: '3096', configId: 'mc-2', activity: 'convert', createdAt: '27/10/2026 15:20:05', startedAt: '27/10/2026 15:20:11', endedAt: '27/10/2026 15:26:13', duration: '6 phút 02 giây', result: 'partial',
-    perSource: [
-      { datasetId: cd, inserted: 12450, updated: 0, deleted: 0 },
-      { datasetId: ks, inserted: 0, updated: 7690, deleted: 0, unmatched: 430 },
-      { datasetId: bh, inserted: 0, updated: 11210, deleted: 0, unmatched: 770 },
-    ],
-    rejected: 14, createdBy: 'Trần Thị Bình',
+    id: '3096', configId: 'mc-2', activity: 'convert', createdAt: '27/10/2026 15:20:05', startedAt: '27/10/2026 15:20:11', endedAt: '27/10/2026 15:26:13', duration: '6 phút 02 giây', result: 'success',
+    perSource: [{ datasetId: cd, collected: 12450, processed: 12436 }, { datasetId: ks, collected: 8120, processed: 8120 }, { datasetId: bh, collected: 11980, processed: 11980 }],
+    merged: 12436, createdBy: 'Trần Thị Bình',
   },
   {
     id: '3071', configId: 'mc-3', activity: 'convert', createdAt: '26/10/2026 02:00:00', startedAt: '26/10/2026 02:00:00', endedAt: '26/10/2026 02:00:12', duration: '12 giây', result: 'failed',
     errorCode: 'MERGE-SRC-404: Nguồn Người có công thay đổi cấu trúc (thiếu cột SO_CCCD)',
-    perSource: [{ datasetId: cd, inserted: 0, updated: 0, deleted: 0 }, { datasetId: ncc, inserted: 0, updated: 0, deleted: 0 }],
+    perSource: [{ datasetId: cd, collected: 12450, processed: 0 }, { datasetId: ncc, collected: 2310, processed: 0 }], merged: 0,
     createdBy: 'Hệ thống (lịch)',
   },
 ];
@@ -492,12 +495,14 @@ export const hasMergeData = (c: MergeConfig) => c.dataCount > 0;
 export const mergeActionReasons = (c: MergeConfig) => {
   const data = hasMergeData(c);
   const notReady = c.status === 'draft' ? 'Chưa hoàn thành cấu hình (bản nháp)'
-    : c.status === 'needs_config' ? 'Nguồn thay đổi cấu trúc, cần cấu hình lại' : undefined;
+    : c.status === 'inactive' ? 'Cấu hình đang ngưng hoạt động' : undefined;
   return {
-    convert: notReady || (data ? 'Đã có dữ liệu – dùng Cập nhật dữ liệu' : undefined),
-    update: notReady || (data ? undefined : 'Chưa có dữ liệu – dùng Chuyển đổi dữ liệu'),
+    // 1 nút Thực thi: chưa có dữ liệu → chạy toàn bộ; đã có → chạy tăng dần theo thay đổi của nguồn
+    run: notReady,
     clear: data ? undefined : 'Chưa có dữ liệu',
     schedule: c.status === 'draft' ? 'Chưa hoàn thành cấu hình (bản nháp)' : undefined,
+    // Bật / tắt hoạt động: chỉ khi không phải bản nháp
+    toggle: c.status === 'draft' ? 'Bản nháp – lưu và kích hoạt cấu hình trước' : undefined,
     remove: data ? 'Đã có dữ liệu – xóa dữ liệu trước khi xóa cấu hình' : undefined,
   };
 };
@@ -510,7 +515,7 @@ export const getSourceGroup = (sources: MergeSourceRef[]): SourceGroup | 'Kết 
 };
 
 // --- Kết quả kết hợp ---
-type CombineHolder = Pick<MergeConfig, 'combineType' | 'baseTable' | 'joins' | 'unionAll' | 'unionColumns' | 'filters' | 'sources' | 'selectColumns'>;
+type CombineHolder = Pick<MergeConfig, 'combineType' | 'baseTable' | 'joins' | 'unionAll' | 'unionColumns' | 'filters' | 'sources' | 'selectColumns'> & Partial<Pick<MergeConfig, 'sourceFilters' | 'orderBy'>>;
 export interface ResultColumn { ref: ColumnRef; label: string; type: string }
 export const operandLabel = (operand: string) => (operand === UNION_OPERAND ? 'Gộp' : findDataset(operand)?.name || '?');
 export const tableColumns = (datasetId: string): ResultColumn[] => {
@@ -568,6 +573,65 @@ export const describeCombine = (c: CombineHolder) => {
     ? `${c.sources.map(s => operandLabel(s.datasetId)).join(` ${unionLabel(c.unionAll).toUpperCase()} `)} · ${c.unionColumns.length} cột ghép`
     : [operandLabel(c.baseTable), ...c.joins.map(describeJoinStep)].join(' ');
   return [head, where && `WHERE ${where}`].filter(Boolean).join(' · ');
+};
+
+// --- Câu lệnh SQL tương ứng (hiển thị ở bước Kết hợp, Xem lại & lưu, màn Chi tiết) ---
+// Cột kết quả Union viết dạng t.COT (bảng gộp đặt tên t)
+export const sqlCol = (ref: ColumnRef) => {
+  const { operand, field } = splitRef(ref);
+  return operand === UNION_OPERAND ? `t.${field}` : columnLabel(null, ref);
+};
+const sqlLiteral = (v: string) => (/^-?\d+(\.\d+)?$/.test(v.trim()) ? v.trim() : `'${v.trim()}'`);
+export const sqlCondition = (f: WhereCondition) => {
+  const col = sqlCol(f.field);
+  if (f.operator === 'is_null') return `${col} IS NULL`;
+  if (f.operator === 'not_null') return `${col} IS NOT NULL`;
+  if (f.operator === 'contains') return `${col} LIKE '%${f.value.trim()}%'`;
+  if (f.operator === 'in') return `${col} IN (${f.value.split(';').map(x => x.trim()).filter(Boolean).map(sqlLiteral).join(', ')})`;
+  return `${col} ${f.operator} ${sqlLiteral(f.value)}`;
+};
+// WHERE a / AND b (mỗi điều kiện 1 dòng)
+export const sqlWhereLines = (filters: WhereCondition[] = []) =>
+  filters.filter(f => f.field).map((f, i) => `${i ? 'AND' : 'WHERE'} ${sqlCondition(f)}`);
+export const sqlOrderLine = (orderBy: OrderByItem[] = []) => {
+  const items = orderBy.filter(o => o.field);
+  return items.length ? `ORDER BY ${items.map(o => `${sqlCol(o.field)} ${o.dir.toUpperCase()}`).join(', ')}` : '';
+};
+// 1 bảng nối: LEFT JOIN Bảng / ON a = b / AND c = 1
+export const sqlJoinLines = (j: JoinStep) => {
+  const conds = j.conditions.filter(x => x.left && (x.rightKind === 'column' ? x.right : x.value.trim()));
+  return [
+    `${JOIN_TYPE_LABEL[j.type].toUpperCase()} ${operandLabel(j.table)}`,
+    ...conds.map((x, k) => `${k ? 'AND' : 'ON'} ${columnLabel(null, x.left)} ${x.operator} ${x.rightKind === 'value' ? sqlLiteral(x.value) : columnLabel(null, x.right)}`),
+  ];
+};
+// Toàn bộ câu lệnh, mỗi mệnh đề 1 dòng
+export const sqlLines = (c: CombineHolder): string[] => {
+  const order = sqlOrderLine(c.orderBy);
+  if (c.combineType === 'union') {
+    const named = c.unionColumns.filter(u => u.name.trim());
+    const parts = c.sources.map(s => {
+      const ds = findDataset(s.datasetId);
+      const cols = named.map(u => (u.refs[s.datasetId] ? `${ds?.name}.${u.refs[s.datasetId]} AS ${u.name}` : `NULL AS ${u.name}`));
+      return [`    SELECT ${cols.join(', ') || '*'}`, `    FROM ${ds?.name}`, ...sqlWhereLines(c.sourceFilters?.[s.datasetId]).map(l => `    ${l}`)];
+    });
+    return [
+      'SELECT *',
+      'FROM (',
+      ...parts.flatMap((p, i) => (i ? [`    ${unionLabel(c.unionAll).toUpperCase()}`, ...p] : p)),
+      ') t',
+      ...sqlWhereLines(c.filters),
+      ...(order ? [order] : []),
+    ];
+  }
+  const select = (c.selectColumns || []).map(r => columnLabel(null, r));
+  return [
+    `SELECT ${select.length ? select.join(', ') : '*'}`,
+    `FROM ${operandLabel(c.baseTable)}`,
+    ...c.joins.filter(j => j.table).flatMap(sqlJoinLines),
+    ...sqlWhereLines(c.filters),
+    ...(order ? [order] : []),
+  ];
 };
 export const describeMapping = (cfg: unknown, m?: ColumnMapping) => {
   if (!m) return '';
@@ -704,31 +768,61 @@ export const MERGE_SAMPLE_DATA: Record<string, MergeSampleData> = {
 };
 
 // Cấu hình đã có dữ liệu nhưng chưa có mẫu viết sẵn (VD vừa tạo và Chuyển đổi trên prototype):
-// sinh vài dòng minh họa theo cột bảng đích, cách lấy khóa chính và nguồn tạo dòng
-const FAKE: { test: RegExp; values: string[] }[] = [
-  { test: /CCCD|DINH_DANH|CMND/, values: ['001090000123', '046185000456', '079200000789', '038195000321', '052301000654'] },
-  { test: /HO_TEN|HOTEN/, values: ['Nguyễn Văn An', 'Trần Thị Bình', 'Lê Minh Châu', 'Phạm Quốc Dũng', 'Võ Thị Hạnh'] },
-  { test: /NGAY/, values: ['12/03/1990', '05/07/1985', '21/01/2000', '30/09/1995', '14/02/2001'] },
-  { test: /GIOI_TINH|GIOITINH/, values: ['1', '2', '2', '1', '2'] },
-  { test: /DIA_CHI|NOI_|QUE_QUAN/, values: ['Hà Nội', 'Thừa Thiên Huế', 'TP. Hồ Chí Minh', 'Thanh Hóa', 'Đà Nẵng'] },
-  { test: /DAN_TOC|DANTOC/, values: ['Kinh', 'Kinh', 'Tày', 'Mường', 'Kinh'] },
-  { test: /BHXH/, values: ['0123456789', '', '7912345678', '', '4801234567'] },
-  { test: /CHINH_SACH/, values: ['Thương binh', 'Bệnh binh', 'Thân nhân liệt sĩ', 'Người có công giúp đỡ cách mạng', 'Thương binh'] },
+// sinh nhiều dòng minh họa (có phân trang) theo cột bảng đích, cách lấy khóa chính và nguồn tạo dòng
+const HO = ['Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Võ', 'Đặng', 'Bùi', 'Đỗ', 'Ngô', 'Dương', 'Lý'];
+const DEM = ['Văn', 'Thị', 'Minh', 'Quốc', 'Thu', 'Gia', 'Bảo', 'Ngọc', 'Hữu', 'Thanh'];
+const TEN = ['An', 'Bình', 'Châu', 'Dũng', 'Hạnh', 'Khang', 'Lan', 'Mai', 'Nam', 'Phúc', 'Quân', 'Thảo', 'Tuấn', 'Vy', 'Yến', 'Hùng', 'Long', 'Trang'];
+const TINH: [string, string][] = [['001', 'Hà Nội'], ['079', 'TP. Hồ Chí Minh'], ['046', 'Thừa Thiên Huế'], ['038', 'Thanh Hóa'], ['048', 'Đà Nẵng'],
+  ['031', 'Hải Phòng'], ['092', 'Cần Thơ'], ['040', 'Nghệ An'], ['052', 'Bình Định'], ['075', 'Đồng Nai']];
+const DUONG = ['Lê Lợi', 'Trần Hưng Đạo', 'Nguyễn Trãi', 'Hai Bà Trưng', 'Lý Thường Kiệt', 'Hùng Vương', 'Phan Chu Trinh', 'Quang Trung'];
+const p2 = (n: number) => String(n).padStart(2, '0');
+const fakeName = (i: number) => `${HO[i % HO.length]} ${DEM[(i * 7) % DEM.length]} ${TEN[(i * 5 + Math.floor(i / 12)) % TEN.length]}`;
+const fakeCccd = (i: number) => `${TINH[i % TINH.length][0]}${i % 2}${p2(60 + ((i * 7) % 40))}${String(100123 + i * 37).padStart(6, '0')}`;
+const fakeDate = (i: number, from = 1960, span = 60) => `${p2(1 + ((i * 7) % 28))}/${p2(1 + ((i * 5) % 12))}/${from + ((i * 13) % span)}`;
+const pick = (list: string[], i: number) => list[i % list.length];
+const FAKE: { test: RegExp; value: (i: number) => string }[] = [
+  { test: /CCCD|DINH_DANH|CMND/, value: fakeCccd },
+  { test: /HO_TEN|HOTEN/, value: fakeName },
+  { test: /NGAY_DANG_KY|NGAY_CAP|NGAY_CONG_CHUNG|NGAY_THU_LY|NGAY_HUONG|NGAY_TUYEN_AN|NGAY_THANH_LAP/, value: i => fakeDate(i, 2016, 10) },
+  { test: /NGAY/, value: i => fakeDate(i) },
+  { test: /GIOI_TINH|GIOITINH/, value: i => (i % 2 ? '2' : '1') },
+  { test: /KCB/, value: i => pick(['BV Bạch Mai', 'BV Nhân dân 115', 'BV Trung ương Huế', 'BV Đa khoa Đà Nẵng', 'BV Chợ Rẫy', 'TTYT quận Cầu Giấy'], i) },
+  { test: /NOI_SINH/, value: i => `BV Đa khoa ${TINH[(i * 3) % TINH.length][1]}` },
+  { test: /DIA_CHI|NOI_|QUE_QUAN/, value: i => `Số ${1 + ((i * 13) % 199)} ${pick(DUONG, i)}, ${TINH[(i * 3) % TINH.length][1]}` },
+  { test: /DAN_TOC|DANTOC/, value: i => pick(['Kinh', 'Kinh', 'Kinh', 'Tày', 'Mường', 'Kinh', 'Thái', 'Kinh', 'Khmer', 'Nùng'], i) },
+  { test: /BHXH/, value: i => (i % 4 === 1 ? '' : String(1234567890 + i * 7919).slice(0, 10)) },
+  { test: /CHINH_SACH/, value: i => pick(['Thương binh', 'Bệnh binh', 'Thân nhân liệt sĩ', 'Người có công giúp đỡ cách mạng'], i) },
+  { test: /MUC_AN/, value: i => pick(['', '12 tháng tù cho hưởng án treo', '', 'Phạt tiền 20.000.000 đồng', '24 tháng tù'], i) },
+  { test: /MUC_|SO_TIEN|LUONG/, value: i => String(1500000 + ((i * 137000) % 9000000)) },
+  { test: /TEN_DN/, value: i => `Công ty TNHH ${pick(['Thương mại', 'Xây dựng', 'Dịch vụ', 'Công nghệ', 'Vận tải'], i)} ${pick(TEN, i * 3)}` },
+  { test: /LOAI_PHIEU/, value: i => (i % 3 ? 'Số 1' : 'Số 2') },
+  { test: /TOI_DANH/, value: i => pick(['', 'Trộm cắp tài sản', '', 'Vi phạm quy định về giao thông', 'Cố ý gây thương tích'], i) },
+  { test: /LOAI_HOP_DONG/, value: i => pick(['Mua bán nhà ở', 'Tặng cho quyền sử dụng đất', 'Ủy quyền', 'Thế chấp tài sản', 'Thuê nhà'], i) },
+  { test: /TO_CHUC/, value: i => `Văn phòng công chứng ${pick(TEN, i)} ${TINH[i % TINH.length][1]}` },
+  { test: /NOI_DUNG/, value: i => pick(['Cải chính họ, chữ đệm, tên', 'Bổ sung thông tin dân tộc', 'Thay đổi quốc tịch', 'Cải chính ngày sinh'], i) },
+  { test: /TRANG_THAI/, value: i => pick(['Đang thi hành', 'Chưa thi hành', 'Đang thi hành'], i) },
+  { test: /^LOAI$/, value: i => (i % 3 ? 'Tạm trú' : 'Tạm vắng') },
+  { test: /SO_THANH_VIEN/, value: i => String(1 + ((i * 3) % 7)) },
+  { test: /DIEN_TICH/, value: i => String(60 + ((i * 47) % 900)) },
 ];
 const fakeValue = (col: MergeTargetColumn, i: number) => {
-  const hit = FAKE.find(f => f.test.test(col.name.toUpperCase()));
-  if (hit) return hit.values[i % hit.values.length];
+  const name = col.name.toUpperCase();
+  const hit = FAKE.find(f => f.test.test(name));
+  if (hit) return hit.value(i);
+  if (/^(SO_|MA_|ID)/.test(name)) return `${name.split('_').map(w => w[0]).join('')}-${String(10001 + i)}`;
   if (/NUMBER|INT|DECIMAL/i.test(col.type)) return String(100 + i);
-  if (/DATE|TIMESTAMP/i.test(col.type)) return FAKE[2].values[i % 5];
+  if (/DATE|TIMESTAMP/i.test(col.type)) return fakeDate(i);
   return `Giá trị ${i + 1}`;
 };
+// Số dòng minh họa: 28–62 tùy cấu hình, không vượt quá số bản ghi thực
+const sampleSize = (cfg: MergeConfig) => Math.min(cfg.dataCount, 28 + ((cfg.id.length * 11 + cfg.code.length * 7) % 35));
 export const buildSampleData = (cfg: MergeConfig, cols: MergeTargetColumn[]): MergeSampleData | undefined => {
   if (!cols.length || !cfg.sources.length) return undefined;
   const names = cols.map(c => c.name);
   const isJoin = cfg.combineType === 'join';
   const columns = [...names, 'DIP_SourceId', 'DIP_RefId', ...(isJoin ? ['DIP_SourceRefs'] : [])];
   const rowSources = isJoin ? [cfg.baseTable || cfg.sources[0].datasetId] : cfg.sources.map(s => s.datasetId);
-  const rows = Array.from({ length: 5 }, (_, i) => {
+  const rows = Array.from({ length: sampleSize(cfg) }, (_, i) => {
     const src = rowSources[i % rowSources.length];
     const ref = cfg.sources.find(s => s.datasetId === src);
     const keyField = (ref && sourceKeyOf(ref)[0]) || 'ID';
@@ -738,8 +832,8 @@ export const buildSampleData = (cfg: MergeConfig, cols: MergeTargetColumn[]): Me
       else row[c.name] = mappingFilled(cfg.mappings[c.name]) ? fakeValue(c, i) : '';
     });
     row.DIP_SourceId = findDataset(src)?.name || src;
-    row.DIP_RefId = `${keyField}=${200 + i}`;
-    if (isJoin) row.DIP_SourceRefs = cfg.joins.map(j => `${findDataset(j.table)?.name}:${i % 3 === 2 ? '–' : `#${300 + i}`}`).join(' · ');
+    row.DIP_RefId = `${keyField}=${row[keyField] || 200 + i}`;
+    if (isJoin) row.DIP_SourceRefs = cfg.joins.map(j => `${findDataset(j.table)?.name}:${i % 4 === 3 ? '–' : `#${300 + i}`}`).join(' · ');
     return row;
   });
   return {
@@ -748,3 +842,326 @@ export const buildSampleData = (cfg: MergeConfig, cols: MergeTargetColumn[]): Me
     rows,
   };
 };
+
+// Bổ sung dòng cho 2 mẫu viết sẵn (mc-1, mc-2) để bảng Dữ liệu đích có nhiều trang
+const vc = (name: string): MergeTargetColumn => ({ name, type: 'VARCHAR2(200)' });
+for (let i = 4; i < 46; i++) {
+  const tinh = i % 3 === 2;
+  const r: Record<string, string> = {};
+  MERGE_SAMPLE_DATA['mc-1'].columns.forEach(c => { r[c] = fakeValue(vc(c), i); });
+  // Trẻ sinh 2017–2024; đăng ký khai sinh sau ngày sinh 5–25 ngày; CCCD: mã tỉnh + giới tính/thế kỷ (2 nam, 3 nữ) + 2 số cuối năm sinh
+  const born = new Date(2017 + (i * 13) % 8, (i * 5) % 12, 1 + (i * 7) % 28);
+  const reg = new Date(born.getFullYear(), born.getMonth(), born.getDate() + 5 + (i * 3) % 21);
+  const vn = (d: Date) => `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()}`;
+  r.NGAY_SINH = vn(born);
+  r.NGAY_DANG_KY = vn(reg);
+  r.MA_SO_DINH_DANH = `${TINH[i % TINH.length][0]}${i % 2 ? 3 : 2}${String(born.getFullYear()).slice(2)}${String(100123 + i * 37).padStart(6, '0')}`;
+  r.NOI_SINH = `BV Đa khoa ${TINH[i % TINH.length][1]}`;
+  r.GIOI_TINH = tinh ? (i % 2 ? 'Nữ' : 'Nam') : (i % 2 ? '2' : '1');
+  if (tinh) { r.HO_TEN = r.HO_TEN.toUpperCase(); r.HO_TEN_CHA = ''; r.HO_TEN_ME = ''; }
+  else { r.HO_TEN_CHA = `${r.HO_TEN.split(' ')[0]} Văn ${pick(TEN, i + 4)}`; r.HO_TEN_ME = fakeName(i + 3).replace(/ \S+ /, ' Thị '); }
+  r.DIP_SourceId = tinh ? 'Khai sinh (hệ thống tỉnh)' : 'Khai sinh';
+  r.DIP_RefId = tinh ? `ID=${500 + i}` : `SO_DANG_KY=KS-${3310 + i}`;
+  MERGE_SAMPLE_DATA['mc-1'].rows.push(r);
+}
+for (let i = 4; i < 52; i++) {
+  const r: Record<string, string> = {};
+  MERGE_SAMPLE_DATA['mc-2'].columns.forEach(c => { r[c] = fakeValue(vc(c), i); });
+  const noBh = i % 4 === 1, noKs = i % 5 === 2;
+  r.ID = String(15 + i);
+  r.DIA_CHI = TINH[(i * 3) % TINH.length][1];
+  if (noBh) { r.MA_SO_BHXH = ''; r.NOI_KCB = ''; }
+  if (noKs) r.NOI_SINH = '';
+  r.DIP_RefId = `Công dân:${r.ID}`;
+  r.DIP_SourceRefs = `BHXH:${noBh ? '–' : `HS-${800 + i}`} · Khai sinh:${noKs ? '–' : `KS-${3310 + i}`}`;
+  MERGE_SAMPLE_DATA['mc-2'].rows.push(r);
+}
+
+// ===================================================================================
+// Dữ liệu mẫu bổ sung (prototype): thêm bảng nguồn, cấu hình phủ đủ trạng thái dịch vụ × trạng thái dữ liệu,
+// lịch sử chạy nhiều lần để danh sách / lịch sử / dữ liệu đích có phân trang.
+// ===================================================================================
+const F = (name: string, type: string): MergeSourceField => ({ name, type });
+mergeSourceDatasets.push(
+  {
+    id: 'ds-nhancmc', name: 'Nhận cha, mẹ, con', sourceDb: 'CSDL Hộ tịch điện tử', group: 'Trong ngành', records: 1240, processedAt: '27/10/2026 14:25',
+    serviceName: 'Thu thập hồ sơ nhận cha, mẹ, con từ Hệ thống hộ tịch điện tử', dataStatus: 'DATA_UPDATED', keyFields: ['SO_DANG_KY'],
+    fields: [F('SO_DANG_KY', 'VARCHAR(20)'), F('SO_DINH_DANH_CON', 'VARCHAR(12)'), F('HO_TEN_CON', 'NVARCHAR(200)'), F('SO_DINH_DANH_CHA_ME', 'VARCHAR(12)'), F('HO_TEN_CHA_ME', 'NVARCHAR(200)'), F('NGAY_DANG_KY', 'DATE')],
+  },
+  {
+    id: 'ds-thaydoiht', name: 'Thay đổi, cải chính hộ tịch', sourceDb: 'CSDL Hộ tịch điện tử', group: 'Trong ngành', records: 860, processedAt: '26/10/2026 23:40',
+    serviceName: 'Thu thập hồ sơ thay đổi, cải chính hộ tịch', dataStatus: 'DATA_UPDATE_FAILED', keyFields: ['SO_DANG_KY'],
+    fields: [F('SO_DANG_KY', 'VARCHAR(20)'), F('SO_DINH_DANH', 'VARCHAR(12)'), F('HO_TEN', 'NVARCHAR(200)'), F('NOI_DUNG_THAY_DOI', 'NVARCHAR(500)'), F('NGAY_DANG_KY', 'DATE')],
+  },
+  {
+    id: 'ds-kethon-tinh', name: 'Kết hôn (hệ thống tỉnh)', sourceDb: 'CSDL Hộ tịch cấp tỉnh', group: 'Trong ngành', records: 1520, processedAt: '28/10/2026 08:10',
+    serviceName: 'Thu thập đăng ký kết hôn từ hệ thống hộ tịch cấp tỉnh', dataStatus: 'PROCESSING', keyFields: ['ID'],
+    fields: [F('ID', 'NUMBER(10)'), F('MA_DINH_DANH_CHONG', 'VARCHAR(12)'), F('MA_DINH_DANH_VO', 'VARCHAR(12)'), F('NGAYDANGKY', 'DATE'), F('NOIDANGKY', 'NVARCHAR(500)')],
+  },
+  {
+    id: 'ds-lltp', name: 'Phiếu lý lịch tư pháp', sourceDb: 'CSDL Lý lịch tư pháp', group: 'Trong ngành', records: 5430, processedAt: '27/10/2026 21:00',
+    serviceName: 'Thu thập phiếu lý lịch tư pháp đã cấp', dataStatus: 'DATA_UPDATED', keyFields: ['SO_PHIEU'],
+    fields: [F('SO_PHIEU', 'VARCHAR(20)'), F('SO_CCCD', 'VARCHAR(12)'), F('HO_TEN', 'NVARCHAR(200)'), F('NGAY_SINH', 'DATE'), F('LOAI_PHIEU', 'VARCHAR(10)'), F('NGAY_CAP', 'DATE'), F('TINH_TRANG_AN_TICH', 'NVARCHAR(200)')],
+  },
+  {
+    id: 'ds-antich', name: 'Án tích', sourceDb: 'CSDL Lý lịch tư pháp', group: 'Trong ngành', records: 2210, processedAt: '27/10/2026 21:05',
+    serviceName: 'Thu thập thông tin án tích', dataStatus: 'DATA_UPDATED', keyFields: ['MA_AN_TICH'],
+    fields: [F('MA_AN_TICH', 'VARCHAR(20)'), F('SO_CCCD', 'VARCHAR(12)'), F('TOI_DANH', 'NVARCHAR(300)'), F('MUC_AN', 'NVARCHAR(200)'), F('NGAY_TUYEN_AN', 'DATE')],
+  },
+  {
+    id: 'ds-congchung', name: 'Hợp đồng công chứng', sourceDb: 'CSDL Công chứng', group: 'Trong ngành', records: 9870, processedAt: '28/10/2026 06:30',
+    serviceName: 'Thu thập hợp đồng, giao dịch đã công chứng', dataStatus: 'DATA_UPDATED', keyFields: ['SO_CONG_CHUNG'],
+    fields: [F('SO_CONG_CHUNG', 'VARCHAR(20)'), F('LOAI_HOP_DONG', 'NVARCHAR(200)'), F('CCCD_BEN_A', 'VARCHAR(12)'), F('CCCD_BEN_B', 'VARCHAR(12)'), F('NGAY_CONG_CHUNG', 'DATE'), F('TO_CHUC_CONG_CHUNG', 'NVARCHAR(300)')],
+  },
+  {
+    id: 'ds-thads', name: 'Vụ việc thi hành án', sourceDb: 'CSDL Thi hành án dân sự', group: 'Trong ngành', records: 4320, processedAt: '25/10/2026 17:45',
+    serviceName: 'Thu thập vụ việc thi hành án dân sự', dataStatus: 'DATA_UPDATE_FAILED', keyFields: ['MA_VU_VIEC'],
+    fields: [F('MA_VU_VIEC', 'VARCHAR(20)'), F('CCCD_NGUOI_PHAI_THI_HANH', 'VARCHAR(12)'), F('HO_TEN', 'NVARCHAR(200)'), F('SO_TIEN_PHAI_THI_HANH', 'NUMBER(15)'), F('TRANG_THAI', 'NVARCHAR(100)'), F('NGAY_THU_LY', 'DATE')],
+  },
+  {
+    id: 'ds-hogd', name: 'Hộ gia đình', sourceDb: 'CSDL Quốc gia về Dân cư', group: 'Ngoài ngành', records: 4100, processedAt: '27/10/2026 15:10',
+    serviceName: 'Thu thập thông tin hộ gia đình', dataStatus: 'DATA_UPDATED', keyFields: ['MA_HO'],
+    fields: [F('MA_HO', 'VARCHAR(20)'), F('SO_CCCD_CHU_HO', 'VARCHAR(12)'), F('DIA_CHI', 'NVARCHAR(500)'), F('SO_THANH_VIEN', 'NUMBER(3)')],
+  },
+  {
+    id: 'ds-cutru', name: 'Tạm trú, tạm vắng', sourceDb: 'CSDL Quốc gia về Dân cư', group: 'Ngoài ngành', records: 2980, processedAt: '26/10/2026 12:00',
+    serviceName: 'Thu thập thông tin tạm trú, tạm vắng', dataStatus: 'DATA_UPDATE_FAILED',
+    fields: [F('SO_CCCD', 'VARCHAR(12)'), F('LOAI', 'NVARCHAR(50)'), F('DIA_CHI_TAM_TRU', 'NVARCHAR(500)'), F('TU_NGAY', 'DATE'), F('DEN_NGAY', 'DATE')],
+  },
+  {
+    id: 'ds-huutri', name: 'Người hưởng lương hưu', sourceDb: 'CSDL Bảo hiểm xã hội', group: 'Ngoài ngành', records: 3020, processedAt: '28/10/2026 07:55',
+    serviceName: 'Thu thập danh sách người hưởng lương hưu', dataStatus: 'PROCESSING', keyFields: ['MA_SO_BHXH'],
+    fields: [F('MA_SO_BHXH', 'VARCHAR(10)'), F('CCCD', 'VARCHAR(12)'), F('HO_TEN', 'NVARCHAR(200)'), F('MUC_LUONG_HUU', 'NUMBER(12)'), F('NGAY_HUONG', 'DATE')],
+  },
+  {
+    id: 'ds-doanhnghiep', name: 'Doanh nghiệp', sourceDb: 'CSDL Đăng ký doanh nghiệp', group: 'Ngoài ngành', records: 7650, processedAt: '27/10/2026 20:20',
+    serviceName: 'Thu thập thông tin đăng ký doanh nghiệp', dataStatus: 'DATA_UPDATED', keyFields: ['MA_SO_DN'],
+    fields: [F('MA_SO_DN', 'VARCHAR(13)'), F('TEN_DN', 'NVARCHAR(300)'), F('CCCD_NGUOI_DAI_DIEN', 'VARCHAR(12)'), F('DIA_CHI_TRU_SO', 'NVARCHAR(500)'), F('NGAY_THANH_LAP', 'DATE'), F('TINH_TRANG', 'NVARCHAR(100)')],
+  },
+  {
+    id: 'ds-datdai', name: 'Giấy chứng nhận quyền sử dụng đất', sourceDb: 'CSDL Đất đai', group: 'Ngoài ngành', records: 0, processedAt: null,
+    serviceName: 'Thu thập giấy chứng nhận quyền sử dụng đất', dataStatus: 'EMPTY', keyFields: ['SO_GCN'],
+    fields: [F('SO_GCN', 'VARCHAR(20)'), F('CCCD_CHU_SU_DUNG', 'VARCHAR(12)'), F('DIA_CHI_THUA_DAT', 'NVARCHAR(500)'), F('DIEN_TICH', 'NUMBER(12)'), F('NGAY_CAP', 'DATE')],
+  },
+);
+
+// Cột bảng đích: [tên, kiểu, cột nguồn, 'key' nếu là khóa chính]
+type ColDef = [string, string, ColumnRef, 'key'?];
+interface ExtraBase {
+  id: string; code: string; name: string; description: string; status: MergeStatus; dataStatus: CollectDataStatus;
+  targetDbId: string; targetTable: string; cols: ColDef[]; filters?: WhereCondition[]; orderBy?: OrderByItem[];
+  rules?: Record<string, SourceRule[]>; dataCount: number; schedule: string; createdBy: string; createdAt: string;
+  lastRun?: MergeConfig['lastRun'];
+}
+const newCols = (cols: ColDef[]): MergeTargetColumn[] => cols.map(([name, type, , key]) => ({ name, type, ...(key ? { isKey: true } : { nullable: true }) }));
+const mapCols = (cols: ColDef[]) => Object.fromEntries(cols.filter(c => !c[3]).map(([name, , ref]) => [name, { mode: 'column' as const, columns: [ref], value: '' }]));
+const keyOf = (cols: ColDef[]) => cols.find(c => c[3]);
+const common = (o: ExtraBase) => ({
+  id: o.id, code: o.code, name: o.name, description: o.description, status: o.status, dataStatus: o.dataStatus,
+  targetDbId: o.targetDbId, targetTable: o.targetTable, newTableColumns: newCols(o.cols), mappings: mapCols(o.cols),
+  targetKey: keyOf(o.cols) ? { mode: 'column' as const, column: keyOf(o.cols)![2] } : { mode: 'auto' as const, column: '' },
+  filters: o.filters || [], orderBy: o.orderBy || [], duplicateRule: 'keep_old' as const, duplicateTimeColumn: '', sourcePriority: [],
+  dataCount: o.dataCount, schedule: o.schedule, createdBy: o.createdBy, createdAt: o.createdAt, lastRun: o.lastRun,
+});
+const mkJoin = (o: ExtraBase & { base: string; joins: { table: string; type?: JoinType; on: [ColumnRef, string]; extra?: [string, string][] }[] }): MergeConfig => ({
+  ...common(o),
+  duplicateRule: 'keep_old',
+  sources: [o.base, ...o.joins.map(j => j.table)].map(id => ({ datasetId: id, rules: o.rules?.[id] })),
+  combineType: 'join', baseTable: o.base, unionAll: true, unionColumns: [], sourceFilters: {},
+  selectColumns: Array.from(new Set(o.cols.map(c => c[2]))),
+  joins: o.joins.map((j, i) => ({
+    id: `j${i + 1}`, type: j.type || 'left', table: j.table, oneToMany: 'latest',
+    conditions: [
+      { left: j.on[0], operator: '=', rightKind: 'column', right: colRef(j.table, j.on[1]), value: '', normalize: 'trim' },
+      ...(j.extra || []).map(([f, v]) => ({ left: colRef(j.table, f), operator: '=' as const, rightKind: 'value' as const, right: '', value: v, normalize: 'none' as const })),
+    ],
+  })),
+});
+const mkUnion = (o: ExtraBase & { tables: string[]; unionCols: UnionColumn[]; sourceFilters?: Record<string, WhereCondition[]> }): MergeConfig => ({
+  ...common(o),
+  sources: o.tables.map(id => ({ datasetId: id, rules: o.rules?.[id] })),
+  combineType: 'union', baseTable: '', joins: [], unionAll: true, unionColumns: o.unionCols, sourceFilters: o.sourceFilters || {}, selectColumns: [],
+});
+const U = (field: string) => colRef(UNION_OPERAND, field);
+const rule = (id: string, kind: SourceRuleKind, field: string, extra: Partial<SourceRule> = {}): SourceRule => ({ id, kind, field, ...extra });
+
+const lltp = 'ds-lltp', at = 'ds-antich', khtinh = 'ds-kethon-tinh', kh = 'ds-kethon-htdt', tdht = 'ds-thaydoiht', ncmc = 'ds-nhancmc';
+const cc = 'ds-congchung', dn = 'ds-doanhnghiep', thads = 'ds-thads', ht = 'ds-huutri', hogd = 'ds-hogd', dd = 'ds-datdai', ctru = 'ds-cutru';
+initialMergeConfigs.push(
+  mkJoin({
+    id: 'mc-5', code: 'HN_LY_LICH_TU_PHAP', name: 'Hợp nhất lý lịch tư pháp và án tích', description: 'Ghép phiếu lý lịch tư pháp với thông tin án tích theo số CCCD.',
+    status: 'active', dataStatus: 'DATA_UPDATED', targetDbId: '1', targetTable: 'HS_LY_LICH_TU_PHAP',
+    base: lltp, joins: [{ table: at, on: [colRef(lltp, 'SO_CCCD'), 'SO_CCCD'] }],
+    cols: [['SO_PHIEU', 'VARCHAR2(20)', colRef(lltp, 'SO_PHIEU'), 'key'], ['CCCD', 'VARCHAR2(12)', colRef(lltp, 'SO_CCCD')], ['HO_TEN', 'NVARCHAR2(200)', colRef(lltp, 'HO_TEN')],
+      ['NGAY_SINH', 'DATE', colRef(lltp, 'NGAY_SINH')], ['LOAI_PHIEU', 'VARCHAR2(10)', colRef(lltp, 'LOAI_PHIEU')], ['TOI_DANH', 'NVARCHAR2(300)', colRef(at, 'TOI_DANH')], ['MUC_AN', 'NVARCHAR2(200)', colRef(at, 'MUC_AN')]],
+    filters: [{ field: colRef(lltp, 'NGAY_CAP'), operator: '>=', value: '01/01/2020' }], orderBy: [{ field: colRef(lltp, 'NGAY_CAP'), dir: 'desc' }],
+    rules: {
+      [lltp]: [rule('r-5-1', 'format', 'SO_CCCD', { operator: 'Đúng định dạng CCCD', action: 'Loại bỏ bản ghi lỗi' }), rule('r-5-2', 'convert', 'HO_TEN', { operator: 'Chuỗi ký tự', value: 'VIẾT HOA' }),
+        rule('r-5-3', 'dedup', 'SO_PHIEU', { action: 'Giữ bản ghi mới nhất', value: 'Ngày cập nhật' })],
+      [at]: [rule('r-5-4', 'validity', 'MUC_AN', { operator: 'Khác (!=)', value: '', action: 'Đánh dấu cảnh báo' })],
+    },
+    dataCount: 5430, schedule: 'Hàng ngày 02:00', createdBy: 'Nguyễn Văn A', createdAt: '28/10/2026 08:30', lastRun: { at: '28/10/2026 02:00', result: 'success' },
+  }),
+  mkUnion({
+    id: 'mc-6', code: 'HN_KET_HON_TOAN_QUOC', name: 'Hợp nhất đăng ký kết hôn toàn quốc', description: 'Gộp đăng ký kết hôn từ Hộ tịch điện tử và hệ thống hộ tịch cấp tỉnh.',
+    status: 'active', dataStatus: 'PROCESSING', targetDbId: '1', targetTable: 'HS_KET_HON',
+    tables: [kh, khtinh],
+    unionCols: [
+      { name: 'MA_DANG_KY', refs: { [kh]: 'SO_DANG_KY', [khtinh]: 'ID' } }, { name: 'DINH_DANH_CHONG', refs: { [kh]: 'SO_DINH_DANH_CHONG', [khtinh]: 'MA_DINH_DANH_CHONG' } },
+      { name: 'DINH_DANH_VO', refs: { [kh]: 'SO_DINH_DANH_VO', [khtinh]: 'MA_DINH_DANH_VO' } }, { name: 'NGAY_DANG_KY', refs: { [kh]: 'NGAY_DANG_KY', [khtinh]: 'NGAYDANGKY' } },
+      { name: 'NOI_DANG_KY', refs: { [kh]: 'NOI_DANG_KY', [khtinh]: 'NOIDANGKY' } },
+    ],
+    cols: [['MA_DANG_KY', 'VARCHAR2(20)', U('MA_DANG_KY'), 'key'], ['DINH_DANH_CHONG', 'VARCHAR2(12)', U('DINH_DANH_CHONG')], ['DINH_DANH_VO', 'VARCHAR2(12)', U('DINH_DANH_VO')],
+      ['NGAY_DANG_KY', 'DATE', U('NGAY_DANG_KY')], ['NOI_DANG_KY', 'NVARCHAR2(500)', U('NOI_DANG_KY')]],
+    sourceFilters: { [khtinh]: [{ field: colRef(khtinh, 'MA_DINH_DANH_CHONG'), operator: 'not_null', value: '' }] },
+    orderBy: [{ field: U('NGAY_DANG_KY'), dir: 'desc' }],
+    rules: { [khtinh]: [rule('r-6-1', 'format', 'NGAYDANGKY', { operator: 'Đúng định dạng ngày dd/mm/yyyy', action: 'Gán giá trị rỗng (NULL)' })] },
+    dataCount: 4920, schedule: 'Sau khi nguồn cập nhật', createdBy: 'Trần Thị Bình', createdAt: '25/10/2026 11:20', lastRun: { at: '27/10/2026 08:15', result: 'success' },
+  }),
+  mkJoin({
+    id: 'mc-7', code: 'HN_THAY_DOI_HO_TICH', name: 'Thay đổi hộ tịch theo công dân', description: 'Ghép hồ sơ thay đổi, cải chính hộ tịch với thông tin công dân.',
+    status: 'active', dataStatus: 'DATA_UPDATE_FAILED', targetDbId: '1', targetTable: 'HS_THAY_DOI_HO_TICH',
+    base: tdht, joins: [{ table: cd, on: [colRef(tdht, 'SO_DINH_DANH'), 'SO_CCCD'] }],
+    cols: [['SO_DANG_KY', 'VARCHAR2(20)', colRef(tdht, 'SO_DANG_KY'), 'key'], ['CCCD', 'VARCHAR2(12)', colRef(tdht, 'SO_DINH_DANH')], ['HO_TEN', 'NVARCHAR2(200)', colRef(cd, 'HO_TEN')],
+      ['NOI_DUNG', 'NVARCHAR2(500)', colRef(tdht, 'NOI_DUNG_THAY_DOI')], ['DIA_CHI', 'NVARCHAR2(500)', colRef(cd, 'DIA_CHI_THUONG_TRU')], ['NGAY_DANG_KY', 'DATE', colRef(tdht, 'NGAY_DANG_KY')]],
+    rules: { [tdht]: [rule('r-7-1', 'replace', 'NOI_DUNG_THAY_DOI', { operator: 'Rỗng (thiếu dữ liệu)', value: '', replaceWith: 'Không ghi nội dung' })] },
+    dataCount: 812, schedule: 'Hàng ngày 03:00', createdBy: 'Lê Minh Châu', createdAt: '23/10/2026 09:10', lastRun: { at: '28/10/2026 03:00', result: 'failed' },
+  }),
+  mkJoin({
+    id: 'mc-8', code: 'HN_NHAN_CHA_ME_CON', name: 'Nhận cha, mẹ, con kèm khai sinh', description: 'Ghép hồ sơ nhận cha, mẹ, con với hồ sơ khai sinh của con.',
+    status: 'active', dataStatus: 'EMPTY', targetDbId: '1', targetTable: 'HS_NHAN_CHA_ME_CON',
+    base: ncmc, joins: [{ table: ks, on: [colRef(ncmc, 'SO_DINH_DANH_CON'), 'SO_DINH_DANH'] }],
+    cols: [['SO_DANG_KY', 'VARCHAR2(20)', colRef(ncmc, 'SO_DANG_KY'), 'key'], ['HO_TEN_CON', 'NVARCHAR2(200)', colRef(ncmc, 'HO_TEN_CON')], ['NGAY_SINH', 'DATE', colRef(ks, 'NGAY_SINH')],
+      ['HO_TEN_CHA_ME', 'NVARCHAR2(200)', colRef(ncmc, 'HO_TEN_CHA_ME')], ['NOI_SINH', 'NVARCHAR2(500)', colRef(ks, 'NOI_SINH')]],
+    dataCount: 0, schedule: 'Thủ công', createdBy: 'Phạm Quốc Dũng', createdAt: '28/10/2026 10:05',
+  }),
+  mkJoin({
+    id: 'mc-9', code: 'HN_CONG_CHUNG_DN', name: 'Hợp đồng công chứng của doanh nghiệp', description: 'Ghép hợp đồng công chứng với doanh nghiệp theo người đại diện.',
+    status: 'inactive', dataStatus: 'DATA_UPDATED', targetDbId: '2', targetTable: 'FACT_CONG_CHUNG_DN',
+    base: cc, joins: [{ table: dn, type: 'inner', on: [colRef(cc, 'CCCD_BEN_A'), 'CCCD_NGUOI_DAI_DIEN'], extra: [['TINH_TRANG', 'Đang hoạt động']] }],
+    cols: [['SO_CONG_CHUNG', 'VARCHAR2(20)', colRef(cc, 'SO_CONG_CHUNG'), 'key'], ['LOAI_HOP_DONG', 'NVARCHAR2(200)', colRef(cc, 'LOAI_HOP_DONG')], ['MA_SO_DN', 'VARCHAR2(13)', colRef(dn, 'MA_SO_DN')],
+      ['TEN_DN', 'NVARCHAR2(300)', colRef(dn, 'TEN_DN')], ['NGAY_CONG_CHUNG', 'DATE', colRef(cc, 'NGAY_CONG_CHUNG')], ['TO_CHUC_CONG_CHUNG', 'NVARCHAR2(300)', colRef(cc, 'TO_CHUC_CONG_CHUNG')]],
+    orderBy: [{ field: colRef(cc, 'NGAY_CONG_CHUNG'), dir: 'desc' }, { field: colRef(dn, 'TEN_DN'), dir: 'asc' }],
+    rules: { [dn]: [rule('r-9-1', 'convert', 'TEN_DN', { operator: 'Chuỗi ký tự', value: 'Bỏ khoảng trắng thừa' })], [cc]: [rule('r-9-2', 'dedup', 'SO_CONG_CHUNG', { action: 'Giữ bản ghi mới nhất', value: 'Ngày cập nhật' })] },
+    dataCount: 3215, schedule: 'Hàng tuần (Thứ 2 01:00)', createdBy: 'Trần Thị Bình', createdAt: '15/10/2026 14:00', lastRun: { at: '20/10/2026 01:00', result: 'success' },
+  }),
+  mkJoin({
+    id: 'mc-10', code: 'HN_THADS_CONG_DAN', name: 'Người phải thi hành án theo công dân', description: 'Ghép vụ việc thi hành án dân sự với thông tin công dân.',
+    status: 'inactive', dataStatus: 'EMPTY', targetDbId: '2', targetTable: 'FACT_THI_HANH_AN',
+    base: thads, joins: [{ table: cd, on: [colRef(thads, 'CCCD_NGUOI_PHAI_THI_HANH'), 'SO_CCCD'] }],
+    cols: [['MA_VU_VIEC', 'VARCHAR2(20)', colRef(thads, 'MA_VU_VIEC'), 'key'], ['CCCD', 'VARCHAR2(12)', colRef(thads, 'CCCD_NGUOI_PHAI_THI_HANH')], ['HO_TEN', 'NVARCHAR2(200)', colRef(cd, 'HO_TEN')],
+      ['SO_TIEN', 'NUMBER(15)', colRef(thads, 'SO_TIEN_PHAI_THI_HANH')], ['TRANG_THAI', 'NVARCHAR2(100)', colRef(thads, 'TRANG_THAI')]],
+    filters: [{ field: colRef(thads, 'TRANG_THAI'), operator: 'in', value: 'Đang thi hành; Chưa thi hành' }],
+    dataCount: 0, schedule: 'Thủ công', createdBy: 'Lê Minh Châu', createdAt: '18/10/2026 16:45',
+  }),
+  mkJoin({
+    id: 'mc-11', code: 'HN_HUU_TRI', name: 'Người hưởng lương hưu theo công dân', description: 'Ghép danh sách hưởng lương hưu với thông tin công dân phục vụ phân tích.',
+    status: 'active', dataStatus: 'DATA_UPDATED', targetDbId: '2', targetTable: 'FACT_HUU_TRI',
+    base: ht, joins: [{ table: cd, type: 'inner', on: [colRef(ht, 'CCCD'), 'SO_CCCD'] }],
+    cols: [['MA_SO_BHXH', 'VARCHAR2(10)', colRef(ht, 'MA_SO_BHXH'), 'key'], ['CCCD', 'VARCHAR2(12)', colRef(ht, 'CCCD')], ['HO_TEN', 'NVARCHAR2(200)', colRef(cd, 'HO_TEN')],
+      ['NGAY_SINH', 'DATE', colRef(cd, 'NGAY_SINH')], ['MUC_LUONG_HUU', 'NUMBER(12)', colRef(ht, 'MUC_LUONG_HUU')], ['DIA_CHI', 'NVARCHAR2(500)', colRef(cd, 'DIA_CHI_THUONG_TRU')]],
+    orderBy: [{ field: colRef(ht, 'MUC_LUONG_HUU'), dir: 'desc' }],
+    rules: { [ht]: [rule('r-11-1', 'validity', 'MUC_LUONG_HUU', { operator: 'Lớn hơn (>)', value: '0', action: 'Loại bỏ bản ghi lỗi' })] },
+    dataCount: 2876, schedule: 'Hàng tháng (ngày 1, 00:30)', createdBy: 'Nguyễn Văn A', createdAt: '10/10/2026 10:00', lastRun: { at: '27/10/2026 00:30', result: 'success' },
+  }),
+  mkJoin({
+    id: 'mc-12', code: 'HN_HO_GIA_DINH', name: 'Hộ gia đình và chủ hộ', description: 'Ghép hộ gia đình với thông tin công dân của chủ hộ, lưu trữ lịch sử.',
+    status: 'active', dataStatus: 'DATA_UPDATED', targetDbId: '3', targetTable: 'LS_HO_GIA_DINH',
+    base: hogd, joins: [{ table: cd, on: [colRef(hogd, 'SO_CCCD_CHU_HO'), 'SO_CCCD'] }],
+    cols: [['MA_HO', 'VARCHAR2(20)', colRef(hogd, 'MA_HO'), 'key'], ['CCCD_CHU_HO', 'VARCHAR2(12)', colRef(hogd, 'SO_CCCD_CHU_HO')], ['HO_TEN_CHU_HO', 'NVARCHAR2(200)', colRef(cd, 'HO_TEN')],
+      ['DIA_CHI', 'NVARCHAR2(500)', colRef(hogd, 'DIA_CHI')], ['SO_THANH_VIEN', 'NUMBER(3)', colRef(hogd, 'SO_THANH_VIEN')]],
+    dataCount: 4100, schedule: 'Hàng ngày 04:00', createdBy: 'Phạm Quốc Dũng', createdAt: '12/10/2026 09:30', lastRun: { at: '28/10/2026 04:00', result: 'success' },
+  }),
+  mkJoin({
+    id: 'mc-13', code: 'HN_DOANH_NGHIEP', name: 'Doanh nghiệp và người đại diện (nháp)', description: 'Đang cấu hình ghép doanh nghiệp với công dân là người đại diện.',
+    status: 'draft', dataStatus: 'EMPTY', targetDbId: '2', targetTable: 'FACT_DOANH_NGHIEP',
+    base: dn, joins: [{ table: cd, on: [colRef(dn, 'CCCD_NGUOI_DAI_DIEN'), 'SO_CCCD'] }],
+    cols: [['MA_SO_DN', 'VARCHAR2(13)', colRef(dn, 'MA_SO_DN'), 'key'], ['TEN_DN', 'NVARCHAR2(300)', colRef(dn, 'TEN_DN')], ['HO_TEN_DAI_DIEN', 'NVARCHAR2(200)', colRef(cd, 'HO_TEN')]],
+    dataCount: 0, schedule: 'Thủ công', createdBy: 'Trần Thị Bình', createdAt: '28/10/2026 15:40',
+  }),
+  mkJoin({
+    id: 'mc-14', code: 'HN_DAT_DAI', name: 'Quyền sử dụng đất theo công dân (nháp)', description: 'Chờ nguồn Đất đai có dữ liệu thu thập.',
+    status: 'draft', dataStatus: 'EMPTY', targetDbId: '3', targetTable: 'LS_DAT_DAI',
+    base: dd, joins: [{ table: cd, on: [colRef(dd, 'CCCD_CHU_SU_DUNG'), 'SO_CCCD'] }],
+    cols: [['SO_GCN', 'VARCHAR2(20)', colRef(dd, 'SO_GCN'), 'key'], ['HO_TEN', 'NVARCHAR2(200)', colRef(cd, 'HO_TEN')], ['DIEN_TICH', 'NUMBER(12)', colRef(dd, 'DIEN_TICH')]],
+    dataCount: 0, schedule: 'Thủ công', createdBy: 'Lê Minh Châu', createdAt: '29/10/2026 08:15',
+  }),
+  mkUnion({
+    id: 'mc-15', code: 'HN_DOI_TUONG_CHINH_SACH', name: 'Đối tượng chính sách và hưu trí', description: 'Gộp người có công và người hưởng lương hưu vào danh sách đối tượng hưởng trợ cấp.',
+    status: 'active', dataStatus: 'DATA_UPDATE_FAILED', targetDbId: '2', targetTable: 'FACT_DOI_TUONG_TRO_CAP',
+    tables: [ncc, ht],
+    unionCols: [
+      { name: 'MA_DOI_TUONG', refs: { [ncc]: 'MA_HO_SO', [ht]: 'MA_SO_BHXH' } }, { name: 'CCCD', refs: { [ncc]: 'SO_CCCD', [ht]: 'CCCD' } },
+      { name: 'HO_TEN', refs: { [ncc]: '', [ht]: 'HO_TEN' } }, { name: 'MUC_HUONG', refs: { [ncc]: 'MUC_TRO_CAP', [ht]: 'MUC_LUONG_HUU' } },
+    ],
+    cols: [['MA_DOI_TUONG', 'VARCHAR2(12)', U('MA_DOI_TUONG'), 'key'], ['CCCD', 'VARCHAR2(12)', U('CCCD')], ['HO_TEN', 'NVARCHAR2(200)', U('HO_TEN')], ['MUC_HUONG', 'NUMBER(12)', U('MUC_HUONG')]],
+    sourceFilters: { [ncc]: [{ field: colRef(ncc, 'MUC_TRO_CAP'), operator: '>', value: '0' }], [ht]: [{ field: colRef(ht, 'MUC_LUONG_HUU'), operator: '>', value: '0' }] },
+    filters: [{ field: U('CCCD'), operator: 'not_null', value: '' }], orderBy: [{ field: U('MUC_HUONG'), dir: 'desc' }],
+    dataCount: 5180, schedule: 'Hàng ngày 05:00', createdBy: 'Nguyễn Văn A', createdAt: '20/10/2026 13:25', lastRun: { at: '28/10/2026 05:00', result: 'failed' },
+  }),
+  mkJoin({
+    id: 'mc-16', code: 'HN_LLTP_CONG_DAN', name: 'Lý lịch tư pháp theo công dân', description: 'Ghép phiếu lý lịch tư pháp với thông tin cư trú của công dân – đang chạy lần đầu.',
+    status: 'active', dataStatus: 'PROCESSING', targetDbId: '1', targetTable: 'HS_LLTP_CONG_DAN',
+    base: lltp, joins: [{ table: cd, on: [colRef(lltp, 'SO_CCCD'), 'SO_CCCD'] }],
+    cols: [['SO_PHIEU', 'VARCHAR2(20)', colRef(lltp, 'SO_PHIEU'), 'key'], ['HO_TEN', 'NVARCHAR2(200)', colRef(lltp, 'HO_TEN')], ['DIA_CHI', 'NVARCHAR2(500)', colRef(cd, 'DIA_CHI_THUONG_TRU')], ['QUE_QUAN', 'NVARCHAR2(500)', colRef(cd, 'QUE_QUAN')]],
+    dataCount: 0, schedule: 'Sau khi nguồn cập nhật', createdBy: 'Phạm Quốc Dũng', createdAt: '28/10/2026 16:00',
+  }),
+  mkJoin({
+    id: 'mc-17', code: 'HN_TAM_TRU', name: 'Tạm trú, tạm vắng theo công dân', description: 'Ngưng hoạt động do nguồn Tạm trú chưa có khóa chính.',
+    status: 'inactive', dataStatus: 'DATA_UPDATE_FAILED', targetDbId: '3', targetTable: 'LS_TAM_TRU',
+    base: cd, joins: [{ table: ctru, on: [colRef(cd, 'SO_CCCD'), 'SO_CCCD'] }],
+    cols: [['CCCD', 'VARCHAR2(12)', colRef(cd, 'SO_CCCD'), 'key'], ['HO_TEN', 'NVARCHAR2(200)', colRef(cd, 'HO_TEN')], ['LOAI', 'NVARCHAR2(50)', colRef(ctru, 'LOAI')], ['DIA_CHI_TAM_TRU', 'NVARCHAR2(500)', colRef(ctru, 'DIA_CHI_TAM_TRU')]],
+    dataCount: 1460, schedule: 'Hàng ngày 06:00', createdBy: 'Trần Thị Bình', createdAt: '05/10/2026 10:30', lastRun: { at: '26/10/2026 06:00', result: 'failed' },
+  }),
+);
+
+// Lịch sử chạy: Chuyển đổi theo lịch / thủ công; có lần Bỏ qua (nguồn không có dữ liệu mới); lần cuối theo kết quả lần chạy gần nhất
+const pad = (n: number) => String(n).padStart(2, '0');
+const dateAt = (base: Date, daysBefore: number, time: string) => {
+  const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - daysBefore);
+  return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${time}`;
+};
+let runSeq = 3200;
+// Số bản ghi đã xử lý = thu thập trừ bản ghi bị loại bởi quy tắc Xử lý nguồn (nhiều quy tắc thì loại nhiều hơn)
+const collectedOf = (id: string, k: number) => Math.max(0, (findDataset(id)?.records || 0) - k * 12);
+const processedOf = (cfg: MergeConfig, id: string, k: number) => {
+  const rules = cfg.sources.find(s => s.datasetId === id)?.rules?.length || 0;
+  const c = collectedOf(id, k);
+  return Math.max(0, c - (rules ? rules * 7 + (k * 5) % 23 : 0));
+};
+const perSourceOf = (cfg: MergeConfig, k: number, none: boolean) =>
+  cfg.sources.map(s => ({ datasetId: s.datasetId, collected: collectedOf(s.datasetId, k), processed: none ? 0 : processedOf(cfg, s.datasetId, k) }));
+// Union: cộng mọi nguồn; Join: theo bảng chính
+const mergedOf = (cfg: MergeConfig, k: number) => cfg.combineType === 'union'
+  ? cfg.sources.reduce((t, s) => t + processedOf(cfg, s.datasetId, k), 0)
+  : processedOf(cfg, cfg.baseTable || cfg.sources[0]?.datasetId || '', k);
+initialMergeConfigs.forEach((cfg, ci) => {
+  if (!cfg.lastRun) return;
+  // Cấu hình đã có lịch sử viết sẵn: chỉ bổ sung các lần chạy cũ hơn; chưa có dữ liệu thì không bổ sung
+  const existing = mergeRunLogs.filter(r => r.configId === cfg.id);
+  if (existing.length && cfg.dataCount === 0) return;
+  const [d0, t0] = cfg.lastRun.at.split(' ');
+  const [dd, mm, yy] = d0.split('/').map(Number);
+  const base = new Date(yy, mm - 1, dd - (existing.length ? 2 : 0));
+  const n = existing.length ? 14 : 6 + (ci % 9);
+  const time = existing.length ? `${pad(1 + (ci % 6))}:00:00` : `${t0}:00`;
+  const lastFails = cfg.lastRun.result === 'failed';
+  for (let k = 0; k < n; k++) {
+    const first = k === n - 1;
+    const result: RunResult = k === 0 && !existing.length ? cfg.lastRun.result : k % 5 === 3 ? 'skipped' : 'success';
+    const failed = result === 'failed';
+    const skipped = result === 'skipped';
+    mergeRunLogs.push({
+      id: String(runSeq++), configId: cfg.id, activity: 'convert',
+      createdAt: dateAt(base, k, time), startedAt: dateAt(base, k, time.replace(/:00$/, ':04')), endedAt: dateAt(base, k, time.replace(/:\d\d:00$/, m => first ? m.replace(/:(\d\d):00/, (_x, mi) => `:${pad((+mi + 5) % 60)}:12`) : m.replace(/:(\d\d):00/, (_x, mi) => `:${pad((+mi + 1) % 60)}:20`))),
+      duration: failed ? '9 giây' : skipped ? '2 giây' : first ? '5 phút 08 giây' : '1 phút 16 giây', result,
+      errorCode: failed ? (lastFails && cfg.id === 'mc-17' ? 'MERGE-KEY-001: Nguồn Tạm trú, tạm vắng chưa có khóa chính' : 'MERGE-SRC-503: Không kết nối được nguồn dữ liệu') : undefined,
+      perSource: perSourceOf(cfg, k, failed || skipped),
+      merged: failed || skipped ? 0 : mergedOf(cfg, k),
+      createdBy: first ? cfg.createdBy : 'Hệ thống (lịch)',
+    });
+  }
+});
+// Lịch sử: mới nhất lên đầu
+const runTime = (v: string) => { const [d, t = '00:00:00'] = v.split(' '); const [dd, mm, yy] = d.split('/'); return `${yy}${mm}${dd}${t.padEnd(8, ':00')}`; };
+mergeRunLogs.sort((a, b) => runTime(b.createdAt).localeCompare(runTime(a.createdAt)));

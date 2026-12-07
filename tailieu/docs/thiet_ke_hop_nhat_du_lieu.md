@@ -64,40 +64,40 @@ Xử lý dữ liệu
  └─ Hợp nhất dữ liệu        ← MỚI (1 mục, không có menu con)
 ```
 
-Phân biệt trong ngành / ngoài ngành bằng **cột "Loại nguồn"** trên danh sách (không tách menu).
+Phân biệt trong ngành / ngoài ngành bằng **bộ lọc "Loại nguồn"** trên danh sách (không tách menu).
 
 ### 4.2. Màn 1 – Danh sách cấu hình hợp nhất
 
-- **Thẻ thống kê (4):** Tổng số cấu hình · Đang hoạt động · Bản nháp · Cần cấu hình lại.
+- **Thẻ thống kê (4):** Tổng số cấu hình · Đang hoạt động · Ngưng hoạt động · Bản nháp.
 - **Thanh công cụ:** ô tìm kiếm (Enter / nút Tìm kiếm mới lọc) → nút Tìm kiếm (#10B981) → nút Bộ lọc → **Thêm mới**.
-- **Bộ lọc:** Loại nguồn · Kiểu (JOIN / UNION) · CSDL đích · Trạng thái.
-- **Cột Kiểu:** `JOIN` hoặc `UNION` (mỗi cấu hình 1 loại).
+- **Bộ lọc:** CSDL đích · Trạng thái dịch vụ · Trạng thái dữ liệu.
 - **Bảng:**
 
-| STT | Tên / Mã cấu hình | Loại nguồn | Kiểu | CSDL / Bảng đích | Người tạo / Ngày tạo | Trạng thái | Dữ liệu đích | Thao tác |
-| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
+| STT | Tên / Mã cấu hình | Nguồn hình thành dữ liệu | CSDL / Bảng đích | Người tạo / Ngày tạo | Trạng thái dịch vụ | Trạng thái dữ liệu | Thao tác |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
 
-- Thứ tự cột theo màn *Thiết lập thu thập*. **Dữ liệu đích** = số bản ghi + kết quả lần chạy gần nhất (rê chuột xem thời gian chạy).
+- Thứ tự cột theo màn *Thiết lập thu thập*. **Nguồn hình thành dữ liệu** = các bảng nguồn dạng `CSDL nguồn - Bảng dữ liệu`, cách nhau bởi dấu `;` (VD: *CSDL Hộ tịch điện tử - Khai sinh; CSDL Hộ tịch cấp tỉnh - Khai sinh (hệ thống tỉnh)*); hiển thị tối đa 2 dòng, rê chuột xem đủ danh sách. Số bản ghi và kết quả lần chạy xem ở màn Chi tiết.
 
-- **Loại nguồn** hệ thống **tự tính** từ các nguồn đã chọn: *Trong ngành* (tất cả nguồn trong ngành) · *Ngoài ngành* · *Kết hợp* (có cả hai).
-- **Cột Thao tác:** Xem chi tiết · ▶ *Chuyển đổi dữ liệu* (chưa có dữ liệu) / ⟳ *Cập nhật dữ liệu* (đã có dữ liệu) · menu `⋯` (Chỉnh sửa · Thêm lịch biểu · Xóa dữ liệu · **Xóa cấu hình** – đỏ). Mục / nút bị khóa thì xám, rê chuột hiện lý do. Quy tắc bật / khóa: mục 7.12.
+- **Loại nguồn** (dùng cho bộ lọc) hệ thống **tự tính** từ các nguồn đã chọn: *Trong ngành* (tất cả nguồn trong ngành) · *Ngoài ngành* · *Kết hợp* (có cả hai).
+- **Trạng thái dịch vụ:** *Hoạt động* / *Ngưng hoạt động* / *Bản nháp*. **Trạng thái dữ liệu:** *Rỗng* / *Cập nhật thành công* / *Lỗi cập nhật* / *Đang xử lý* (bấm Thực thi → Đang xử lý → Cập nhật thành công / Lỗi cập nhật; Xóa dữ liệu → Rỗng). Bỏ trạng thái *Cần cấu hình lại* (PM chốt 07/12/2026).
+- **Cột Thao tác:** Xem chi tiết · ▶ *Thực thi* (1 nút duy nhất: chưa có dữ liệu → chạy toàn bộ; đã có dữ liệu → chạy tăng dần) · menu `⋯` (Chỉnh sửa · Thêm lịch biểu · **Ngưng hoạt động** / **Hoạt động** (theo trạng thái hiện tại, hỏi xác nhận; khóa khi Bản nháp) · Xóa dữ liệu · **Xóa cấu hình** – đỏ). Ngưng hoạt động → khóa Thực thi, lịch biểu không chạy; các thao tác khác giữ nguyên. Mục / nút bị khóa thì xám, rê chuột hiện lý do. Quy tắc bật / khóa: mục 7.12.
 
 ### 4.3. Màn 2 – Thêm mới / Chỉnh sửa (wizard 6 bước, modal cao cố định)
 
 | Bước | Nội dung |
 | :--- | :--- |
 | **① Thông tin chung** | Tên, mã, mô tả. **Không chọn loại kết hợp ở đây** – chọn ở bước ④ |
-| **② Chọn nguồn** | Nút **Thêm mới** + **danh sách bảng đã chọn**: STT · Tên bảng dữ liệu · Hệ thống nguồn · Dịch vụ thu thập (tên dịch vụ ở *Thiết lập thu thập* của bảng) · Thu thập gần nhất · Tình trạng (trạng thái dữ liệu của dịch vụ: Cập nhật thành công / Lỗi cập nhật / Đang xử lý / Rỗng) · Thao tác 🗑 Xóa. **Popup Thêm mới:** chọn *Loại nguồn* (lọc CSDL nguồn) → *CSDL nguồn* → danh sách bảng của CSDL đó, tick nhiều bảng rồi bấm **Thêm**; popup vẫn mở để chọn CSDL khác thêm tiếp, bấm **Đóng** để đóng. Bảng đã thêm hiện tick sẵn và khóa; bảng chưa có khóa nguồn không chọn được (khai báo khóa ở Thiết lập thu thập). **Không cho xóa** bảng đã cấu hình ở Xử lý nguồn / Kết hợp / Ánh xạ (tooltip nêu bước). Chọn ≥ 2 bảng |
+| **② Chọn nguồn** | Nút **Thêm mới** + **danh sách bảng đã chọn**: STT · Tên bảng dữ liệu · Hệ thống nguồn · Dịch vụ thu thập (tên dịch vụ ở *Thiết lập thu thập* của bảng) · Thu thập gần nhất · Trạng thái dữ liệu (của dịch vụ thu thập: Cập nhật thành công / Lỗi cập nhật / Đang xử lý / Rỗng) · Thao tác 🗑 Xóa. **Popup Thêm mới:** chọn *Loại nguồn* (Trong ngành / Ngoài ngành, không có *Tất cả*) → *CSDL nguồn* (ô chọn gõ tìm được) → ô **tìm theo tên bảng / dịch vụ thu thập** + danh sách bảng (Chọn · Tên bảng · Dịch vụ thu thập · Thu thập gần nhất · Trạng thái dữ liệu), tick nhiều bảng rồi bấm **Thêm**; popup vẫn mở để chọn CSDL khác thêm tiếp, bấm **Đóng** để đóng. Bảng đã thêm hiện tick sẵn và khóa; bảng chưa có khóa nguồn không chọn được (khai báo khóa ở Thiết lập thu thập). **Không cho xóa** bảng đã cấu hình ở Xử lý nguồn / Kết hợp / Ánh xạ (tooltip nêu bước). Chọn ≥ 2 bảng |
 | **③ Xử lý nguồn** | Chọn nguồn → 3 tab **Làm sạch · Chuẩn hóa · Biến đổi**, bố cục giống màn Xử lý dữ liệu. Trường áp dụng lấy đúng trường của nguồn. Không có quy tắc = dùng dữ liệu thu thập nguyên trạng (xem 5.5) |
-| **④ Kết hợp** | **Loại kết hợp**: *Join – nối thông tin* / *Union – gộp dòng* (đổi loại khi đã nhập → hỏi xác nhận, xóa phần kết hợp, lọc, ánh xạ). **Join:** *Bảng chính* + bảng **Bảng nối thêm** – mỗi bảng nối 1 dòng: *Kiểu nối* · *Bảng* · *Điều kiện ghép* (tóm tắt dạng câu lệnh); bấm ✎ mở phần sửa điều kiện ngay dưới dòng (dòng 1 cố định **ON**: cột bảng phía trên = cột bảng nối; *Thêm điều kiện*: cột so với giá trị); hệ thống tạo sẵn 1 dòng cho mỗi nguồn còn lại; nút *Gợi ý điều kiện*. **Cột lấy ra (SELECT)**: 1 danh sách phẳng `TenBang.TenCot` · Kiểu dữ liệu có ô tick (mặc định không tick, bắt buộc ≥ 1 cột), ô tìm cột, tick tiêu đề = chọn / bỏ tất cả. **Union:** *Dòng trùng hoàn toàn* (Giữ tất cả – Union All / Chỉ giữ 1 dòng – Union) + **1 bảng Ghép cột**: mỗi nguồn là 1 cột, nút *Tự khớp theo tên*. Cả hai: **1 bộ Điều kiện lọc (WHERE)** chung (bảng chỉ hiện khi đã thêm điều kiện). Xem 5.1 |
-| **⑤ Bảng đích & ánh xạ** | Chọn CSDL đích → **bảng có sẵn** hoặc **tạo bảng mới**. **1 bảng chung** cho cấu trúc và ánh xạ, mỗi cột đích 1 dòng: *Cột đích* · *Kiểu dữ liệu* · *Cho phép trống* · *Khóa chính* · **Cách lấy** (*Theo cột / Theo độ ưu tiên / Giá trị cố định*; dòng khóa chính: *Tự động / Theo cột* + cảnh báo) · **Giá trị nguồn** (ô chọn có gõ tìm, dạng `Bảng.Cột`). **Bảng có sẵn:** tên / kiểu / trống / khóa chỉ xem, **ánh xạ thủ công**. **Bảng mới:** hệ thống **tự tạo cột theo kết quả kết hợp và ánh xạ sẵn**; sau đó không tự ánh xạ nữa – cột thêm / đổi thì chọn tay; sửa tên / kiểu / trống / khóa (đúng 1 cột), thêm / xóa dòng; nút *Tạo lại cột theo kết quả kết hợp* (hỏi xác nhận, tạo lại cả cột và ánh xạ). Đổi CSDL / bảng / chế độ khi đã ánh xạ → hỏi xác nhận. Khối **Khi trùng khóa chính** (khi khóa theo cột). Bảng không có khóa chính → chặn. Xem 5.2 – 5.4 |
+| **④ Kết hợp** | **Loại kết hợp**: *Join – nối thông tin* / *Union – gộp dòng* (đổi loại khi đã nhập → hỏi xác nhận, xóa phần kết hợp, lọc, ánh xạ). **Join:** *Bảng chính* + bảng **Bảng nối thêm** – mỗi bảng nối 1 dòng: *Kiểu nối* · *Bảng* · *Điều kiện ghép* (tóm tắt dạng câu lệnh); *Điều kiện ghép* hiện dạng câu lệnh nhiều dòng (`LEFT JOIN Bảng` / `ON a = b` / `AND c = 1`); bấm ✎ mở phần sửa điều kiện ngay dưới dòng (cột *Mệnh đề* ở đầu: dòng 1 cố định **ON** · cột bảng phía trên · **=** (cố định) · cột bảng nối; *Thêm điều kiện*: **AND** · cột · toán tử · giá trị); hệ thống tạo sẵn 1 dòng cho mỗi nguồn còn lại; nút *Gợi ý điều kiện*. **Cột lấy ra (SELECT)**: 1 danh sách phẳng `TenBang.TenCot` · Kiểu dữ liệu có ô tick (mặc định không tick, bắt buộc ≥ 1 cột), ô tìm cột, tick tiêu đề = chọn / bỏ tất cả. **Union:** *Dòng trùng hoàn toàn* (Giữ tất cả – Union All / Chỉ giữ 1 dòng – Union) + **1 bảng Ghép cột**: mỗi nguồn là 1 cột, nút *Tự khớp theo tên* + **Điều kiện lọc từng bảng** (WHERE riêng mỗi nguồn, áp trước khi gộp). Thứ tự phần dưới: **Điều kiện lọc (WHERE)** (Union: lọc sau khi gộp) → **Cột lấy ra (SELECT)** (chỉ Join) → **Sắp xếp (ORDER BY)** (cột · Tăng dần / Giảm dần) → **Câu lệnh tương ứng** (chỉ xem). Xem 5.1 |
+| **⑤ Bảng đích & ánh xạ** | Chọn CSDL đích → **bảng có sẵn** hoặc **tạo bảng mới**. **1 bảng chung** cho cấu trúc và ánh xạ, mỗi cột đích 1 dòng: *Cột đích* · *Kiểu dữ liệu* · *Cho phép trống* · *Khóa chính* · **Cách lấy** (*Theo cột / Theo độ ưu tiên / Giá trị cố định*; dòng khóa chính: *Tự động / Theo cột* + cảnh báo) · **Giá trị nguồn** (ô chọn có gõ tìm, dạng `Bảng.Cột`). **Bảng có sẵn:** tên / kiểu / trống / khóa chỉ xem, **ánh xạ thủ công**. **Bảng mới:** hệ thống **tự tạo bảng có cấu trúc giống câu SELECT ở bước ④** (mỗi cột kết quả 1 cột đích, Cách lấy mặc định *Theo cột*, ánh xạ sẵn), **chưa chọn khóa chính** – người dùng tự chọn; chưa chọn mà bấm *Lưu nháp* / *Tiếp theo* → cảnh báo *Vui lòng chọn 1 cột làm khóa chính cho bảng mới*. Cột được chọn làm khóa lấy giá trị *Theo cột* nguồn của nó; sau đó không tự ánh xạ nữa – cột thêm / đổi thì chọn tay; sửa tên / kiểu / trống / khóa (đúng 1 cột), thêm / xóa dòng; nút *Tạo lại cột theo kết quả kết hợp* (hỏi xác nhận, tạo lại cả cột và ánh xạ). Đổi CSDL / bảng / chế độ khi đã ánh xạ → hỏi xác nhận. Khối **Khi trùng khóa chính** (khi khóa theo cột). Bảng không có khóa chính → chặn. Xem 5.2 – 5.4 |
 | **⑥ Xem lại & lưu** | Tóm tắt: thông tin chung, khóa chính, luật trùng khóa, phần kết hợp (dạng câu lệnh), nguồn + khóa nguồn + quy tắc, ánh xạ → **Lưu nháp** / **Lưu và kích hoạt**. Lịch chạy đặt bằng nút *Thêm lịch biểu* |
 
 ### 4.4. Màn 3 – Chi tiết cấu hình
 
-Thanh nút đầu trang (theo bộ nút màn Xử lý dữ liệu, bỏ nút *Hoàn thành cấu hình* vì wizard đã có *Lưu và kích hoạt*): **Chỉnh sửa** · ▶ **Chuyển đổi dữ liệu** · ⟳ **Cập nhật dữ liệu** · 🗑 **Xóa dữ liệu** · ⏰ **Thêm lịch biểu** (dùng lại popup lập lịch `ScheduleManagementModal` của màn Xử lý dữ liệu). Nút không dùng được thì mờ, rê chuột hiện lý do.
+Thanh nút đầu trang (theo bộ nút màn Xử lý dữ liệu, bỏ nút *Hoàn thành cấu hình* vì wizard đã có *Lưu và kích hoạt*): **Chỉnh sửa** · ▶ **Thực thi** · 🗑 **Xóa dữ liệu** · ⏰ **Thêm lịch biểu** (dùng lại popup lập lịch `ScheduleManagementModal` của màn Xử lý dữ liệu). Nút không dùng được thì mờ, rê chuột hiện lý do.
 
-Tabs: **Tổng quan** (thông tin chung kèm loại kết hợp, khóa chính, luật trùng khóa; bảng **Kết hợp** – Join: bảng chính + từng bảng nối · kiểu nối · điều kiện ghép, Union: ghép cột theo từng nguồn; điều kiện lọc; danh sách nguồn kèm khóa nguồn, số bản ghi, lần chạy gần nhất) · **Xử lý nguồn** (quy tắc của từng nguồn, chỉ đọc) · **Ánh xạ** (cột đích · kiểu · cho phép trống · cách lấy · giá trị nguồn, chỉ đọc) · **Dữ liệu đích** (dữ liệu lần chạy gần nhất kèm cột `DIP_RefId`, `DIP_SourceRefs` + danh sách bản ghi nguồn không ghép được) · **Lịch sử chạy** (theo tab Lịch sử của màn Xử lý dữ liệu: tìm kiếm; bảng STT · Mã yêu cầu · Loại – Chuyển đổi / Cập nhật / Xóa dữ liệu · Người tạo · Thời gian · Thời gian xử lý · Trạng thái · Xem chi tiết; popup *Xem chi tiết lịch sử hoạt động* 2 cột: mã yêu cầu, cấu hình, bảng đích, loại, trạng thái, mã lỗi, người tạo, thời gian khởi tạo / bắt đầu / hoàn thành / xử lý + số bản ghi thêm / sửa / xóa / không ghép được theo nguồn).
+Đầu trang hiện 2 nhãn: trạng thái dịch vụ + trạng thái dữ liệu. Tabs: **Tổng quan** (thông tin chung kèm loại kết hợp, khóa chính, luật trùng khóa; bảng **Kết hợp** – Join: bảng chính + từng bảng nối · kiểu nối · điều kiện ghép dạng câu lệnh, Union: ghép cột theo từng nguồn; **Câu lệnh tương ứng** (SELECT … WHERE … ORDER BY, thay cho câu diễn giải điều kiện lọc); danh sách nguồn: Bộ dữ liệu · Loại nguồn · CSDL nguồn · Bản ghi nguồn) · **Xử lý nguồn** (giống bước ③ của wizard: chọn nguồn → tab Làm sạch / Chuẩn hóa / Biến đổi → các khối quy tắc; chỉ xem, không thêm / sửa / xóa) · **Ánh xạ** (cột đích · kiểu · cho phép trống · cách lấy · giá trị nguồn, chỉ đọc) · **Dữ liệu đích** (dữ liệu lần chạy gần nhất kèm cột `DIP_RefId`, `DIP_SourceRefs`; có phân trang) · **Lịch sử chạy** (theo tab Lịch sử của màn Xử lý dữ liệu: tìm kiếm; bảng STT · Loại – Chuyển đổi dữ liệu / Xóa dữ liệu · Người tạo · Thời gian · Thời gian xử lý · Trạng thái – Thành công / Thất bại / Bỏ qua · Xem chi tiết; popup *Xem chi tiết lịch sử hoạt động* 2 cột: mã yêu cầu, người tạo, cấu hình, thời gian bắt đầu / hoàn thành / xử lý, bảng đích, loại, trạng thái, **bản ghi đã hợp nhất** (lần Xóa: số bản ghi đã xóa), mã lỗi + bảng *Số bản ghi theo nguồn*: Nguồn · Số bản ghi thu thập · Số bản ghi đã xử lý).
 
 ---
 
@@ -121,8 +121,23 @@ Mỗi cấu hình chọn **1 loại kết hợp**:
 - **Mặc định hệ thống (không cho chọn trên giao diện – PM chốt 03/12/2026):** so khớp ON sau khi **bỏ khoảng trắng đầu/cuối**; **1 dòng khớp nhiều dòng** ở bảng nối → **lấy bản ghi cập nhật mới nhất** (bản không được chọn vẫn lưu ở bảng liên kết để thay thế khi bản đang chọn bị xóa).
 - **Lưu ý Left / Full Join:** điều kiện trên cột của bảng nối (VD `BHXH.TRANG_THAI = 1`) đặt ở **ON** thì vẫn giữ dòng phía trên không khớp; đặt ở **WHERE** sẽ làm mất các dòng đó. Giao diện có ghi chú nhắc.
 - **Union – Ghép cột:** 1 bảng duy nhất, mỗi dòng: *Cột kết quả* (tên) + **1 cột chọn cho mỗi nguồn** (có thể *Để trống* = NULL). *Tự khớp theo tên* lấy các trường của nguồn đầu, mỗi nguồn khác ghép trường cùng tên (mỗi trường dùng 1 lần). Tên cột kết quả không trùng; mỗi cột kết quả lấy từ ít nhất 1 nguồn. Cột kết quả hiển thị ở các bước sau dạng `Gộp.TEN_COT`.
-- **Điều kiện lọc (WHERE)** – **1 bộ chung**, lọc trên kết quả kết hợp. Mỗi dòng: *Cột* · *Điều kiện* (=, <>, >, >=, <, <=, Chứa, Thuộc danh sách, Rỗng, Không rỗng) · *Giá trị*; nối bằng AND.
-- **Không hỗ trợ:** trộn Union và Join trong 1 cấu hình (mục 11 câu 9), gom nhóm / đếm (GROUP BY, COUNT – làm mất định danh từng bản ghi, nên làm ở tầng báo cáo), sắp xếp (ORDER BY), điều kiện HOẶC / nhóm ngoặc, so khớp gần đúng.
+- **Điều kiện lọc (WHERE)** – Join: 1 bộ chung trên kết quả nối. Union: **1 bảng điều kiện lọc chung**, thêm cột đầu **Áp dụng cho** = *Kết quả sau khi gộp* (mặc định – lọc trên bảng gộp `t`, chọn cột `Gộp.*`) hoặc *tên 1 bảng nguồn* (lọc riêng bảng đó, áp vào câu SELECT con trước khi gộp, chọn cột của bảng đó); đổi *Áp dụng cho* thì chọn lại cột; 1 nút *Thêm điều kiện lọc*; hệ thống tự đặt điều kiện đúng chỗ trong câu lệnh. Mỗi dòng: *Cột* · *Điều kiện* (=, <>, >, >=, <, <=, Chứa, Thuộc danh sách, Rỗng, Không rỗng) · *Giá trị*; nối bằng AND.
+- **Sắp xếp (ORDER BY)** – cả Join và Union (PM chốt 07/12/2026): nhiều cột theo thứ tự, mỗi cột *Tăng dần (ASC)* / *Giảm dần (DESC)*. Join chọn trong mọi cột của bảng chính + bảng nối; Union chọn trong cột kết quả.
+- **Câu lệnh tương ứng** (bước ④, bước ⑥, tab Tổng quan màn Chi tiết) – hệ thống sinh, chỉ xem. VD Union:
+  ```
+  SELECT *
+  FROM (
+      SELECT Khai sinh.SO_DINH_DANH AS MA_SO_DINH_DANH, …
+      FROM Khai sinh
+      UNION ALL
+      SELECT Khai sinh (hệ thống tỉnh).MA_DINH_DANH AS MA_SO_DINH_DANH, …
+      FROM Khai sinh (hệ thống tỉnh)
+      WHERE Khai sinh (hệ thống tỉnh).MA_DINH_DANH IS NOT NULL
+  ) t
+  WHERE t.NGAY_DANG_KY >= '01/01/2016'
+  ORDER BY t.NGAY_DANG_KY DESC
+  ```
+- **Không hỗ trợ:** trộn Union và Join trong 1 cấu hình (mục 11 câu 9), gom nhóm / đếm (GROUP BY, COUNT – làm mất định danh từng bản ghi, nên làm ở tầng báo cáo), điều kiện HOẶC / nhóm ngoặc, so khớp gần đúng.
 - **Không ghép được:** đếm và lưu danh sách theo nguồn; không âm thầm bỏ bản ghi.
 
 ### 5.2. Ánh xạ trường (bước ⑤)
@@ -133,7 +148,7 @@ Mỗi cấu hình chọn **1 loại kết hợp**:
 | **Theo độ ưu tiên** | Nhiều cột có thứ tự (thêm / lên / bỏ); lấy cột đầu tiên **có dữ liệu** – rỗng (NULL), chuỗi rỗng hoặc chỉ khoảng trắng là *không có dữ liệu* |
 | **Giá trị cố định** | Hằng số cho mọi dòng (VD loại đối tượng `Khách hàng`) |
 
-- **Ánh xạ tự động chỉ khi hệ thống tạo bảng mới** (lúc chọn *Tạo bảng mới* lần đầu hoặc bấm *Tạo lại cột theo kết quả kết hợp*): mỗi tên cột kết quả tạo 1 cột đích, khớp tên (bỏ dấu, hoa thường, gạch dưới + nhóm đồng nghĩa như CCCD / SO_DINH_DANH) thì gộp vào 1 cột *Theo độ ưu tiên* theo thứ tự bảng chính → bảng nối. Cột đã tạo xong thì không tự ánh xạ lại.
+- **Ánh xạ tự động chỉ khi hệ thống tạo bảng mới** (lúc chọn *Tạo bảng mới* hoặc bấm *Tạo lại cột theo kết quả kết hợp*): mỗi cột kết quả của câu SELECT tạo 1 cột đích *Theo cột* (không gộp *Theo độ ưu tiên*); tên cột trùng thì thêm hậu tố `_2`, `_3`…; không tự thêm cột ID. Cột đã tạo xong thì không tự ánh xạ lại.
 - **Bảng có sẵn: ánh xạ thủ công**, không có nút tự động (tránh ghép nhầm theo tên vào bảng đang dùng).
 - Không có giá trị dự phòng cuối danh sách ưu tiên (đã chốt).
 
@@ -147,8 +162,6 @@ Mỗi cấu hình chọn **1 loại kết hợp**:
 | :--- | :--- |
 | Giữ dòng cũ | Dòng đã có giữ nguyên, dòng sau bỏ qua |
 | Cập nhật theo dòng mới nhất | Giữ dòng có **cột căn cứ thời gian** (của dữ liệu, chọn cột ngày) mới hơn; cùng thời gian thì theo thứ tự nguồn – không dùng thứ tự đọc để chạy lại luôn cùng kết quả |
-| Ưu tiên theo nguồn | Nguồn xếp trên thắng (sắp thứ tự nguồn) |
-| Báo lỗi, không ghi | Các dòng trùng vào danh sách lỗi |
 
 - Dòng không được chọn vẫn giữ ở vùng tạm; dòng đang giữ bị xóa ở nguồn → dòng kế tiếp được lấy lên thay. Luật này thay cho phần *Chống trùng* của UNION trước đây.
 
@@ -236,11 +249,11 @@ Mỗi cấu hình chọn **1 loại kết hợp**:
 | **Nạp lại toàn bộ** – mỗi lần tích hợp xóa dữ liệu cũ, kéo về toàn bộ | Ảnh chụp đầy đủ mới | **Mặc định:** xóa phần dữ liệu **do nguồn đó cung cấp** rồi chạy lại nguồn đó (7.7). **Đề xuất tối ưu (chờ chốt – mục 11):** nếu khóa nguồn ổn định, so ảnh chụp mới với vùng tạm theo (khóa nguồn, `DIP_Hash`) để **tự suy ra tập thay đổi**, rồi xử lý tăng dần như nguồn có CDC |
 
 - Một cấu hình có thể trộn nhiều cơ chế: mỗi nguồn xử lý theo cơ chế của nó trong cùng 1 lần chạy.
-- Người dùng **không chọn cơ chế**: hệ thống tự biết từ phần Thu thập của từng nguồn. Giao diện chỉ có 1 nút **Cập nhật dữ liệu** dùng chung, hệ thống tự xử lý mỗi nguồn theo cơ chế của nó.
-- Bấm **Cập nhật dữ liệu** khi nguồn không có thay đổi → vẫn chạy bình thường, kết quả *Thành công* với 0 thêm / 0 sửa / 0 xóa (giống hệ thống hiện tại).
+- Người dùng **không chọn cơ chế**: hệ thống tự biết từ phần Thu thập của từng nguồn. Giao diện chỉ có 1 nút **Thực thi** dùng chung, hệ thống tự xử lý mỗi nguồn theo cơ chế của nó.
+- Bấm **Thực thi** (đã có dữ liệu) khi nguồn không có thay đổi → vẫn chạy bình thường, kết quả *Thành công* với 0 thêm / 0 sửa / 0 xóa (giống hệ thống hiện tại).
 - Nguồn nạp lại toàn bộ chỉ được đọc khi **lần tích hợp của nguồn đó đã hoàn tất** – không đọc lúc đang xóa / nạp dở (lịch *Sau khi nguồn cập nhật*, hoặc khóa đọc).
 
-### 7.4. Trình tự một lần "Cập nhật dữ liệu"
+### 7.4. Trình tự một lần "Thực thi" khi đã có dữ liệu (chạy tăng dần)
 
 1. **Khóa cấu hình** – các lần chạy cùng bảng đích xếp hàng.
 2. **Đọc thay đổi** từng nguồn từ mốc đọc (7.2); nguồn nạp lại toàn bộ thì lấy ảnh chụp mới.
@@ -248,7 +261,7 @@ Mỗi cấu hình chọn **1 loại kết hợp**:
 4. **Tính tập dòng đích bị ảnh hưởng** theo ma trận 7.5 (JOIN) / 7.6 (UNION).
 5. **Tính lại riêng các dòng đó**: ghép lại (JOIN) hoặc tính lại nhóm trùng (UNION); so `DIP_Hash` để bỏ dòng không đổi.
 6. **Ghi bảng đích + bảng liên kết trong 1 giao dịch**; thành công mới **dời mốc đọc**. Lỗi giữa chừng → hoàn tác, mốc giữ nguyên → chạy lại an toàn.
-7. **Ghi Lịch sử chạy**: số thêm / sửa / xóa / không ghép được theo nguồn.
+7. **Ghi Lịch sử chạy**: theo từng nguồn số bản ghi thu thập / đã xử lý (sau quy tắc Xử lý nguồn); tổng số bản ghi đã hợp nhất vào bảng đích.
 
 Thứ tự trong 1 lần chạy: **bảng chính trước, rồi các bảng nối theo thứ tự**; nhiều sự kiện trên cùng 1 khóa nguồn thì chỉ lấy trạng thái cuối (theo LSN / thời điểm).
 
@@ -297,7 +310,7 @@ Thứ tự trong 1 lần chạy: **bảng chính trước, rồi các bảng n�
 
 | Tình huống | Ghi chú |
 | :--- | :--- |
-| Lần chạy đầu (Chuyển đổi dữ liệu) | – |
+| Lần chạy đầu (Thực thi khi chưa có dữ liệu) | – |
 | Nguồn chính của JOIN nạp lại toàn bộ (không so ảnh chụp) | 7.7 |
 | Sửa cấu hình (nguồn, quy tắc, điều kiện ghép, ánh xạ, khóa đích…) | Bắt buộc **Xóa dữ liệu** trước (7.12) → chạy lại từ đầu |
 | Danh mục tham chiếu dùng trong quy tắc chuẩn hóa thay đổi | Nguồn không phát sinh thay đổi nhưng kết quả chuẩn hóa đổi → chạy lại quy tắc cho bản ghi dùng giá trị đó, hoặc dựng lại theo lịch (chờ chốt – mục 11) |
@@ -344,19 +357,19 @@ Bảng chính `Công dân`, `LEFT JOIN Khai sinh` (ON CCCD = SO_DINH_DANH), `LEF
 | Thay đổi | Xử lý |
 | :--- | :--- |
 | Thêm cột | Không ảnh hưởng; báo "có trường mới chưa ánh xạ" |
-| Xóa / đổi tên cột đang dùng (điều kiện, ghép cột, ánh xạ) | Cấu hình → **Cần cấu hình lại**, khóa Chuyển đổi / Cập nhật cho tới khi sửa |
+| Xóa / đổi tên cột đang dùng (điều kiện, ghép cột, ánh xạ) | Lần chạy báo lỗi → Trạng thái dữ liệu **Lỗi cập nhật**; người dùng sửa cấu hình rồi Thực thi lại (không còn trạng thái *Cần cấu hình lại*) |
 | Đổi kiểu / độ dài | Rộng hơn → xác nhận mở rộng cột đích. Hẹp hơn / khác kiểu → kiểm tra từng bản ghi, dòng lỗi vào danh sách lỗi |
 
 ### 7.12. Luồng thao tác theo trạng thái (thống nhất với màn Xử lý dữ liệu)
 
-Đối chiếu site test màn Xử lý dữ liệu (02/11/2026): *chưa cấu hình ánh xạ* → mọi nút khóa; *đã cấu hình, chưa có dữ liệu* → Chuyển đổi mở, Cập nhật / Xóa dữ liệu khóa; *đã có dữ liệu* → Chuyển đổi khóa, Cập nhật / Xóa dữ liệu mở, **ánh xạ khóa** (phải xóa dữ liệu) nhưng **quy tắc làm sạch / chuẩn hóa / biến đổi vẫn sửa được**. Không có trạng thái Tạm dừng.
+Đối chiếu site test màn Xử lý dữ liệu (02/11/2026): *chưa cấu hình ánh xạ* → mọi nút khóa; *đã cấu hình, chưa có dữ liệu* → Chuyển đổi mở, Cập nhật / Xóa dữ liệu khóa; *đã có dữ liệu* → Chuyển đổi khóa, Cập nhật / Xóa dữ liệu mở, **ánh xạ khóa** (phải xóa dữ liệu) nhưng **quy tắc làm sạch / chuẩn hóa / biến đổi vẫn sửa được**. Không có trạng thái Tạm dừng. **Hợp nhất gộp Chuyển đổi / Cập nhật thành 1 nút *Thực thi*** (PM chốt 07/12/2026); lịch sử chạy chỉ còn 2 loại *Chuyển đổi dữ liệu* / *Xóa dữ liệu* (PM chốt 07/12/2026).
 
-| Thao tác | Bản nháp | Hoạt động – chưa có dữ liệu | Hoạt động – có dữ liệu | Cần cấu hình lại |
+| Thao tác | Bản nháp | Hoạt động – chưa có dữ liệu | Hoạt động – có dữ liệu | Ngưng hoạt động |
 | :--- | :--- | :--- | :--- | :--- |
-| ▶ Chuyển đổi dữ liệu | Khóa – *Chưa hoàn thành cấu hình* | **Mở** – chạy toàn bộ lần đầu | Khóa – *Đã có dữ liệu, dùng Cập nhật* | Khóa – *Nguồn thay đổi cấu trúc* |
-| ⟳ Cập nhật dữ liệu | Khóa | Khóa – *Chưa có dữ liệu* | **Mở** – chạy tăng dần (7.3 – 7.7) | Khóa |
-| 🗑 Xóa dữ liệu | Khóa – *Chưa có dữ liệu* | Khóa | **Mở** – xóa **chỉ dữ liệu cấu hình này ghi**, xong quay về cột 2 (Chuyển đổi lại được ngay) | Mở nếu có dữ liệu |
-| ⏰ Thêm lịch biểu | Khóa – *Chưa hoàn thành cấu hình* | Mở | Mở | Mở |
+| ▶ Thực thi | Khóa – *Chưa hoàn thành cấu hình* | **Mở** – chạy toàn bộ lần đầu | **Mở** – chạy tăng dần (7.3 – 7.7) | Khóa – *Cấu hình đang ngưng hoạt động* |
+| ⏻ Ngưng hoạt động / Hoạt động | Khóa – *Bản nháp* | Mở (Ngưng hoạt động) | Mở (Ngưng hoạt động) | Mở (Hoạt động) |
+| 🗑 Xóa dữ liệu | Khóa – *Chưa có dữ liệu* | Khóa | **Mở** – xóa **chỉ dữ liệu cấu hình này ghi**, xong quay về cột 2 (Thực thi lại được ngay) | Mở nếu có dữ liệu |
+| ⏰ Thêm lịch biểu | Khóa – *Chưa hoàn thành cấu hình* | Mở | Mở | Mở (lịch không chạy khi ngưng) |
 | Chỉnh sửa | Toàn bộ | Toàn bộ | **Một phần** (bảng dưới) | Như cột tương ứng theo dữ liệu |
 | Xóa cấu hình | Mở | Mở | Khóa – *Xóa dữ liệu trước* | Như cột tương ứng theo dữ liệu |
 
@@ -372,7 +385,7 @@ Bảng chính `Công dân`, `LEFT JOIN Khai sinh` (ON CCCD = SO_DINH_DANH), `LEF
 
 Bước chỉ xem có dòng báo *Cấu hình đã ghi N bản ghi… vui lòng Xóa dữ liệu trước*. Muốn chọn lại nguồn, đổi kết hợp, bảng đích hoặc ánh xạ → **Xóa dữ liệu** rồi sửa và **Chuyển đổi** lại → không có dữ liệu cũ lệch cấu hình mới. Ngừng chạy tự động: tắt ở **Lịch biểu** (không còn Tạm dừng / Kích hoạt).
 
-Mọi lần Chuyển đổi / Cập nhật / Xóa dữ liệu đều ghi vào tab **Lịch sử chạy**.
+Mọi lần Chuyển đổi / Xóa dữ liệu đều ghi vào tab **Lịch sử chạy**.
 
 ### 7.13. Ảnh hưởng dây chuyền
 
@@ -384,9 +397,9 @@ Mọi lần Chuyển đổi / Cập nhật / Xóa dữ liệu đều ghi vào ta
 
 ## 8. Trạng thái
 
-- **Cấu hình:** `Bản nháp → Hoạt động` (*Lưu và kích hoạt* = hoàn thành cấu hình); `Cần cấu hình lại` khi nguồn bị xóa / đổi cấu trúc. Không có *Tạm dừng* (giống màn Xử lý dữ liệu).
-- **Dữ liệu:** `Chưa có dữ liệu ⇄ Có dữ liệu` (Chuyển đổi / Xóa dữ liệu) – quyết định nút nào mở (7.12).
-- **Lần chạy:** `Đang chạy → Thành công | Thành công một phần | Lỗi`.
+- **Trạng thái dịch vụ:** `Bản nháp → Hoạt động` (*Lưu và kích hoạt* = hoàn thành cấu hình); `Hoạt động ⇄ Ngưng hoạt động` (menu ⋯). Bỏ *Cần cấu hình lại*.
+- **Trạng thái dữ liệu:** `Rỗng → Đang xử lý → Cập nhật thành công | Lỗi cập nhật`; Xóa dữ liệu → `Rỗng` – quyết định nút nào mở (7.12).
+- **Lần chạy:** `Đang chạy → Thành công | Thất bại`; đến lịch mà không thực hiện (nguồn không có dữ liệu mới, cấu hình ngưng hoạt động) → `Bỏ qua`.
 
 ---
 

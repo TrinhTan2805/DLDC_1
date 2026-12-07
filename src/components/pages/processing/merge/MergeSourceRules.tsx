@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronUp, Plus, Trash2, Eraser, ListChecks, Shuffle } from 'lucide-react';
-import { BTN_FOCUS, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, RowIconAction, tabClass } from '../../collection/collectionUi';
+import { BTN_FOCUS, BTN_OUTLINE, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, RowIconAction, tabClass } from '../../collection/collectionUi';
 import {
   MergeSourceDataset, SourceRule, SourceRuleKind, RuleGroup, RULE_KINDS, RULE_INPUTS, RULE_GROUP_LABEL,
   countRules, inputEnabled, ruleIncomplete,
@@ -14,6 +14,7 @@ interface MergeSourceRulesProps {
   rules: SourceRule[];
   onChange: (rules: SourceRule[]) => void;
   showErrors: boolean;
+  readOnly?: boolean; // màn Chi tiết: chỉ xem, không thêm / sửa / xóa
 }
 
 const GROUP_ICON: Record<RuleGroup, typeof Eraser> = { clean: Eraser, standardize: ListChecks, transform: Shuffle };
@@ -38,7 +39,7 @@ function RuleBlock({ title, count, expanded, onToggle, children }: { title: stri
 let seq = 0;
 const newId = () => `r-${Date.now()}-${seq++}`;
 
-export function MergeSourceRules({ dataset, rules, onChange, showErrors }: MergeSourceRulesProps) {
+export function MergeSourceRules({ dataset, rules, onChange, showErrors, readOnly = false }: MergeSourceRulesProps) {
   const [tab, setTab] = useState<RuleGroup>('clean');
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
@@ -95,10 +96,10 @@ export function MergeSourceRules({ dataset, rules, onChange, showErrors }: Merge
                             <div key={input.key} className="flex-1 min-w-0">
                               <label className={LABEL_CLS}>{input.label}</label>
                               {input.type === 'text' ? (
-                                <input aria-label={input.label} className={INPUT_CLS} value={enabled ? value : ''} disabled={!enabled}
-                                  placeholder={enabled ? 'Nhập giá trị' : ''} onChange={e => set(e.target.value)} />
+                                <input aria-label={input.label} className={`${INPUT_CLS} ${readOnly ? VIEW_FIELD_CLS : ''}`} value={enabled ? value : ''} disabled={!enabled || readOnly}
+                                  placeholder={enabled && !readOnly ? 'Nhập giá trị' : ''} onChange={e => set(e.target.value)} />
                               ) : (
-                                <select aria-label={input.label} className={INPUT_CLS} value={value} disabled={!enabled} onChange={e => set(e.target.value)}>
+                                <select aria-label={input.label} className={`${INPUT_CLS} ${readOnly ? VIEW_FIELD_CLS : ''}`} value={value} disabled={!enabled || readOnly} onChange={e => set(e.target.value)}>
                                   <option value="" disabled hidden>-- Chọn --</option>
                                   {input.type === 'field'
                                     ? dataset.fields.map(f => <option key={f.name} value={f.name}>{f.name} ({f.type})</option>)
@@ -108,17 +109,21 @@ export function MergeSourceRules({ dataset, rules, onChange, showErrors }: Merge
                             </div>
                           );
                         })}
-                        <div className="flex items-center h-10 shrink-0">
-                          <RowIconAction label="Xóa" onClick={() => onChange(rules.filter(r => r.id !== rule.id))}><Trash2 className="w-4 h-4" /></RowIconAction>
-                        </div>
+                        {!readOnly && (
+                          <div className="flex items-center h-10 shrink-0">
+                            <RowIconAction label="Xóa" onClick={() => onChange(rules.filter(r => r.id !== rule.id))}><Trash2 className="w-4 h-4" /></RowIconAction>
+                          </div>
+                        )}
                       </div>
                       {bad && <p className="mt-1 text-[12px] text-[#DC2626]">Vui lòng nhập đầy đủ thông tin quy tắc</p>}
                     </div>
                   );
                 })}
-                <button type="button" onClick={() => addRule(k.kind)} className={BTN_OUTLINE}>
-                  <Plus className="w-4 h-4" /> Thêm quy tắc
-                </button>
+                {!readOnly && (
+                  <button type="button" onClick={() => addRule(k.kind)} className={BTN_OUTLINE}>
+                    <Plus className="w-4 h-4" /> Thêm quy tắc
+                  </button>
+                )}
               </div>
             </RuleBlock>
           );
