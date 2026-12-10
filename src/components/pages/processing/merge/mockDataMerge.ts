@@ -116,9 +116,13 @@ export interface SourceRule {
   kind: SourceRuleKind;
   field: string;
   operator?: string; // format: kiểu định dạng · validity / replace: điều kiện · reference: danh mục · convert: kiểu dữ liệu
-  value?: string; // validity: giá trị · replace: giá trị nguồn · dedup: cột sắp xếp · reference: giá trị mặc định · convert: định dạng
+  value?: string; // validity: giá trị · replace: giá trị nguồn · reference: giá trị mặc định · convert: định dạng
   replaceWith?: string; // replace: giá trị thay thế
-  action?: string; // format / validity / dedup / reference: xử lý ngoại lệ
+  action?: string; // format / validity / reference: xử lý ngoại lệ
+  // Khử trùng trước khi hợp nhất: các bản ghi cùng giá trị các trường khóa → sắp xếp theo sorts, giữ bản ghi đứng đầu
+  keyFields?: string[];
+  sorts?: { field: string; dir: SortDir }[];
+  editing?: boolean; // đang thêm / sửa, chưa bấm "Lưu quy tắc" (giống màn Xử lý dữ liệu)
 }
 
 export interface MergeSourceRef {
@@ -349,6 +353,7 @@ export const initialMergeConfigs: MergeConfig[] = [
           { id: 'r-kst-1', kind: 'format', field: 'MA_DINH_DANH', operator: 'Đúng định dạng CCCD', action: 'Loại bỏ bản ghi lỗi' },
           { id: 'r-kst-2', kind: 'reference', field: 'GIOITINH', operator: 'Danh mục Giới tính', action: 'Gán giá trị mặc định', value: 'Khác' },
           { id: 'r-kst-3', kind: 'convert', field: 'HOTEN', operator: 'Chuỗi ký tự', value: 'VIẾT HOA' },
+          { id: 'r-kst-4', kind: 'dedup', field: '', keyFields: ['HOTEN', 'NGAYSINH'], sorts: [{ field: 'NGAYDANGKY', dir: 'desc' }] },
         ],
       },
     ],
@@ -386,7 +391,7 @@ export const initialMergeConfigs: MergeConfig[] = [
         datasetId: cd,
         rules: [
           { id: 'r-cd-1', kind: 'format', field: 'SO_CCCD', operator: 'Đúng định dạng CCCD', action: 'Loại bỏ bản ghi lỗi' },
-          { id: 'r-cd-2', kind: 'dedup', field: 'SO_CCCD', action: 'Giữ bản ghi mới nhất', value: 'Ngày cập nhật' },
+          { id: 'r-cd-2', kind: 'dedup', field: '', keyFields: ['SO_CCCD'], sorts: [{ field: 'ID_CD', dir: 'desc' }] },
         ],
       },
       { datasetId: ks },
@@ -654,7 +659,7 @@ export const RULE_KINDS: { kind: SourceRuleKind; group: RuleGroup; title: string
   { kind: 'format', group: 'clean', title: 'Kiểm tra quy tắc về chuẩn định dạng' },
   { kind: 'validity', group: 'clean', title: 'Kiểm tra tính hợp lệ của dữ liệu' },
   { kind: 'replace', group: 'clean', title: 'Xử lý, thay thế giá trị, thiếu dữ liệu' },
-  { kind: 'dedup', group: 'standardize', title: 'Kiểm tra đối sánh tồn tại dựa trên trường khóa' },
+  { kind: 'dedup', group: 'standardize', title: 'Khử trùng trước khi hợp nhất' },
   { kind: 'reference', group: 'standardize', title: 'Xử lý vi phạm về ràng buộc thuộc tính tham chiếu' },
   { kind: 'convert', group: 'transform', title: 'Biến đổi định dạng dữ liệu' },
 ];
@@ -687,11 +692,7 @@ export const RULE_INPUTS: Record<SourceRuleKind, RuleInput[]> = {
     { key: 'value', label: 'Giá trị nguồn', type: 'text', enabled: r => r.operator !== 'Rỗng (thiếu dữ liệu)' },
     { key: 'replaceWith', label: 'Giá trị thay thế', type: 'text' },
   ],
-  dedup: [
-    { key: 'field', label: 'Trường làm khóa đối sánh', type: 'field' },
-    { key: 'action', label: 'Xử lý ngoại lệ', type: 'select', options: ['Giữ bản ghi mới nhất', 'Giữ bản ghi cũ nhất', 'Từ chối toàn bộ các bản ghi trùng'] },
-    { key: 'value', label: 'Cột căn cứ sắp xếp', type: 'select', options: ['Ngày tạo', 'Ngày cập nhật', 'Thời gian gửi'], enabled: r => r.action !== 'Từ chối toàn bộ các bản ghi trùng' },
-  ],
+  dedup: [], // giao diện riêng: Trường khóa khử trùng (nhiều trường) + Sắp xếp dữ liệu (nhiều cột, không bắt buộc)
   reference: [
     { key: 'field', label: 'Trường áp dụng', type: 'field' },
     { key: 'operator', label: 'Danh mục tham chiếu', type: 'select', options: ['Danh mục Giới tính', 'Danh mục Dân tộc', 'Danh mục Quốc tịch', 'Danh mục Tỉnh/Thành', 'Danh mục Phường/Xã'] },
@@ -705,9 +706,13 @@ export const RULE_INPUTS: Record<SourceRuleKind, RuleInput[]> = {
   ],
 };
 export const inputEnabled = (i: RuleInput, r: SourceRule) => !i.enabled || i.enabled(r);
-export const ruleIncomplete = (r: SourceRule) => RULE_INPUTS[r.kind].some(i => inputEnabled(i, r) && !String(r[i.key] || '').trim());
-export const describeRule = (r: SourceRule) =>
-  RULE_INPUTS[r.kind].filter(i => i.key !== 'field' && inputEnabled(i, r) && r[i.key]).map(i => `${i.label}: ${r[i.key]}`).join(' · ');
+export const ruleIncomplete = (r: SourceRule) => r.kind === 'dedup'
+  ? !(r.keyFields || []).length || (r.sorts || []).some(x => !x.field)
+  : RULE_INPUTS[r.kind].some(i => inputEnabled(i, r) && !String(r[i.key] || '').trim());
+export const describeRule = (r: SourceRule) => r.kind === 'dedup'
+  ? [`Trường khóa: ${(r.keyFields || []).join(', ')}`, ...((r.sorts || []).length ? [`Sắp xếp: ${(r.sorts || []).map(x => `${x.field} ${x.dir.toUpperCase()}`).join(', ')}`] : [])].join(' · ')
+  : RULE_INPUTS[r.kind].filter(i => i.key !== 'field' && inputEnabled(i, r) && r[i.key]).map(i => `${i.label}: ${r[i.key]}`).join(' · ');
+export const hasUnsavedRules = (rules?: SourceRule[]) => (rules || []).some(r => r.editing);
 export const countRules = (rules?: SourceRule[]) => {
   const c: Record<RuleGroup, number> = { clean: 0, standardize: 0, transform: 0 };
   (rules || []).forEach(r => { c[ruleGroupOf(r.kind)]++; });
@@ -997,7 +1002,7 @@ initialMergeConfigs.push(
     filters: [{ field: colRef(lltp, 'NGAY_CAP'), operator: '>=', value: '01/01/2020' }], orderBy: [{ field: colRef(lltp, 'NGAY_CAP'), dir: 'desc' }],
     rules: {
       [lltp]: [rule('r-5-1', 'format', 'SO_CCCD', { operator: 'Đúng định dạng CCCD', action: 'Loại bỏ bản ghi lỗi' }), rule('r-5-2', 'convert', 'HO_TEN', { operator: 'Chuỗi ký tự', value: 'VIẾT HOA' }),
-        rule('r-5-3', 'dedup', 'SO_PHIEU', { action: 'Giữ bản ghi mới nhất', value: 'Ngày cập nhật' })],
+        rule('r-5-3', 'dedup', '', { keyFields: ['SO_PHIEU'], sorts: [{ field: 'NGAY_CAP', dir: 'desc' }] })],
       [at]: [rule('r-5-4', 'validity', 'MUC_AN', { operator: 'Khác (!=)', value: '', action: 'Đánh dấu cảnh báo' })],
     },
     dataCount: 5430, schedule: 'Hàng ngày 02:00', createdBy: 'Nguyễn Văn A', createdAt: '28/10/2026 08:30', lastRun: { at: '28/10/2026 02:00', result: 'success' },
@@ -1042,7 +1047,7 @@ initialMergeConfigs.push(
     cols: [['SO_CONG_CHUNG', 'VARCHAR2(20)', colRef(cc, 'SO_CONG_CHUNG'), 'key'], ['LOAI_HOP_DONG', 'NVARCHAR2(200)', colRef(cc, 'LOAI_HOP_DONG')], ['MA_SO_DN', 'VARCHAR2(13)', colRef(dn, 'MA_SO_DN')],
       ['TEN_DN', 'NVARCHAR2(300)', colRef(dn, 'TEN_DN')], ['NGAY_CONG_CHUNG', 'DATE', colRef(cc, 'NGAY_CONG_CHUNG')], ['TO_CHUC_CONG_CHUNG', 'NVARCHAR2(300)', colRef(cc, 'TO_CHUC_CONG_CHUNG')]],
     orderBy: [{ field: colRef(cc, 'NGAY_CONG_CHUNG'), dir: 'desc' }, { field: colRef(dn, 'TEN_DN'), dir: 'asc' }],
-    rules: { [dn]: [rule('r-9-1', 'convert', 'TEN_DN', { operator: 'Chuỗi ký tự', value: 'Bỏ khoảng trắng thừa' })], [cc]: [rule('r-9-2', 'dedup', 'SO_CONG_CHUNG', { action: 'Giữ bản ghi mới nhất', value: 'Ngày cập nhật' })] },
+    rules: { [dn]: [rule('r-9-1', 'convert', 'TEN_DN', { operator: 'Chuỗi ký tự', value: 'Bỏ khoảng trắng thừa' })], [cc]: [rule('r-9-2', 'dedup', '', { keyFields: ['SO_CONG_CHUNG'], sorts: [{ field: 'NGAY_CONG_CHUNG', dir: 'desc' }, { field: 'TO_CHUC_CONG_CHUNG', dir: 'asc' }] })] },
     dataCount: 3215, schedule: 'Hàng tuần (Thứ 2 01:00)', createdBy: 'Trần Thị Bình', createdAt: '15/10/2026 14:00', lastRun: { at: '20/10/2026 01:00', result: 'success' },
   }),
   mkJoin({

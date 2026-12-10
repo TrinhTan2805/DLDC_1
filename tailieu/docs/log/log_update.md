@@ -1,5 +1,33 @@
 # Nhật ký cập nhật hệ thống (Changelog)
 
+## Hợp nhất dữ liệu — bước ③ thêm nút "Lưu quy tắc" / "Chỉnh sửa" cho từng khối quy tắc (Ngày thực hiện: 10/12/2026) — 284
+
+**Nội dung (PM yêu cầu – theo màn Xử lý dữ liệu):**
+- Mỗi khối quy tắc (cả 6 loại, gồm *Khử trùng trước khi hợp nhất*): *Thêm quy tắc* tạo dòng mới viền xanh nhạt, nhập được; nút **Lưu quy tắc** (góc phải, ngang *Thêm quy tắc*) chỉ hiện khi khối còn dòng chưa lưu.
+- Bấm *Lưu quy tắc*: dòng thiếu thông tin → báo lỗi tại dòng, không lưu; đủ → các dòng chuyển sang **chỉ xem**, có nút **Chỉnh sửa** (bút) và **Xóa**.
+- Còn quy tắc chưa lưu mà bấm *Tiếp theo* / *Lưu nháp* / *Lưu và kích hoạt* → **chặn**, báo *Còn quy tắc chưa lưu ở nguồn …*; dòng chưa lưu tô đỏ kèm *Quy tắc chưa lưu, vui lòng bấm Lưu quy tắc*. Lưu xong thông báo tự ẩn.
+- Quy tắc mẫu / quy tắc có sẵn khi mở cấu hình hiện ở trạng thái đã lưu. Màn Chi tiết giữ chỉ xem, không có các nút.
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (`SourceRule.editing`, `hasUnsavedRules`), `MergeSourceRules.tsx` (`saveBlock`, trạng thái khóa từng dòng), `DataMergeWizard.tsx` (`validate` bước ③, `save`, kiểm tra lại khi sửa quy tắc); `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (5.5).
+
+**Kiểm tra:** tsc không lỗi; chỉnh sửa HN_KET_HON (nháp) → bước ③ → Thêm quy tắc định dạng → Lưu quy tắc khi trống: báo lỗi tại dòng; nhập đủ → Lưu nháp / Tiếp theo: bị chặn, báo *Còn quy tắc chưa lưu ở nguồn: Kết hôn*; Lưu quy tắc → dòng chỉ xem + Chỉnh sửa/Xóa, thông báo tự ẩn; Chỉnh sửa → dòng mở lại, nút Lưu quy tắc hiện lại.
+
+---
+
+## Hợp nhất dữ liệu — bước ③ quy tắc "Khử trùng trước khi hợp nhất": nhiều trường khóa + sắp xếp nhiều cột (Ngày thực hiện: 10/12/2026) — 283
+
+**Nội dung (PM yêu cầu):**
+- Đổi tên khối *Kiểm tra đối sánh tồn tại dựa trên trường khóa* → **Khử trùng trước khi hợp nhất** (tab Chuẩn hóa); ô *Trường làm khóa đối sánh* → **Trường khóa khử trùng**, cho **chọn nhiều trường** (hiển thị dạng thẻ, bấm × để bỏ).
+- Bỏ 2 ô *Xử lý ngoại lệ* (giữ mới nhất / cũ nhất / từ chối toàn bộ) và *Cột căn cứ sắp xếp*; thay bằng **Sắp xếp dữ liệu**: danh sách dòng *Cột · Tăng dần (ASC) / Giảm dần (DESC)*, thêm bằng nút *Thêm cột sắp xếp*, xóa từng dòng; thứ tự dòng là thứ tự ưu tiên; **không bắt buộc**. Cách xử lý: trong các bản ghi trùng khóa, giữ bản ghi đứng đầu sau khi sắp xếp.
+- Bắt buộc chọn ít nhất 1 trường khóa; cột sắp xếp đã thêm phải chọn cột. Nút xóa quy tắc có vạch ngăn với nút xóa cột sắp xếp. Màn Chi tiết hiển thị cùng giao diện ở chế độ chỉ xem.
+- Dữ liệu mẫu chuyển sang dạng mới (Công dân, Phiếu LLTP, Công chứng); thêm ví dụ khử trùng theo HOTEN + NGAYSINH cho nguồn *Khai sinh (hệ thống tỉnh)* của HN_KHAI_SINH.
+
+**File sửa:** `processing/merge/mockDataMerge.ts` (`SourceRule.keyFields`, `sorts`; `ruleIncomplete`, `describeRule`), `MergeSourceRules.tsx` (`renderDedup`); `tailieu/docs/thiet_ke_hop_nhat_du_lieu.md` (bảng quy tắc xử lý nguồn).
+
+**Kiểm tra:** tsc không lỗi; Chi tiết HN_KHAI_SINH → Xử lý nguồn → Khai sinh (hệ thống tỉnh) → Chuẩn hóa: hiện HOTEN, NGAYSINH · NGAYDANGKY Giảm dần; chỉnh sửa HN_KET_HON (nháp) → bước ③: thêm quy tắc, chọn 2 trường khóa, 2 cột sắp xếp (DESC/ASC); bỏ hết trường khóa → Tiếp theo báo *Vui lòng nhập đầy đủ thông tin quy tắc*.
+
+---
+
 ## Hợp nhất dữ liệu — bước ⑤ Khi trùng khóa chính chỉ còn 2 cách xử lý (Ngày thực hiện: 07/12/2026) — 282
 
 **Nội dung (PM yêu cầu):**

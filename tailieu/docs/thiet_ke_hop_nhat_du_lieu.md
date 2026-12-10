@@ -185,11 +185,13 @@ Mỗi cấu hình chọn **1 loại kết hợp**:
 | Làm sạch | Kiểm tra quy tắc về chuẩn định dạng | Trường · Quy tắc định dạng (CCCD / Email / SĐT / ngày) · Xử lý ngoại lệ |
 | Làm sạch | Kiểm tra tính hợp lệ của dữ liệu | Trường · Điều kiện hợp lệ · Giá trị kiểm tra · Xử lý ngoại lệ |
 | Làm sạch | Xử lý, thay thế giá trị, thiếu dữ liệu | Trường · Điều kiện (Rỗng / Bằng / Bắt đầu / Kết thúc / Bao gồm) · Giá trị nguồn · Giá trị thay thế |
-| Chuẩn hóa | Kiểm tra đối sánh tồn tại dựa trên trường khóa | Trường khóa · Xử lý (giữ mới nhất / cũ nhất / từ chối) · Cột căn cứ sắp xếp |
+| Chuẩn hóa | Khử trùng trước khi hợp nhất | **Trường khóa khử trùng** (chọn 1 hoặc nhiều trường, ví dụ HOTEN + NGAYSINH) · **Sắp xếp dữ liệu** (0..n dòng *Cột · Tăng dần/Giảm dần*, thứ tự dòng = thứ tự ưu tiên; không bắt buộc). Các bản ghi cùng giá trị trường khóa → sắp xếp theo danh sách trên, **giữ bản ghi đứng đầu**, bỏ các bản ghi còn lại; không sắp xếp thì giữ 1 bản ghi bất kỳ |
 | Chuẩn hóa | Xử lý vi phạm ràng buộc tham chiếu | Trường · Danh mục tham chiếu · Hành động · Giá trị mặc định |
 | Biến đổi | Biến đổi định dạng dữ liệu | Trường · Kiểu dữ liệu · Thông tin chuyển đổi |
 
 - Thứ tự chạy trong 1 nguồn: Làm sạch → Chuẩn hóa → Biến đổi.
+- Thao tác giống màn Xử lý dữ liệu: *Thêm quy tắc* → dòng mới (viền xanh nhạt) nhập được → nút **Lưu quy tắc** của khối (chỉ hiện khi khối còn dòng chưa lưu) kiểm tra đủ thông tin rồi chuyển dòng sang **chỉ xem**; dòng đã lưu có **Chỉnh sửa** (mở lại để sửa) và **Xóa**. Quy tắc có sẵn khi mở cấu hình hiện ở trạng thái đã lưu.
+- Còn quy tắc chưa lưu mà bấm **Tiếp theo / Lưu nháp / Lưu và kích hoạt** → **chặn**, báo *Còn quy tắc chưa lưu ở nguồn …* (Lưu nháp: thông báo góc màn hình, quay về bước ③ và chọn nguồn đó).
 - Lọc bản ghi: dùng *Kiểm tra tính hợp lệ của dữ liệu* với *Xử lý ngoại lệ = Loại bỏ bản ghi lỗi* (VD bỏ bản ghi có CCCD rỗng, ngày đăng ký trước 2016).
 - Bản ghi bị loại bởi quy tắc → vào danh sách lỗi **theo nguồn** của lần chạy (không ảnh hưởng nguồn khác).
 - Quy tắc lưu trong cấu hình hợp nhất (`MergeSourceRef.rules`), **không dùng chung** với Xử lý dữ liệu.
