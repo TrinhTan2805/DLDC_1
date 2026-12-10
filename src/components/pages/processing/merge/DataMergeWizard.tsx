@@ -15,7 +15,7 @@ import { initialTargetDatabases } from '../mockTargetDatabases';
 import {
   MergeConfig, MergeTargetColumn, MergeSourceRef, JoinStep, JoinType, CombineType, OnCondition, WhereCondition, UnionColumn, ColumnMapping, ValueMode,
   JoinOperator, FilterOperator, DuplicateRule, ResultColumn, OrderByItem, SortDir,
-  mergeSourceDatasets, mergeTargetTables, findDataset, getSourceGroup, typeFamily, countRules, ruleIncomplete, sourceKeyOf,
+  mergeSourceDatasets, mergeTargetTables, findDataset, getSourceGroup, typeFamily, countRules, ruleIncomplete, hasUnsavedRules, sourceKeyOf,
   tableColumns, columnsBeforeJoin, resultColumns, allJoinColumns, columnLabel, splitRef, usedSources, describeMapping,
   mappingFilled, isOptionalColumn, isSourceKeyColumn, hasUnionOrFull, operandLabel,
   RULE_GROUP_LABEL, COLLECT_DATA_STATUS_LABEL, COMBINE_TITLE, COMBINE_DESC, JOIN_TYPE_LABEL, JOIN_TYPE_DESC, JOIN_OPERATORS,
@@ -556,8 +556,10 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
       if (c.sources.length < 2) e.sources = 'Cần chọn tối thiểu 2 bảng dữ liệu để hợp nhất';
     }
     if (s === 3) {
+      const unsaved = c.sources.filter(x => hasUnsavedRules(x.rules));
       const bad = c.sources.filter(x => (x.rules || []).some(ruleIncomplete));
-      if (bad.length) e.rules = `Quy tắc xử lý chưa nhập đầy đủ ở nguồn: ${bad.map(x => findDataset(x.datasetId)?.name).join(', ')}`;
+      if (unsaved.length) e.rules = `Còn quy tắc chưa lưu ở nguồn: ${unsaved.map(x => findDataset(x.datasetId)?.name).join(', ')}`;
+      else if (bad.length) e.rules = `Quy tắc xử lý chưa nhập đầy đủ ở nguồn: ${bad.map(x => findDataset(x.datasetId)?.name).join(', ')}`;
     }
     if (s === 4) {
       if (c.combineType === 'join') {
@@ -631,6 +633,14 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
   };
   const save = (activate: boolean) => {
     if (!validate(1)) { setStep(1); return; }
+    const unsavedSrc = cfg.sources.find(x => hasUnsavedRules(x.rules));
+    if (unsavedSrc) {
+      validate(3);
+      setStep(3);
+      setRuleSource(unsavedSrc.datasetId);
+      toast.warning(`Còn quy tắc chưa lưu ở nguồn ${findDataset(unsavedSrc.datasetId)?.name}`);
+      return;
+    }
     const newCols = cfg.newTableColumns || [];
     if (!activate && tableMode === 'new' && newCols.length && !newCols.some(x => x.isKey)) {
       setStep(5);
@@ -815,7 +825,11 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
               <MergeSourceRules
                 dataset={ruleDs}
                 rules={cfg.sources.find(s => s.datasetId === ruleSource)?.rules || []}
-                onChange={rules => updateSource(ruleSource, { rules })}
+                onChange={rules => {
+                  updateSource(ruleSource, { rules });
+                  // đang báo lỗi bước ③ → kiểm tra lại ngay để thông báo khớp trạng thái mới (vd: vừa Lưu quy tắc)
+                  if (errors.rules) validate(3, { ...cfg, sources: cfg.sources.map(s => (s.datasetId === ruleSource ? { ...s, rules } : s)) });
+                }}
                 showErrors={!!errors.rules}
               />
             )}
