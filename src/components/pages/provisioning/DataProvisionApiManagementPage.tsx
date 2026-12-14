@@ -1,6 +1,7 @@
 import React, { useState, useEffect, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
+import { DELETED_SERVICE_CODES_KEY } from './DataProvisionServiceSetupPage';
 import {
   Server, GitCompare, Shield, History, Search, Filter, Plus,
   Trash2, Edit, Key, Clock, Calendar, CheckCircle2, XCircle, AlertTriangle, FileJson, Power, FileText, Users, KeyRound, RefreshCw, Lock, Unlock, Copy,
@@ -210,6 +211,9 @@ export function DataProvisionApiManagementPage() {
       { id: '3', code: 'SVC-BPBD-003', name: 'API đọc thông tin Biện pháp bảo đảm', endpoint: '/api/v1/bpbd/get', method: 'GET', version: 'v1.0', status: 'Hoạt động', desc: 'Đọc thông tin giao dịch bảo đảm', dataType: 'Biện pháp bảo đảm', consumerUnit: 'Sở Tư pháp tỉnh Bắc Ninh', receiverPoint: 'Phạm Văn C - 0901234567', time: '2026-05-25 14:15:00' }
     ];
 
+    // Dịch vụ đã xóa ở Thiết lập điều phối thì không còn ở màn này (log 285)
+    const deletedCodes: string[] = (() => { try { return JSON.parse(localStorage.getItem(DELETED_SERVICE_CODES_KEY) || '[]'); } catch { return []; } })();
+    if (data && Array.isArray(data)) data = data.filter((a: any) => !deletedCodes.includes(a.code));
     if (data && Array.isArray(data)) {
       const hasMulti = data.some(item => item.consumerUnit && item.consumerUnit.includes(','));
       if (!hasMulti) {
@@ -218,7 +222,7 @@ export function DataProvisionApiManagementPage() {
       }
       return data;
     }
-    return defaultData;
+    return defaultData.filter(a => !deletedCodes.includes(a.code));
   });
 
   useEffect(() => {

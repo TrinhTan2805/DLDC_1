@@ -1,7 +1,16 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Search, FileText, Calendar, User, Download, Eye, Filter, ChevronDown, Globe, CheckCircle, AlertCircle, RefreshCw, XCircle, Send, Upload, X, FileSpreadsheet, Info, Plus, Key, Clock, Database, Trash2, Edit, PlusCircle, PauseCircle, PlayCircle, Edit2, SquarePen, Shield, Menu, Save, AlertTriangle, ArrowRight } from 'lucide-react';
+import { Search, FileText, Calendar, User, Download, Eye, Filter, ChevronDown, Globe, CheckCircle, AlertCircle, RefreshCw, XCircle, Send, Upload, X, FileSpreadsheet, Info, Plus, Key, Clock, Database, Trash2, Edit, PlusCircle, PauseCircle, PlayCircle, Edit2, SquarePen, Shield, Menu, Save, AlertTriangle, ArrowRight, MoreVertical } from 'lucide-react';
 import * as XLSX from 'xlsx';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from '../../ui/dropdown-menu';
+import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
+import { MenuAction, ROW_ICON_BTN, TOOLTIP_CLS } from '../collection/collectionUi';
+import { ConfirmModal } from '../../common/ConfirmModal';
+import { loadProvisionServices } from '../provisioning/DataProvisionServiceSetupPage';
+import {
+  DeleteBlockedModal, ReasonConfirmModal, LifecycleNotice,
+  CURRENT_USER, nowVN, type LifecycleLog, type UsageRef,
+} from '../../common/LifecycleGuard';
 import { toast } from 'sonner';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass,
@@ -55,9 +64,11 @@ const DateTimeCell = ({ value }: { value: string }) => {
 
 const STATUS_BADGE: Record<string, { label: string; variant: string }> = {
   approved: { label: 'Đã công bố', variant: 'green' },
-  pending: { label: 'Chờ công bố', variant: 'purple' },
+  pending: { label: 'Chờ phê duyệt', variant: 'orange' },
+  scheduled: { label: 'Chờ công bố', variant: 'purple' }, // đã duyệt, không tích Công bố ngay → chờ Lịch công bố (log 285)
   rejected: { label: 'Từ chối', variant: 'red' },
   draft: { label: 'Bản nháp', variant: 'slate' },
+  revoked: { label: 'Đã thu hồi', variant: 'orange' },
 };
 
 interface PublishedData {
@@ -67,7 +78,9 @@ interface PublishedData {
   publisher: string;
   creator: string;
   createdDate: string;
-  status: 'pending' | 'approved' | 'rejected' | 'draft';
+  status: 'pending' | 'scheduled' | 'approved' | 'rejected' | 'draft' | 'revoked'; // pending: chờ phê duyệt; scheduled: đã duyệt, chờ công bố theo lịch; revoked: đã thu hồi (log 285)
+  logs?: LifecycleLog[];
+  metadataFile?: string; // Metadata đã dùng khi tạo yêu cầu (log 285) // Lịch sử thao tác: thu hồi công bố, gửi duyệt lại…
   approver: string;
   description: string;
   format: string[];
@@ -119,7 +132,7 @@ const getPreviewFallback = (categoryName: string) => {
   };
 };
 
-const mockPublishedData: PublishedData[] = [
+export const mockPublishedData: PublishedData[] = [
   {
     id: '1',
     fileName: 'Danh sách tổ chức thực hiện trợ giúp pháp lý Q1-2026.xlsx',
@@ -253,6 +266,103 @@ const mockPublishedData: PublishedData[] = [
       ['Phạm Thị Hoa', '22/04/1990', 'Nữ', 'Việt Nam', 'CC-5544-BTP', 'THE-5678-LS', 'Công ty Luật TNHH Sen Vàng', 'Đoàn Luật sư TP. HCM', 'Đang hoạt động'],
       ['Trần Hoàng Giang', '10/11/1980', 'Nam', 'Việt Nam', 'CC-2211-BTP', 'THE-9900-LS', 'Văn phòng Luật sư Giang Sơn', 'Đoàn Luật sư Đà Nẵng', 'Tạm ngừng hoạt động']
     ]
+  },
+  {
+    id: '7',
+    fileName: 'Danh sách tổ chức thực hiện trợ giúp pháp lý Q4-2025.xlsx',
+    category: 'Danh sách tổ chức thực hiện trợ giúp pháp lý',
+    publisher: 'Bộ Tư pháp',
+    creator: 'Nguyễn Văn A',
+    createdDate: '05/10/2025',
+    status: 'revoked',
+    approver: 'Lãnh đạo Cục PBGDPL',
+    description: 'Danh sách tổ chức thực hiện trợ giúp pháp lý quý IV/2025 (đã được thay thế bằng bản Q1-2026).',
+    format: ['Excel'],
+    keywords: 'trợ giúp pháp lý, tổ chức',
+    license: 'Giấy phép ODC-BY',
+    fileSize: '980 KB',
+    dataSource: 'CSDL Trợ giúp pháp lý',
+    approvalNote: 'Đồng ý công bố.',
+    logs: [
+      { at: '06/10/2025 09:00', action: 'Công bố', by: 'Lãnh đạo Cục PBGDPL', reason: 'Đồng ý công bố.' },
+      { at: '02/04/2026 15:20', action: 'Thu hồi công bố', by: 'Nguyễn Văn A', reason: 'Dữ liệu đã được thay thế bằng bản Q1-2026, tránh người dùng tải nhầm bản cũ.' },
+    ],
+  },
+  // Mẫu kiểm tra Xóa (log 285): đã thu hồi nhưng còn dịch vụ API SVC-OD-TGPL-008 (đã ngừng) liên kết → chưa xóa được
+  {
+    id: '8',
+    fileName: 'Danh sách người thực hiện trợ giúp pháp lý 2025 (bản cũ).xlsx',
+    category: 'Danh sách người thực hiện trợ giúp pháp lý',
+    publisher: 'Bộ Tư pháp',
+    creator: 'Trần Thị B',
+    createdDate: '10/03/2025',
+    status: 'revoked',
+    approver: 'Lãnh đạo Cục PBGDPL',
+    description: 'Danh sách người thực hiện trợ giúp pháp lý năm 2025, đã thay bằng bản 2026.',
+    format: ['Excel'],
+    keywords: 'trợ giúp pháp lý, trợ giúp viên',
+    license: 'Giấy phép ODC-BY',
+    fileSize: '1.1 MB',
+    dataSource: 'CSDL Trợ giúp pháp lý',
+    approvalNote: 'Đồng ý công bố.',
+    logs: [
+      { at: '12/03/2025 08:30', action: 'Công bố', by: 'Lãnh đạo Cục PBGDPL', reason: 'Đồng ý công bố.' },
+      { at: '15/01/2026 10:10', action: 'Thu hồi công bố', by: 'Trần Thị B', reason: 'Đã có bản 2026 thay thế.' },
+    ],
+  },
+  // Mẫu kiểm tra Xóa (log 285): bản nháp, chưa dùng → xóa được ngay
+  {
+    id: '9',
+    fileName: 'Danh sách Luật sư Việt Nam bổ sung T12-2026.xlsx',
+    category: 'Danh sách Luật sư Việt Nam',
+    publisher: 'Bộ Tư pháp',
+    creator: 'Nguyễn Văn A',
+    createdDate: '08/12/2026',
+    status: 'draft',
+    approver: '',
+    description: 'Bản nháp danh sách luật sư bổ sung tháng 12/2026.',
+    format: ['Excel'],
+    keywords: 'luật sư',
+    license: 'Giấy phép ODC-BY',
+    fileSize: '420 KB',
+    dataSource: 'CSDL Luật sư',
+  },
+  // Mẫu log 285: đã duyệt, không tích "Công bố ngay" → Chờ công bố, đã có lịch
+  {
+    id: '10',
+    fileName: 'Danh sách Luật sư Việt Nam Q4-2026.xlsx',
+    category: 'Danh sách Luật sư Việt Nam',
+    publisher: 'Bộ Tư pháp',
+    creator: 'Nguyễn Văn A',
+    createdDate: '12/12/2026',
+    status: 'scheduled',
+    approver: 'Lãnh đạo Nghiệp vụ',
+    description: 'Danh sách luật sư quý IV/2026, công bố theo lịch.',
+    format: ['Excel'],
+    keywords: 'luật sư, bổ trợ tư pháp',
+    license: 'Giấy phép dữ liệu mở công cộng',
+    fileSize: '1.4 MB',
+    dataSource: 'CSDL Luật sư',
+    publishImmediately: false,
+    approvalNote: 'Đồng ý, công bố theo lịch.',
+  },
+  // Mẫu log 285: Chờ công bố, chưa có lịch → có trong danh sách chọn khi Thêm lịch
+  {
+    id: '11',
+    fileName: 'Danh sách người thực hiện trợ giúp pháp lý T12-2026.xlsx',
+    category: 'Danh sách người thực hiện trợ giúp pháp lý',
+    publisher: 'Bộ Tư pháp',
+    creator: 'Trần Thị B',
+    createdDate: '13/12/2026',
+    status: 'scheduled',
+    approver: 'Lãnh đạo Nghiệp vụ',
+    description: 'Danh sách người thực hiện TGPL tháng 12/2026.',
+    format: ['Excel'],
+    keywords: 'trợ giúp pháp lý',
+    license: 'Giấy phép ODC-BY',
+    fileSize: '860 KB',
+    dataSource: 'CSDL Trợ giúp pháp lý',
+    publishImmediately: false,
   }
 ];
 
@@ -401,8 +511,10 @@ function buildAllDataFields(dbId: string, mainTableName: string, joinTableNames:
 }
 
 
+const FREQ_LABEL: Record<string, string> = { daily: 'Hàng ngày', weekly: 'Hàng tuần', monthly: 'Hàng tháng', quarterly: 'Hàng quý' };
 interface ScheduleItem {
   id: number;
+  requestId?: string; // Yêu cầu công bố áp dụng — mỗi yêu cầu chỉ có 1 lịch (log 285)
   datasetCode: string;
   datasetName: string;
   categoryName?: string;
@@ -502,8 +614,8 @@ const mockSchedules: ScheduleItem[] = [
   {
     id: 1,
     datasetCode: 'ODC001',
-    datasetName: 'Danh sách tổ chức thực hiện trợ giúp pháp lý',
-    categoryName: 'Biên tập danh mục A',
+    datasetName: 'Danh sách tổ chức thực hiện trợ giúp pháp lý Q1-2026.xlsx',
+    categoryName: 'Danh sách tổ chức thực hiện trợ giúp pháp lý',
     frequency: 'daily',
     startTime: '01:00',
     dataSource: 'CSDL Trợ giúp pháp lý - Bảng tổ chức',
@@ -511,13 +623,14 @@ const mockSchedules: ScheduleItem[] = [
     lastRun: '04/06/2026 01:00',
     nextRun: '05/06/2026 01:00',
     createdBy: 'Nguyễn Văn A',
-    createdDate: '15/01/2026'
+    createdDate: '15/01/2026',
+    requestId: '1'
   },
   {
     id: 2,
     datasetCode: 'ODC002',
-    datasetName: 'Danh sách người thực hiện trợ giúp pháp lý',
-    categoryName: 'Danh mục B',
+    datasetName: 'Danh sách người thực hiện trợ giúp pháp lý 2026.xlsx',
+    categoryName: 'Danh sách người thực hiện trợ giúp pháp lý',
     frequency: 'weekly',
     startTime: '02:00',
     dataSource: 'CSDL Trợ giúp pháp lý - Bảng người thực hiện',
@@ -526,9 +639,100 @@ const mockSchedules: ScheduleItem[] = [
     nextRun: '08/06/2026 02:00',
     createdBy: 'Trần Thị B',
     createdDate: '20/01/2026',
-    weeklyDays: ['Thứ 2', 'Thứ 4']
+    weeklyDays: ['Thứ 2', 'Thứ 4'],
+    requestId: '2'
+  },
+  // Mẫu log 285: yêu cầu Đã thu hồi → lịch tự Tạm dừng, khóa Tiếp tục
+  {
+    id: 3,
+    requestId: '7',
+    datasetCode: 'ODC001',
+    datasetName: 'Danh sách tổ chức thực hiện trợ giúp pháp lý Q4-2025.xlsx',
+    frequency: 'monthly',
+    startTime: '02:00',
+    startDate: '01/10/2025',
+    dataSource: 'CSDL Trợ giúp pháp lý - Bảng tổ chức',
+    status: 'inactive',
+    lastRun: '01/01/2026 02:00',
+    nextRun: '—',
+    createdBy: 'Trần Thị B',
+    createdDate: '25/09/2025',
+    monthlyDay: 1
+  },
+  // Mẫu log 285: yêu cầu Chờ công bố đã có lịch → chờ đến giờ chạy
+  {
+    id: 4,
+    requestId: '10',
+    datasetCode: 'ODC003',
+    datasetName: 'Danh sách Luật sư Việt Nam Q4-2026.xlsx',
+    frequency: 'daily',
+    startTime: '00:00',
+    startDate: '15/12/2026',
+    dataSource: 'CSDL Luật sư',
+    status: 'active',
+    nextRun: '15/12/2026 00:00',
+    createdBy: 'Nguyễn Văn A',
+    createdDate: '14/12/2026'
   }
 ];
+
+// ===== Chuỗi Danh mục → Metadata → Yêu cầu công bố (log 285) =====
+// Đọc danh mục & metadata thật từ màn Thiết lập danh mục dữ liệu mở (localStorage); chưa có thì dùng cấu hình mẫu.
+interface StoredMetadata {
+  categoryCodes: string[];
+  fileName?: string;
+  description: string;
+  keywords: string;
+  licenseId: string;
+  format: string;
+  frequency: string;
+  status: 'active' | 'inactive';
+}
+const LICENSE_NAMES: Record<string, string> = { l1: 'Giấy phép dữ liệu mở công cộng', l2: 'Giấy phép ODC-BY' };
+const readStoredList = <T,>(key: string): T[] | null => {
+  try {
+    const v = JSON.parse(localStorage.getItem(key) || 'null');
+    return Array.isArray(v) ? v : null;
+  } catch { return null; }
+};
+const getActiveMetadata = (): StoredMetadata[] => {
+  const stored = readStoredList<StoredMetadata>('open_data_metadata');
+  const list: StoredMetadata[] = stored ?? CONFIGURED_METADATA_FILES.map(f => ({
+    categoryCodes: [f.categoryCode], fileName: f.fileName, description: f.description, keywords: f.keywords,
+    licenseId: f.license === 'Giấy phép ODC-BY' ? 'l2' : 'l1', format: f.format, frequency: f.frequency || '', status: 'active' as const,
+  }));
+  return list.filter(m => m.status === 'active' && !!m.fileName);
+};
+const getCategoryName = (code: string): string =>
+  readStoredList<{ code: string; name: string }>('open_data_categories')?.find(c => c.code === code)?.name
+  || APPROVED_CATEGORIES.find(c => c.code === code)?.name || code;
+const getCategoryCodeByName = (name: string): string =>
+  readStoredList<{ code: string; name: string }>('open_data_categories')?.find(c => c.name === name)?.code
+  || APPROVED_CATEGORIES.find(c => c.name === name)?.code || '';
+/** Danh mục được chọn khi tạo yêu cầu: Đã phê duyệt và có ít nhất 1 Metadata đang hoạt động */
+const getPublishableCategories = (): { code: string; name: string }[] => {
+  const stored = readStoredList<{ code: string; name: string; approvalStatus?: string }>('open_data_categories');
+  const approved = stored
+    ? stored.filter(c => c.approvalStatus === 'approved').map(c => ({ code: c.code, name: c.name }))
+    : APPROVED_CATEGORIES.map(c => ({ code: c.code, name: c.name }));
+  const metas = getActiveMetadata();
+  return approved.filter(c => metas.some(m => m.categoryCodes.includes(c.code)));
+};
+/** Cấu hình metadata theo tên tệp: ưu tiên cấu hình chi tiết sẵn có, không có thì dựng từ Metadata ở tab Metadata */
+const resolveMetaConfig = (fileName: string): ConfiguredMetadataFile | undefined => {
+  if (!fileName) return undefined;
+  const cfg = CONFIGURED_METADATA_FILES.find(f => f.fileName === fileName);
+  if (cfg) return cfg;
+  const m = getActiveMetadata().find(x => x.fileName === fileName);
+  if (!m) return undefined;
+  const code = m.categoryCodes[0] || '';
+  return {
+    fileName, categoryCode: code, categoryName: getCategoryName(code),
+    license: LICENSE_NAMES[m.licenseId] || 'Giấy phép dữ liệu mở công cộng',
+    keywords: m.keywords, publisher: 'Bộ Tư pháp', description: m.description, format: m.format,
+    shareFormat: /api/i.test(m.format) ? 'api' : 'excel', frequency: m.frequency,
+  };
+};
 
 const validateHeaders = (categoryCode: string, headers: string[]) => {
   const normalizedHeaders = headers.map(h => h.trim().toLowerCase());
@@ -642,7 +846,7 @@ const getOpenDataDetails = (item: any) => {
 export function OpenDataPublishedListPage() {
   const [activeTab, setActiveTab] = useState<'requests' | 'approval' | 'schedule'>('requests');
   const [dataList, setDataList] = useState<PublishedData[]>(() => {
-    const DATA_VERSION = 'v2';
+    const DATA_VERSION = 'v5'; // v3: Đã thu hồi; v4: mẫu Xóa id 8, 9; v5: tách Chờ phê duyệt / Chờ công bố, mẫu id 10, 11 (log 285)
     const saved = localStorage.getItem('open_data_published');
     const version = localStorage.getItem('open_data_published_version');
     if (saved && version === DATA_VERSION) {
@@ -764,7 +968,7 @@ export function OpenDataPublishedListPage() {
       setFormValidationError(null);
       return;
     }
-    const config = CONFIGURED_METADATA_FILES.find(f => f.fileName === requestMetaFile);
+    const config = resolveMetaConfig(requestMetaFile);
     if (!config) {
       setFormValidationError(null);
       return;
@@ -866,7 +1070,21 @@ export function OpenDataPublishedListPage() {
 
 
   // Schedule Tab States
-  const [schedules, setSchedules] = useState<ScheduleItem[]>(mockSchedules);
+  // Lịch công bố lưu vào trình duyệt để giữ liên kết với yêu cầu (thu hồi → tạm dừng, xóa yêu cầu → xóa lịch) (log 285)
+  const [schedules, setSchedules] = useState<ScheduleItem[]>(() => {
+    const SCHEDULE_VERSION = 'v1';
+    try {
+      const saved = localStorage.getItem('open_data_schedules');
+      if (saved && localStorage.getItem('open_data_schedules_version') === SCHEDULE_VERSION) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch { /* dùng dữ liệu mẫu */ }
+    localStorage.setItem('open_data_schedules_version', SCHEDULE_VERSION);
+    return mockSchedules;
+  });
+  useEffect(() => { localStorage.setItem('open_data_schedules', JSON.stringify(schedules)); }, [schedules]);
+  const [scheduleRequestId, setScheduleRequestId] = useState('');
   const [showScheduleModal, setShowScheduleModal] = useState(false);
   const [showDeleteScheduleModal, setShowDeleteScheduleModal] = useState(false);
   const [selectedSchedule, setSelectedSchedule] = useState<ScheduleItem | null>(null);
@@ -977,9 +1195,77 @@ export function OpenDataPublishedListPage() {
   const totalScheduleItemsCount = filteredSchedules.length;
   const paginatedSchedules = filteredSchedules.slice((currentPageNum - 1) * pageSize, currentPageNum * pageSize);
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string, item?: PublishedData) => {
     const cfg = STATUS_BADGE[status] || STATUS_BADGE.pending;
-    return <Badge label={cfg.label} variant={cfg.variant} />;
+    const revokeLog = status === 'revoked' ? lastRevokeLog(item) : undefined;
+    if (!revokeLog) return <Badge label={cfg.label} variant={cfg.variant} />;
+    // Đã thu hồi: rê chuột vào nhãn để xem lý do, người thực hiện, thời gian
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild><span className="inline-flex cursor-help" tabIndex={0}><Badge label={cfg.label} variant={cfg.variant} /></span></TooltipTrigger>
+        <TooltipContent side="top" sideOffset={4} className={`${TOOLTIP_CLS} max-w-[320px] text-left`}>
+          <div className="font-semibold">Đã thu hồi công bố</div>
+          <div>Lý do: {revokeLog.reason}</div>
+          <div>Người thực hiện: {revokeLog.by} · {revokeLog.at}</div>
+        </TooltipContent>
+      </Tooltip>
+    );
+  };
+  const lastRevokeLog = (item?: PublishedData) => [...(item?.logs || [])].reverse().find(l => l.action === 'Thu hồi công bố');
+
+  // --- Thu hồi công bố / Xóa (log 285): đang công bố thì không xóa, phải thu hồi trước; thu hồi không cần duyệt ---
+  const [revokeItem, setRevokeItem] = useState<PublishedData | null>(null);
+  const [deleteItem, setDeleteItem] = useState<PublishedData | null>(null);
+  const [deleteBlocked, setDeleteBlocked] = useState<{ item: PublishedData; usages: UsageRef[] } | null>(null);
+  const appendLog = (item: PublishedData, log: LifecycleLog): PublishedData => ({ ...item, logs: [...(item.logs || []), log] });
+  // ===== Lịch công bố: mỗi yêu cầu công bố chỉ có 1 lịch (log 285) =====
+  const scheduleOf = (requestId: string) => schedules.find(s => s.requestId === requestId);
+  const statusAfterApprove = (item: PublishedData): PublishedData['status'] => (item.publishImmediately ? 'approved' : 'scheduled');
+  const scheduleLabel = (sch: ScheduleItem) => `${FREQ_LABEL[sch.frequency] || sch.frequency}${sch.startDate ? `, bắt đầu ${sch.startDate}` : ''} ${sch.startTime}`.trim();
+  /** Lịch chỉ được Tiếp tục khi yêu cầu còn Chờ công bố / Đã công bố (đã thu hồi hoặc đang chờ duyệt lại thì khóa) */
+  const scheduleResumeBlock = (sch: ScheduleItem): string | undefined => {
+    if (!sch.requestId) return undefined;
+    const req = dataList.find(d => d.id === sch.requestId);
+    if (!req) return 'Yêu cầu công bố không còn tồn tại';
+    if (req.status === 'revoked') return 'Yêu cầu công bố đã thu hồi';
+    if (req.status === 'pending') return 'Yêu cầu công bố đang chờ phê duyệt lại';
+    if (req.status !== 'approved' && req.status !== 'scheduled') return 'Yêu cầu công bố chưa được phê duyệt';
+    return undefined;
+  };
+  const confirmRevoke = (reason: string) => {
+    if (!revokeItem) return;
+    // Thu hồi → lịch công bố của yêu cầu tự chuyển Tạm dừng (giữ cấu hình để công bố lại)
+    const sch = scheduleOf(revokeItem.id);
+    if (sch && sch.status === 'active') setSchedules(prev => prev.map(s => (s.id === sch.id ? { ...s, status: 'inactive' } : s)));
+    const log = { at: nowVN(), action: 'Thu hồi công bố', by: CURRENT_USER, reason };
+    setDataList(prev => prev.map(d => (d.id === revokeItem.id ? { ...appendLog(d, log), status: 'revoked' } : d)));
+    if (selectedData?.id === revokeItem.id) setSelectedData({ ...appendLog(selectedData, log), status: 'revoked' });
+    toast.success(`Đã thu hồi công bố ${revokeItem.fileName}`);
+  };
+  // Dịch vụ API (Thiết lập điều phối) lấy yêu cầu này làm nguồn cấp cho Cổng (log 285)
+  const linkedApis = (item: PublishedData) =>
+    loadProvisionServices().filter((svc: any) => svc.isOpenDataShared && String(svc.selectedOpenDataId) === String(item.id));
+  const handleDeleteRequest = (item: PublishedData) => {
+    const usages: UsageRef[] = [];
+    if (item.status === 'approved') usages.push({ label: 'Đang công bố (có trong danh sách chọn khi thiết lập API)', items: [item.fileName || item.category] });
+    const apis = linkedApis(item);
+    if (apis.length) usages.push({ label: 'Dịch vụ API cung cấp cho Cổng dữ liệu mở', items: apis.map((a: any) => `${a.code} – ${a.name}`) });
+    if (usages.length) { setDeleteBlocked({ item, usages }); return; }
+    setDeleteItem(item);
+  };
+  const deleteBlockedHint = (() => {
+    const labels = (deleteBlocked?.usages || []).map(u => u.label);
+    const steps: string[] = [];
+    if (labels.some(l => l.startsWith('Dịch vụ API'))) steps.push('Ngừng hoạt động và Xóa dịch vụ API tại Thiết lập điều phối');
+    if (labels.some(l => l.startsWith('Đang công bố'))) steps.push('Thu hồi công bố');
+    return `Vui lòng ${steps.join(', sau đó ')} trước khi xóa.`;
+  })();
+  const confirmDeleteItem = () => {
+    if (!deleteItem) return;
+    setDataList(prev => prev.filter(d => d.id !== deleteItem.id));
+    // Xóa yêu cầu → xóa luôn lịch công bố của nó (lịch chỉ thuộc về yêu cầu này)
+    setSchedules(prev => prev.filter(s => s.requestId !== deleteItem.id));
+    toast.success(`Đã xóa ${deleteItem.fileName || 'yêu cầu công bố'}`);
   };
 
   const handleViewDetail = (item: PublishedData) => {
@@ -1088,7 +1374,7 @@ export function OpenDataPublishedListPage() {
   };
 
   const createNewRecord = (status: 'pending' | 'draft'): PublishedData => {
-    const currentCategoryObj = APPROVED_CATEGORIES.find(c => c.code === requestCategory);
+    const currentCategoryObj = requestCategory ? { name: getCategoryName(requestCategory) } : undefined;
     const dbName = WAREHOUSE_DATABASES.find(db => db.id === sourceDbId)?.name || sourceDbId || 'Cơ sở dữ liệu kho';
     const catName = currentCategoryObj ? currentCategoryObj.name : '';
     const fallback = getPreviewFallback(catName);
@@ -1117,6 +1403,7 @@ export function OpenDataPublishedListPage() {
       dataFields: dataFields,
       topic: requestTopic,
       publishImmediately: requestPublishImmediately,
+      metadataFile: requestMetaFile || undefined,
     };
   };
 
@@ -1238,8 +1525,8 @@ export function OpenDataPublishedListPage() {
     setEditingItem(item);
     setRequestFileName(item.fileName);
     setRequestDescription(item.description);
-    const catObj = APPROVED_CATEGORIES.find(c => c.name === item.category);
-    setRequestCategory(catObj ? catObj.code : '');
+    setRequestCategory(getCategoryCodeByName(item.category));
+    setRequestMetaFile(item.metadataFile || '');
     setRequestKeywords(item.keywords);
     setRequestLicense(item.license);
     setRequestPublisher(item.publisher);
@@ -1258,16 +1545,20 @@ export function OpenDataPublishedListPage() {
 
   // Approval actions
   const handleApprove = (item: PublishedData, opinion?: string) => {
+    // Có tích "Công bố ngay" → Đã công bố; không tích → Chờ công bố (chờ Lịch công bố) — khớp site test (log 285)
+    const nextStatus = statusAfterApprove(item);
     setDataList(dataList.map(d => d.id === item.id ? {
       ...d,
-      status: 'approved',
+      status: nextStatus,
       approver: 'Lãnh đạo Nghiệp vụ',
       approvalNote: opinion || undefined
     } : d));
     setShowApprovalModal(false);
     setShowApproveForm(false);
     setApproveOpinion('');
-    toast.success('Đã phê duyệt yêu cầu công bố thành công');
+    toast.success(nextStatus === 'approved'
+      ? 'Đã phê duyệt và công bố dữ liệu'
+      : (scheduleOf(item.id) ? 'Đã phê duyệt. Dữ liệu chờ công bố – vui lòng kích hoạt lại lịch công bố' : 'Đã phê duyệt. Dữ liệu chờ công bố – vui lòng thiết lập Lịch công bố'));
   };
 
   const handleReject = () => {
@@ -1302,7 +1593,7 @@ export function OpenDataPublishedListPage() {
   const handleBulkApprove = () => {
     setDataList(dataList.map(d => selectedApprovalIds.includes(d.id) ? {
       ...d,
-      status: 'approved',
+      status: statusAfterApprove(d),
       approver: 'Lãnh đạo Nghiệp vụ'
     } : d));
     setSelectedApprovalIds([]);
@@ -1376,6 +1667,7 @@ export function OpenDataPublishedListPage() {
   const openEditSchedule = (schedule: ScheduleItem) => {
     setSelectedSchedule(schedule);
     setIsEditingSchedule(true);
+    setScheduleRequestId(schedule.requestId || '');
     setScheduleFormData({
       datasetId: schedule.datasetCode,
       frequency: schedule.frequency,
@@ -1403,7 +1695,7 @@ export function OpenDataPublishedListPage() {
   };
 
   const approvalStatCards = [
-    { label: 'Chờ công bố', value: approvalRequestStats.pending, icon: Clock, bg: 'bg-orange-50', fg: 'text-orange-600' },
+    { label: 'Chờ phê duyệt', value: approvalRequestStats.pending, icon: Clock, bg: 'bg-orange-50', fg: 'text-orange-600' },
     { label: 'Đã công bố', value: approvalRequestStats.approved, icon: CheckCircle, bg: 'bg-green-50', fg: 'text-green-600' },
     { label: 'Từ chối', value: approvalRequestStats.rejected, icon: XCircle, bg: 'bg-red-50', fg: 'text-red-600' },
     { label: 'Tổng yêu cầu', value: approvalRequestStats.total, icon: Edit2, bg: 'bg-blue-50', fg: 'text-blue-600' },
@@ -1518,7 +1810,8 @@ export function OpenDataPublishedListPage() {
                     >
                       <option value="all">Tất cả trạng thái</option>
                       <option value="draft">Bản nháp</option>
-                      <option value="pending">Chờ công bố</option>
+                      <option value="pending">Chờ phê duyệt</option>
+                      <option value="scheduled">Chờ công bố</option>
                       <option value="approved">Đã công bố</option>
                       <option value="rejected">Từ chối</option>
                     </select>
@@ -1594,9 +1887,9 @@ export function OpenDataPublishedListPage() {
                           <td className={`${TD} text-left whitespace-nowrap`}>{item.creator}</td>
                           <td className={`${TD} text-left whitespace-nowrap`}>{item.createdDate}</td>
                           <td className={`${TD} text-left whitespace-nowrap`}>{item.approver}</td>
-                          <td className={`${TD} text-left`}>{getStatusBadge(item.status)}</td>
+                          <td className={`${TD} text-left`}>{getStatusBadge(item.status, item)}</td>
                           <td className={`${TD} text-center ${STICKY_TD}`}>
-                            {/* Cột thao tác (compomennt.md 5.3.2): 3 thao tác => hiện đủ icon */}
+                            {/* Cột thao tác (compomennt.md 5.3.2): 5 thao tác => Xem chi tiết + Chỉnh sửa + menu ⋯ (Gửi duyệt, Thu hồi công bố, Xóa) */}
                             <div className="inline-flex items-center justify-center gap-1">
                               <RowIconAction label="Xem chi tiết" onClick={() => handleViewDetail(item)}>
                                 <Eye className="w-4 h-4" />
@@ -1604,13 +1897,31 @@ export function OpenDataPublishedListPage() {
                               <RowIconAction label="Chỉnh sửa" onClick={() => handleEditRequest(item)}>
                                 <SquarePen className="w-4 h-4" />
                               </RowIconAction>
-                              <RowIconAction
-                                label="Gửi duyệt"
-                                disabledReason={item.status !== 'draft' ? 'Chỉ gửi duyệt yêu cầu ở trạng thái Bản nháp' : undefined}
-                                onClick={() => handleOpenSendApproval(item)}
-                              >
-                                <Send className="w-4 h-4" />
-                              </RowIconAction>
+                              <DropdownMenu>
+                                <Tooltip>
+                                  <TooltipTrigger asChild onFocus={(e: { preventDefault: () => void }) => e.preventDefault()}>
+                                    <span className="inline-flex">
+                                      <DropdownMenuTrigger asChild>
+                                        <button type="button" aria-label="Thao tác khác" className={ROW_ICON_BTN}>
+                                          <MoreVertical className="w-4 h-4" />
+                                        </button>
+                                      </DropdownMenuTrigger>
+                                    </span>
+                                  </TooltipTrigger>
+                                  <TooltipContent side="top" sideOffset={4} className={TOOLTIP_CLS}>Thao tác khác</TooltipContent>
+                                </Tooltip>
+                                <DropdownMenuContent align="end" className="w-56 rounded-lg border border-[#E2E8F0] bg-white shadow-lg p-1">
+                                  <MenuAction icon={<Send className="w-4 h-4" />} label="Gửi duyệt"
+                                    reason={item.status !== 'draft' && item.status !== 'revoked' ? 'Chỉ gửi duyệt yêu cầu ở trạng thái Bản nháp / Đã thu hồi' : null}
+                                    onSelect={() => handleOpenSendApproval(item)} />
+                                  <MenuAction icon={<PauseCircle className="w-4 h-4" />} label="Thu hồi công bố"
+                                    reason={item.status !== 'approved' ? 'Chỉ thu hồi dữ liệu đang công bố' : null}
+                                    onSelect={() => setRevokeItem(item)} />
+                                  <MenuAction icon={<Trash2 className="w-4 h-4" />} label="Xóa" danger
+                                    reason={item.status === 'pending' ? 'Yêu cầu đang chờ duyệt' : null}
+                                    onSelect={() => handleDeleteRequest(item)} />
+                                </DropdownMenuContent>
+                              </DropdownMenu>
                             </div>
                           </td>
                         </tr>
@@ -1696,7 +2007,8 @@ export function OpenDataPublishedListPage() {
               <div className="flex items-center gap-2 flex-wrap">
                 {[
                   { value: 'all', label: 'Tất cả' },
-                  { value: 'pending', label: 'Chờ công bố' },
+                  { value: 'pending', label: 'Chờ phê duyệt' },
+                  { value: 'scheduled', label: 'Chờ công bố' },
                   { value: 'approved', label: 'Đã công bố' },
                   { value: 'rejected', label: 'Từ chối' },
                 ].map(opt => (
@@ -1774,7 +2086,7 @@ export function OpenDataPublishedListPage() {
                           <td className={`${TD} text-left whitespace-nowrap`}>{item.publisher}</td>
                           <td className={`${TD} text-left whitespace-nowrap`}>{item.creator}</td>
                           <td className={`${TD} text-left whitespace-nowrap`}>{item.createdDate}</td>
-                          <td className={`${TD} text-left`}>{getStatusBadge(item.status)}</td>
+                          <td className={`${TD} text-left`}>{getStatusBadge(item.status, item)}</td>
                           <td className={`${TD} text-center ${STICKY_TD}`}>
                             {/* Cột thao tác (compomennt.md 5.3.2): 3 thao tác => hiện đủ icon */}
                             <div className="inline-flex items-center justify-center gap-1">
@@ -1884,6 +2196,7 @@ export function OpenDataPublishedListPage() {
                         quarterlyMonth: 1
                       });
                       setIsEditingSchedule(false);
+                      setScheduleRequestId('');
                       setSelectedSchedule(null);
                       setShowScheduleModal(true);
                     }}
@@ -2005,7 +2318,7 @@ export function OpenDataPublishedListPage() {
                                   <PauseCircle className="w-4 h-4" />
                                 </RowIconAction>
                               ) : (
-                                <RowIconAction label="Tiếp tục" onClick={() => setScheduleStatusConfirm({ schedule, action: 'resume' })}>
+                                <RowIconAction label="Tiếp tục" disabledReason={scheduleResumeBlock(schedule)} onClick={() => setScheduleStatusConfirm({ schedule, action: 'resume' })}>
                                   <PlayCircle className="w-4 h-4" />
                                 </RowIconAction>
                               )}
@@ -2033,6 +2346,23 @@ export function OpenDataPublishedListPage() {
       </div>
 
       {/* DETAIL MODAL (compomennt.md 5.4) */}
+      <ReasonConfirmModal
+        isOpen={!!revokeItem} onClose={() => setRevokeItem(null)} onConfirm={confirmRevoke}
+        title="Thu hồi công bố" subtitle="Có hiệu lực ngay, không cần phê duyệt"
+        confirmText="Thu hồi công bố" reasonLabel="Lý do thu hồi"
+        message={<>Thu hồi công bố dữ liệu <strong className="font-medium">{revokeItem?.fileName}</strong>? Dữ liệu sẽ không còn trong danh sách chọn khi thiết lập API mới; các dịch vụ API đã thiết lập trước đó không bị ảnh hưởng. Sau khi thu hồi có thể chỉnh sửa, gửi duyệt lại hoặc xóa.{revokeItem && scheduleOf(revokeItem.id)?.status === 'active' && <> <span className="text-orange-600">Lịch công bố của yêu cầu này sẽ chuyển sang Tạm dừng.</span></>}</>}
+      />
+      <ConfirmModal
+        isOpen={!!deleteItem} onClose={() => setDeleteItem(null)} onConfirm={confirmDeleteItem}
+        title="Xác nhận xóa"
+        message={<>Bạn có chắc chắn muốn xóa <strong className="font-medium">{deleteItem?.fileName}</strong>?{deleteItem && scheduleOf(deleteItem.id) && <><br /><span className="text-orange-600">Lịch công bố của yêu cầu này ({scheduleLabel(scheduleOf(deleteItem.id)!)}) cũng sẽ bị xóa.</span></>}</>}
+      />
+      <DeleteBlockedModal
+        isOpen={!!deleteBlocked} onClose={() => setDeleteBlocked(null)}
+        entityLabel="dữ liệu" name={deleteBlocked?.item.fileName || ''} usages={deleteBlocked?.usages || []}
+        hint={deleteBlockedHint}
+      />
+
       {showDetailModal && selectedData && (
         <div className={MODAL_OVERLAY}>
           <div className={`${MODAL_BOX} max-w-5xl`}>
@@ -2052,6 +2382,7 @@ export function OpenDataPublishedListPage() {
             </div>
 
             <div className={`${MODAL_BODY} space-y-5 text-[13px]`}>
+              {selectedData.status === 'revoked' && <LifecycleNotice title="Dữ liệu đã thu hồi công bố" log={lastRevokeLog(selectedData)} />}
 
               {/* ── Tên tập dữ liệu ── */}
               <div className={`${GROUP_CARD} grid grid-cols-2 gap-x-6 gap-y-4`}>
@@ -2337,7 +2668,7 @@ export function OpenDataPublishedListPage() {
                       setRequestCategory(newCat);
 
                       // Reset selected metadata if it doesn't match the new category
-                      const fileConfig = CONFIGURED_METADATA_FILES.find(f => f.fileName === requestMetaFile);
+                      const fileConfig = resolveMetaConfig(requestMetaFile);
                       if (fileConfig && fileConfig.categoryCode !== newCat) {
                         setRequestMetaFile('');
                         setRequestLicense('Giấy phép dữ liệu mở công cộng');
@@ -2366,9 +2697,12 @@ export function OpenDataPublishedListPage() {
                     className={INPUT_CLS}
                   >
                     <option value="" disabled hidden>-- Chọn danh mục dữ liệu mở --</option>
-                    {APPROVED_CATEGORIES.map(cat => (
-                      <option key={cat.code} value={cat.code}>{cat.name}</option>
-                    ))}
+                    {(() => {
+                      // Chỉ danh mục Đã phê duyệt + có Metadata đang hoạt động; giữ danh mục hiện tại khi sửa yêu cầu cũ
+                      const cats = getPublishableCategories();
+                      if (requestCategory && !cats.some(c => c.code === requestCategory)) cats.push({ code: requestCategory, name: getCategoryName(requestCategory) });
+                      return cats.map(cat => <option key={cat.code} value={cat.code}>{cat.name}</option>);
+                    })()}
                   </select>
                 </div>
 
@@ -2381,7 +2715,7 @@ export function OpenDataPublishedListPage() {
                     onChange={(e) => {
                       const selectedFile = e.target.value;
                       setRequestMetaFile(selectedFile);
-                      const fileConfig = CONFIGURED_METADATA_FILES.find(f => f.fileName === selectedFile);
+                      const fileConfig = resolveMetaConfig(selectedFile);
                       if (fileConfig) {
                         setRequestCategory(fileConfig.categoryCode);
                         setRequestLicense(fileConfig.license);
@@ -2428,16 +2762,16 @@ export function OpenDataPublishedListPage() {
                     <option value="">
                       {!requestCategory ? '-- Vui lòng chọn danh mục dữ liệu mở trước --' : '-- Chọn cấu hình metadata --'}
                     </option>
-                    {CONFIGURED_METADATA_FILES.filter(file => file.categoryCode === requestCategory).map(file => (
-                      <option key={file.fileName} value={file.fileName}>
-                        {file.categoryName} ({file.fileName})
+                    {getActiveMetadata().filter(m => m.categoryCodes.includes(requestCategory)).map(m => (
+                      <option key={m.fileName} value={m.fileName}>
+                        {getCategoryName(requestCategory)} ({m.fileName})
                       </option>
                     ))}
                   </select>
                 </div>
 
                 {(() => {
-                  const metaCfg = CONFIGURED_METADATA_FILES.find(f => f.fileName === requestMetaFile);
+                  const metaCfg = resolveMetaConfig(requestMetaFile);
                   if (!metaCfg) return null;
                   const freqLabel: Record<string, string> = { daily: 'Theo ngày', weekly: 'Theo tuần', monthly: 'Theo tháng', quarterly: 'Theo quý', yearly: 'Theo năm' };
                   const shareFormatLabel: Record<string, string> = { excel: 'File Excel', api: 'API' };
@@ -3468,7 +3802,7 @@ export function OpenDataPublishedListPage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const matchedDataset = APPROVED_CATEGORIES.find(c => c.code === scheduleFormData.datasetId);
+                const matchedRequest = dataList.find(d => d.id === scheduleRequestId);
 
                 if (scheduleFormData.frequency === 'weekly' && (!scheduleFormData.weeklyDays || scheduleFormData.weeklyDays.length === 0)) {
                   toast.error('Vui lòng chọn ít nhất một thứ trong tuần');
@@ -3494,14 +3828,20 @@ export function OpenDataPublishedListPage() {
                   } : s));
                   toast.success('Đã cập nhật lịch công bố tự động thành công');
                 } else {
-                  if (!matchedDataset) {
-                    toast.error('Vui lòng chọn tập dữ liệu mở');
+                  if (!matchedRequest) {
+                    toast.error('Vui lòng chọn yêu cầu công bố');
+                    return;
+                  }
+                  if (scheduleOf(matchedRequest.id)) {
+                    toast.error('Yêu cầu công bố này đã có lịch công bố');
                     return;
                   }
                   const newSchedule: ScheduleItem = {
                     id: Date.now(),
-                    datasetCode: matchedDataset.code,
-                    datasetName: matchedDataset.name,
+                    requestId: matchedRequest.id,
+                    datasetCode: scheduleFormData.datasetId,
+                    datasetName: matchedRequest.fileName,
+                    categoryName: matchedRequest.category,
                     frequency: scheduleFormData.frequency,
                     startTime: scheduleFormData.startTime,
                     startDate: scheduleFormData.startDate,
@@ -3533,20 +3873,30 @@ export function OpenDataPublishedListPage() {
                   <select
                     aria-label="Tập dữ liệu áp dụng"
                     disabled={isEditingSchedule}
-                    value={scheduleFormData.datasetId}
+                    value={scheduleRequestId}
                     onChange={(e) => {
-                      const code = e.target.value;
+                      // Chọn yêu cầu công bố → lấy danh mục của yêu cầu để hiển thị nguồn dữ liệu
+                      const reqId = e.target.value;
+                      const req = dataList.find(d => d.id === reqId);
+                      const code = req ? getCategoryCodeByName(req.category) : '';
                       const dbId = CATEGORY_TO_DB[code] || '';
                       const dbInfo = WAREHOUSE_DATABASES.find(db => db.id === dbId);
-                      setScheduleFormData({ ...scheduleFormData, datasetId: code, dataSource: dbInfo?.name || '' });
+                      setScheduleRequestId(reqId);
+                      setScheduleFormData({ ...scheduleFormData, datasetId: code, dataSource: dbInfo?.name || req?.dataSource || '' });
                     }}
                     className={INPUT_CLS}
                   >
-                    <option value="" disabled hidden>-- Chọn tập dữ liệu mở --</option>
-                    {APPROVED_CATEGORIES.map(c => (
-                      <option key={c.code} value={c.code}>{c.name}</option>
-                    ))}
+                    <option value="" disabled hidden>-- Chọn yêu cầu công bố --</option>
+                    {/* Mỗi yêu cầu chỉ có 1 lịch: chỉ hiện yêu cầu Chờ công bố chưa có lịch; khi sửa giữ yêu cầu hiện tại */}
+                    {dataList
+                      .filter(d => (d.status === 'scheduled' && !scheduleOf(d.id)) || d.id === scheduleRequestId)
+                      .map(d => (
+                        <option key={d.id} value={d.id}>{d.fileName}</option>
+                      ))}
                   </select>
+                  {!isEditingSchedule && !dataList.some(d => d.status === 'scheduled' && !scheduleOf(d.id)) && (
+                    <p className="mt-1 text-[12px] text-[#64748B]">Không có yêu cầu nào ở trạng thái Chờ công bố chưa có lịch.</p>
+                  )}
                 </div>
 
                 <div>

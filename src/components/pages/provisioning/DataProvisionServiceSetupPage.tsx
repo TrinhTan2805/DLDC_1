@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Settings, CheckCircle, XCircle, Share2, Search, Filter, Plus, FileText, Activity, Eye, Ban, Database, Clock, X, Trash2, Edit } from 'lucide-react';
+import { Settings, CheckCircle, XCircle, Share2, Search, Filter, Plus, FileText, Activity, Eye, Ban, Database, Clock, X, Trash2, Edit, MoreVertical, PauseCircle, PlayCircle } from 'lucide-react';
 import { Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, FIELD_LABEL, FIELD_VALUE, TOOLTIP_CLS, normalizeSearch } from '../collection/collectionUi';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from '../../ui/dropdown-menu';
+import { MenuAction, ROW_ICON_BTN } from '../collection/collectionUi';
+import {
+  DeleteBlockedModal, ReasonConfirmModal, CURRENT_USER, nowVN, type LifecycleLog, type UsageRef,
+} from '../../common/LifecycleGuard';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
+import { ConfirmModal } from '../../common/ConfirmModal';
 import { ProvisionServiceModal } from './modals/ProvisionServiceModal';
 import { ProvisionServiceApprovalModal } from './modals/ProvisionServiceApprovalModal';
 import { ProvisionServicePublishModal } from './modals/ProvisionServicePublishModal';
@@ -42,6 +48,45 @@ const formatDateTime = (dateStr: string) => {
   } catch (e) {}
   return dateStr;
 };
+
+/** Dữ liệu mẫu dịch vụ API — dùng chung với màn Công bố dữ liệu mở để kiểm tra liên kết khi xóa (log 285) */
+export const DEFAULT_PROVISION_SERVICES: any[] = [
+  { id: '1', name: 'API cung cấp dữ liệu Hộ tịch điện tử', code: 'SVC-HOTICH-001', type: 'Dữ liệu Hộ tịch', freq: 'Thời gian thực', protocol: 'REST API (JSON)', status: 'published', date: '2026-05-24 08:00:00', publishDate: '25/05/2026 09:00:00', creator: 'Hệ thống BTP', consumerUnit: 'Bộ Kế hoạch và Đầu tư, Sở Tài chính tỉnh Bắc Ninh' },
+  { id: '2', name: 'API đối soát dữ liệu đăng ký kết hôn', code: 'SVC-KETHON-002', type: 'Dữ liệu kết hôn', freq: 'Hàng ngày', protocol: 'REST API (JSON)', status: 'pending', date: '2026-05-25 09:30:00', publishDate: '', creator: 'Nguyễn Văn A', consumerUnit: 'Sở Tài chính tỉnh Bắc Ninh' },
+  { id: '3', name: 'API cung cấp thông tin khai sinh', code: 'SVC-KHAISINH-003', type: 'Dữ liệu khai sinh', freq: 'Thời gian thực', protocol: 'REST API (JSON)', status: 'draft', date: '2026-05-25 14:15:00', publishDate: '', creator: 'Trần Thị B', consumerUnit: 'Công an tỉnh Bắc Ninh' },
+  { id: '4', name: 'API đối soát dữ liệu khai tử', code: 'SVC-KHAITU-004', type: 'Dữ liệu khai tử', freq: 'Hàng tuần', protocol: 'SOAP (XML)', status: 'rejected', date: '2026-05-23 16:45:00', publishDate: '', creator: 'Lê Văn C', consumerUnit: 'Sở Y tế tỉnh Bắc Ninh' },
+  { id: '5', name: 'API cung cấp dữ liệu lý lịch tư pháp (phiên bản cũ)', code: 'SVC-LLTP-005', type: 'Dữ liệu lý lịch tư pháp', freq: 'Hàng ngày', protocol: 'REST API (JSON)', status: 'stopped', statusBeforeStop: 'published', date: '2026-03-02 10:00:00', publishDate: '05/03/2026 08:00:00', creator: 'Hệ thống BTP', consumerUnit: 'Công an tỉnh Bắc Ninh', callCount: 3150,
+    logs: [{ at: '05/03/2026 08:00', action: 'Công khai', by: 'Hệ thống BTP' }, { at: '20/11/2026 16:05', action: 'Ngừng hoạt động', by: 'Nguyễn Văn A', reason: 'Đã thay thế bằng API LLTP phiên bản 2; dừng phiên bản cũ theo kế hoạch chuyển đổi.' }] },
+  // Dịch vụ cấp dữ liệu mở cho Cổng: nguồn là yêu cầu công bố id 6 (log 285)
+  { id: '6', name: 'API cung cấp Danh sách Luật sư Việt Nam (dữ liệu mở)', code: 'SVC-OD-LUATSU-006', type: 'Dữ liệu mở', freq: 'Hàng ngày', protocol: 'REST API (JSON)', status: 'published', date: '2026-05-11 09:00:00', publishDate: '12/05/2026 08:00:00', creator: 'Hệ thống BTP', consumerUnit: 'Cổng dữ liệu mở quốc gia', isOpenDataShared: true, selectedOpenDataId: '6' },
+  // Mẫu kiểm tra Xóa (log 285): đã duyệt, chưa có đơn vị đăng ký / lượt gọi → xóa ngay không cần ngừng
+  { id: '7', name: 'API tra cứu danh sách Quản tài viên', code: 'SVC-QTV-007', type: 'Dữ liệu bổ trợ tư pháp', freq: 'Hàng ngày', protocol: 'REST API (JSON)', status: 'approved', date: '2026-12-05 10:00:00', publishDate: '', creator: 'Nguyễn Văn A', consumerUnit: '', callCount: 0 },
+  // Mẫu kiểm tra Xóa (log 285): đã ngừng, CHƯA từng được gọi, liên kết yêu cầu công bố id 8 (Đã thu hồi) → xóa API trước rồi mới xóa được yêu cầu
+  { id: '8', name: 'API cung cấp Danh sách người thực hiện TGPL 2025 (dữ liệu mở)', code: 'SVC-OD-TGPL-008', type: 'Dữ liệu mở', freq: 'Hàng ngày', protocol: 'REST API (JSON)', status: 'stopped', statusBeforeStop: 'published', date: '2025-03-12 09:00:00', publishDate: '13/03/2025 08:00:00', creator: 'Hệ thống BTP', consumerUnit: 'Cổng dữ liệu mở quốc gia', callCount: 0, isOpenDataShared: true, selectedOpenDataId: '8',
+    logs: [{ at: '13/03/2025 08:00', action: 'Công khai', by: 'Hệ thống BTP' }, { at: '15/01/2026 10:30', action: 'Ngừng hoạt động', by: 'Trần Thị B', reason: 'Dữ liệu nguồn đã thu hồi, thay bằng bản 2026.' }] }
+];
+export const PROVISION_SERVICES_VERSION = 'v5';
+/** Xóa dịch vụ ở Thiết lập điều phối → mặc định xóa luôn API cùng mã ở màn Quản lý API Cung cấp & Đối soát (log 285) */
+export const DELETED_SERVICE_CODES_KEY = 'provision_deleted_service_codes';
+export const removeFromApiManagement = (code: string) => {
+  try {
+    const codes: string[] = JSON.parse(localStorage.getItem(DELETED_SERVICE_CODES_KEY) || '[]');
+    if (!codes.includes(code)) localStorage.setItem(DELETED_SERVICE_CODES_KEY, JSON.stringify([...codes, code]));
+    const apis = JSON.parse(localStorage.getItem('provision_apis') || 'null');
+    if (Array.isArray(apis)) localStorage.setItem('provision_apis', JSON.stringify(apis.filter((a: any) => a.code !== code)));
+  } catch { /* bỏ qua */ }
+};
+/** Danh sách dịch vụ hiện tại (localStorage nếu đúng phiên bản, nếu không lấy dữ liệu mẫu) */
+export function loadProvisionServices(): any[] {
+  const saved = localStorage.getItem('provision_services');
+  if (saved && localStorage.getItem('provision_services_version') === PROVISION_SERVICES_VERSION) {
+    try { const parsed = JSON.parse(saved); if (Array.isArray(parsed) && parsed.length > 0) return parsed; } catch (e) {}
+  }
+  // Khác phiên bản → nạp lại dữ liệu mẫu và ghi nhận phiên bản mới
+  localStorage.setItem('provision_services', JSON.stringify(DEFAULT_PROVISION_SERVICES));
+  localStorage.setItem('provision_services_version', PROVISION_SERVICES_VERSION);
+  return DEFAULT_PROVISION_SERVICES;
+}
 
 export function DataProvisionServiceSetupPage() {
   const location = useLocation();
@@ -132,28 +177,53 @@ export function DataProvisionServiceSetupPage() {
     setApprovalApplied({ searchTerm: approvalSearchTerm, dataType: approvalFilterDataType, freq: approvalFilterFreq, protocol: approvalFilterProtocol, status: approvalFilterStatus });
   };
 
+  // --- Ngừng hoạt động / Kích hoạt lại / Xóa (log 285): làm ngay, không cần duyệt, bắt buộc nhập lý do ---
+  // Đang dùng = dịch vụ đang chạy (Đã duyệt / Đang công khai) có đơn vị đăng ký khai thác hoặc đã có lượt gọi
+  //   → đã có lượt gọi: không bao giờ xóa, chỉ Ngừng hoạt động; chưa có lượt gọi nhưng có đơn vị đăng ký: Ngừng rồi mới xóa.
+  const RUNNING = ['approved', 'published'];
+  const consumersOf = (svc: any): string[] => String(svc.consumerUnit || '').split(',').map((x: string) => x.trim()).filter(Boolean);
+  const callsOf = (svc: any): number => svc.callCount ?? (svc.status === 'published' ? 12480 : 0); // số lượt gọi (mẫu)
+  // Đã được khai thác (đã có lượt gọi) → KHÔNG BAO GIỜ được xóa, kể cả khi đã ngừng; chỉ được Ngừng hoạt động.
+  // Kiểm tra lượt gọi theo toàn bộ lịch sử (màn Kiểm soát & giám sát cung cấp → Nhật ký khai thác), không hiển thị số lượt.
+  const isExploited = (svc: any): boolean => callsOf(svc) > 0;
+  const serviceUsages = (svc: any): UsageRef[] => [
+    { label: 'Đã được khai thác', items: isExploited(svc) ? ['Đã có đơn vị gọi API của dịch vụ này'] : [] },
+    { label: 'Đơn vị đăng ký khai thác', items: RUNNING.includes(svc.status) ? consumersOf(svc) : [] },
+  ];
+  const [stopTarget, setStopTarget] = useState<any | null>(null);
+  const [resumeTarget, setResumeTarget] = useState<any | null>(null);
+  const [deleteBlocked, setDeleteBlocked] = useState<{ svc: any; usages: UsageRef[] } | null>(null);
+  const addLog = (svc: any, log: LifecycleLog) => ({ ...svc, logs: [...(svc.logs || []), log] });
+  const stopService = (reason: string) => {
+    if (!stopTarget) return;
+    const log = { at: nowVN(), action: 'Ngừng hoạt động', by: CURRENT_USER, reason };
+    setServices(prev => prev.map(sv => (sv.id === stopTarget.id ? { ...addLog(sv, log), status: 'stopped', statusBeforeStop: sv.status } : sv)));
+    showToast(`Đã ngừng hoạt động dịch vụ ${stopTarget.name}`);
+  };
+  const resumeService = () => {
+    if (!resumeTarget) return;
+    const log = { at: nowVN(), action: 'Kích hoạt lại', by: CURRENT_USER };
+    setServices(prev => prev.map(sv => (sv.id === resumeTarget.id ? { ...addLog(sv, log), status: sv.statusBeforeStop || 'approved' } : sv)));
+    showToast(`Đã kích hoạt lại dịch vụ ${resumeTarget.name}`);
+  };
+  const requestDelete = (svc: any) => {
+    const usages = serviceUsages(svc);
+    if (usages.some(u => u.items.length)) { setDeleteBlocked({ svc, usages }); return; }
+    setSelectedService(svc);
+    setShowDeleteConfirmModal(true);
+  };
+  const lastStopLog = (svc: any): LifecycleLog | undefined => [...(svc.logs || [])].reverse().find((l: LifecycleLog) => l.action === 'Ngừng hoạt động');
+
   const handleDeleteService = (serviceId: string) => {
+    const deleted = services.find(s => s.id === serviceId);
     setServices(services.filter(s => s.id !== serviceId));
+    if (deleted?.code) removeFromApiManagement(deleted.code);
     setShowDeleteConfirmModal(false);
     showToast("Đã xóa dịch vụ thành công!");
   };
 
   // Dynamic services list (including standard fields from UI mockups)
-  const [services, setServices] = useState<any[]>(() => {
-    const saved = localStorage.getItem('provision_services');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch (e) {}
-    }
-    return [
-      { id: '1', name: 'API cung cấp dữ liệu Hộ tịch điện tử', code: 'SVC-HOTICH-001', type: 'Dữ liệu Hộ tịch', freq: 'Thời gian thực', protocol: 'REST API (JSON)', status: 'published', date: '2026-05-24 08:00:00', publishDate: '25/05/2026 09:00:00', creator: 'Hệ thống BTP', consumerUnit: 'Bộ Kế hoạch và Đầu tư, Sở Tài chính tỉnh Bắc Ninh' },
-      { id: '2', name: 'API đối soát dữ liệu đăng ký kết hôn', code: 'SVC-KETHON-002', type: 'Dữ liệu kết hôn', freq: 'Hàng ngày', protocol: 'REST API (JSON)', status: 'pending', date: '2026-05-25 09:30:00', publishDate: '', creator: 'Nguyễn Văn A', consumerUnit: 'Sở Tài chính tỉnh Bắc Ninh' },
-      { id: '3', name: 'API cung cấp thông tin khai sinh', code: 'SVC-KHAISINH-003', type: 'Dữ liệu khai sinh', freq: 'Thời gian thực', protocol: 'REST API (JSON)', status: 'draft', date: '2026-05-25 14:15:00', publishDate: '', creator: 'Trần Thị B', consumerUnit: 'Công an tỉnh Bắc Ninh' },
-      { id: '4', name: 'API đối soát dữ liệu khai tử', code: 'SVC-KHAITU-004', type: 'Dữ liệu khai tử', freq: 'Hàng tuần', protocol: 'SOAP (XML)', status: 'rejected', date: '2026-05-23 16:45:00', publishDate: '', creator: 'Lê Văn C', consumerUnit: 'Sở Y tế tỉnh Bắc Ninh' }
-    ];
-  });
+  const [services, setServices] = useState<any[]>(() => loadProvisionServices());
 
   useEffect(() => {
     localStorage.setItem('provision_services', JSON.stringify(services));
@@ -202,6 +272,7 @@ export function DataProvisionServiceSetupPage() {
     approved: { label: 'Đã duyệt', variant: 'emerald' },
     draft: { label: 'Bản nháp', variant: 'slate' },
     rejected: { label: 'Từ chối', variant: 'red' },
+    stopped: { label: 'Ngừng hoạt động', variant: 'slate' },
   };
 
   const paginatedServices = filteredServices.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
@@ -515,6 +586,7 @@ export function DataProvisionServiceSetupPage() {
                         <option value="draft">Bản nháp</option>
                         <option value="approved">Đã duyệt</option>
                         <option value="rejected">Từ chối</option>
+                        <option value="stopped">Ngừng hoạt động</option>
                       </select>
                     </div>
                   </div>
@@ -549,7 +621,6 @@ export function DataProvisionServiceSetupPage() {
                       ) : (
                         paginatedServices.map((item) => {
                           const statusBadge = STATUS_BADGE[item.status] || STATUS_BADGE.rejected;
-                          const isDeletable = ['draft', 'pending', 'rejected'].includes(item.status);
                           return (
                           <tr key={item.id} className="group h-12 bg-white border-b border-[#E0E0E0] hover:bg-[#F8FAFC] transition-colors">
                             <td className="px-3 py-1 text-left text-black text-[13px] max-w-[360px] leading-[18px]">
@@ -560,7 +631,18 @@ export function DataProvisionServiceSetupPage() {
                             <td className="px-3 py-1 text-left text-black text-[13px] whitespace-nowrap">{item.freq}</td>
                             <td className="px-3 py-1 text-left text-black text-[13px] whitespace-nowrap">{item.protocol}</td>
                             <td className="px-3 py-1 text-left">
-                              <Badge label={statusBadge.label} variant={statusBadge.variant} />
+                              {item.status === 'stopped' && lastStopLog(item) ? (
+                                <Tooltip>
+                                  <TooltipTrigger asChild><span className="inline-flex cursor-help" tabIndex={0}><Badge label={statusBadge.label} variant={statusBadge.variant} /></span></TooltipTrigger>
+                                  <TooltipContent side="top" sideOffset={4} className={`${TOOLTIP_CLS} max-w-[320px] text-left`}>
+                                    <div className="font-semibold">Ngừng hoạt động</div>
+                                    <div>Lý do: {lastStopLog(item)?.reason}</div>
+                                    <div>Người thực hiện: {lastStopLog(item)?.by} · {lastStopLog(item)?.at}</div>
+                                  </TooltipContent>
+                                </Tooltip>
+                              ) : (
+                                <Badge label={statusBadge.label} variant={statusBadge.variant} />
+                              )}
                             </td>
                             <td className="px-3 py-1 text-left text-black text-[13px] whitespace-nowrap leading-[18px]">
                               <div>{item.creator || 'Hệ thống BTP'}</div>
@@ -619,18 +701,33 @@ export function DataProvisionServiceSetupPage() {
                                   >
                                     <Edit className="w-4 h-4" />
                                   </RowIconAction>
-                                  <RowIconAction
-                                    label="Xóa dịch vụ"
-                                    disabledReason={isDeletable ? undefined : 'Không thể xóa dịch vụ ở trạng thái này'}
-                                    onClick={() => {
-                                      if (isDeletable) {
-                                        setSelectedService(item);
-                                        setShowDeleteConfirmModal(true);
-                                      }
-                                    }}
-                                  >
-                                    <Trash2 className="w-4 h-4" />
-                                  </RowIconAction>
+                                  <DropdownMenu>
+                                    <Tooltip>
+                                      <TooltipTrigger asChild onFocus={(e: { preventDefault: () => void }) => e.preventDefault()}>
+                                        <span className="inline-flex">
+                                          <DropdownMenuTrigger asChild>
+                                            <button type="button" aria-label="Thao tác khác" className={ROW_ICON_BTN}>
+                                              <MoreVertical className="w-4 h-4" />
+                                            </button>
+                                          </DropdownMenuTrigger>
+                                        </span>
+                                      </TooltipTrigger>
+                                      <TooltipContent side="top" sideOffset={4} className={TOOLTIP_CLS}>Thao tác khác</TooltipContent>
+                                    </Tooltip>
+                                    <DropdownMenuContent align="end" className="w-56 rounded-lg border border-[#E2E8F0] bg-white shadow-lg p-1">
+                                      {item.status === 'stopped' ? (
+                                        <MenuAction icon={<PlayCircle className="w-4 h-4" />} label="Kích hoạt lại" reason={null}
+                                          onSelect={() => setResumeTarget(item)} />
+                                      ) : (
+                                        <MenuAction icon={<PauseCircle className="w-4 h-4" />} label="Ngừng hoạt động"
+                                          reason={RUNNING.includes(item.status) ? null : 'Chỉ áp dụng cho dịch vụ Đã duyệt / Đang công khai'}
+                                          onSelect={() => setStopTarget(item)} />
+                                      )}
+                                      <MenuAction icon={<Trash2 className="w-4 h-4" />} label="Xóa" danger
+                                        reason={item.status === 'pending' ? 'Dịch vụ đang chờ phê duyệt' : null}
+                                        onSelect={() => requestDelete(item)} />
+                                    </DropdownMenuContent>
+                                  </DropdownMenu>
                                 </div>
                               )}
                             </td>
@@ -656,6 +753,28 @@ export function DataProvisionServiceSetupPage() {
           )}
         </div>
       </div>
+
+      <ReasonConfirmModal
+        isOpen={!!stopTarget} onClose={() => setStopTarget(null)} onConfirm={stopService}
+        title="Ngừng hoạt động dịch vụ" subtitle="Có hiệu lực ngay, không cần phê duyệt"
+        confirmText="Ngừng hoạt động" reasonLabel="Lý do ngừng"
+        message={<>Ngừng hoạt động dịch vụ <strong className="font-medium">{stopTarget?.name}</strong> ({stopTarget?.code})? Các đơn vị sẽ không gọi được API (nhận mã lỗi 410 – Dịch vụ đã ngừng cung cấp).</>}
+      />
+      <ConfirmModal
+        isOpen={!!resumeTarget} onClose={() => setResumeTarget(null)} onConfirm={resumeService}
+        type="info" title="Kích hoạt lại dịch vụ" subtitle="Có hiệu lực ngay, không cần phê duyệt"
+        confirmText="Kích hoạt lại" cancelText="Hủy"
+        message={<>Kích hoạt lại dịch vụ <strong className="font-medium">{resumeTarget?.name}</strong> ({resumeTarget?.code})? Các đơn vị đã đăng ký được gọi API trở lại.</>}
+      />
+      <DeleteBlockedModal
+        isOpen={!!deleteBlocked} onClose={() => setDeleteBlocked(null)}
+        entityLabel="dịch vụ" name={deleteBlocked?.svc.name || ''} usages={deleteBlocked?.usages || []}
+        hint={deleteBlocked && isExploited(deleteBlocked.svc)
+          ? (RUNNING.includes(deleteBlocked.svc.status)
+            ? 'Dịch vụ đã được khai thác nên không được xóa. Có thể Ngừng hoạt động để dừng cung cấp.'
+            : 'Dịch vụ đã được khai thác nên không được xóa, chỉ giữ ở trạng thái Ngừng hoạt động.')
+          : 'Vui lòng Ngừng hoạt động dịch vụ trước khi xóa.'}
+      />
 
       <ProvisionServiceModal
         isOpen={showServiceModal}
@@ -832,7 +951,7 @@ export function DataProvisionServiceSetupPage() {
             {/* Content */}
             <div className="px-6 py-4 overflow-y-auto custom-scrollbar">
               <p className="text-[13px] text-[#020817] leading-relaxed">
-                Bạn có chắc chắn muốn xóa dịch vụ <strong className="font-medium">{selectedService.name}</strong> ({selectedService.code}) không? Hành động này không thể hoàn tác.
+                Bạn có chắc chắn muốn xóa dịch vụ <strong className="font-medium">{selectedService.name}</strong> ({selectedService.code}) không? Dịch vụ sẽ bị gỡ khỏi danh sách và tự động xóa khỏi màn Quản lý API Cung cấp &amp; Đối soát.
               </p>
             </div>
             {/* Footer */}
