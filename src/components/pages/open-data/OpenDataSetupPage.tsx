@@ -11,6 +11,8 @@ import {
   SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, formatDateVN, DateInput
 } from '../collection/collectionUi';
 import { MenuAction } from '../collection/collectionUi';
+import { DeleteBlockedModal, activeUsages, type UsageRef } from '../../common/LifecycleGuard';
+import { mockPublishedData } from './OpenDataPublishedListPage';
 
 // --- Lớp giao diện dùng chung trong file (compomennt.md 5.3, 5.4) ---
 const TH = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px]';
@@ -190,6 +192,24 @@ const mockCategories: OpenDataCategory[] = [
     version: '1.0',
     submitNote: 'Đề nghị Lãnh đạo xem xét phê duyệt danh mục dữ liệu mở "Danh sách Trọng tài viên thương mại".',
     rejectReason: 'Từ chối do dữ liệu thiếu trường thông tin bắt buộc: Số Quyết định bổ nhiệm trọng tài viên. Đề nghị bổ sung và trình duyệt lại.'
+  },
+  // Mẫu kiểm tra Xóa (log 285): đã phê duyệt nhưng chưa có Metadata / yêu cầu công bố → xóa được
+  {
+    id: '7',
+    code: 'ODC012',
+    name: 'Danh sách Quản tài viên',
+    description: 'Dữ liệu về quản tài viên và doanh nghiệp quản lý, thanh lý tài sản: họ tên, số chứng chỉ hành nghề, nơi hành nghề.',
+    dataField: 'Cục Bổ trợ tư pháp',
+    updateFrequency: 'monthly',
+    dataFormat: ['JSON', 'CSV'],
+    status: 'approved',
+    approvalStatus: 'approved',
+    createdDate: '02/12/2026',
+    updatedDate: '05/12/2026',
+    createdBy: 'Nguyễn Văn A',
+    updatedBy: 'Nguyễn Văn A',
+    version: '1.0',
+    submitNote: 'Đề nghị phê duyệt danh mục dữ liệu mở "Danh sách Quản tài viên".'
   },
 ];
 
@@ -583,6 +603,22 @@ const sampleMetadata: MetadataItem[] = [
     requiredFields: ['MaDoanhNghiep', 'TenDoanhNghiep', 'NgayCapGiepPhep'],
     createdDate: '22/02/2024',
     createdBy: 'Trần Thị Bình'
+  },
+  // ODC003 đã có yêu cầu công bố nên phải có Metadata (chuỗi Danh mục → Metadata → Yêu cầu công bố, log 285)
+  {
+    id: 'm3',
+    categoryCodes: ['ODC003'],
+    fileName: 'danh_sach_luat_su.xlsx',
+    description: 'Metadata danh sách Luật sư Việt Nam',
+    keywords: 'luật sư, bổ trợ tư pháp',
+    licenseId: 'l1',
+    format: 'File Excel',
+    source: 'CSDL Luật sư',
+    frequency: 'quarterly',
+    status: 'active',
+    requiredFields: ['HoTen', 'NgaySinh', 'SoChungChiHanhNghe'],
+    createdDate: '15/03/2024',
+    createdBy: 'Lê Văn Cường'
   }
 ];
 
@@ -656,7 +692,22 @@ interface OpenDataSetupPageProps {
 
 export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
   const [activeTab, setActiveTab] = useState<'management' | 'approval' | 'metadata' | 'license'>('management');
-  const [categories, setCategories] = useState<OpenDataCategory[]>(mockCategories);
+  // Lưu danh mục vào trình duyệt để màn Công bố dữ liệu mở dùng chung (chuỗi Danh mục → Metadata → Yêu cầu công bố, log 285)
+  const [categories, setCategories] = useState<OpenDataCategory[]>(() => {
+    const DATA_VERSION = 'v1';
+    try {
+      const saved = localStorage.getItem('open_data_categories');
+      if (saved && localStorage.getItem('open_data_categories_version') === DATA_VERSION) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch { /* dùng dữ liệu mẫu */ }
+    localStorage.setItem('open_data_categories_version', DATA_VERSION);
+    return mockCategories;
+  });
+  useEffect(() => {
+    localStorage.setItem('open_data_categories', JSON.stringify(categories));
+  }, [categories]);
   const [updateRules, setUpdateRules] = useState<OpenDataCategory[]>(mockUpdateRules);
   const [approvalList, setApprovalList] = useState<OpenDataCategory[]>(mockApprovalList);
   const [historyList, setHistoryList] = useState<HistoryRecord[]>(mockHistory);
@@ -664,7 +715,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
   const [searchTerm, setSearchTerm] = useState('');
   const [approvalFilterTab, setApprovalFilterTab] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
   const [metadataEntries, setMetadataEntries] = useState<MetadataItem[]>(() => {
-    const DATA_VERSION = 'v2';
+    const DATA_VERSION = 'v3'; // v3: thêm Metadata ODC003 (log 285)
     const saved = localStorage.getItem('open_data_metadata');
     const version = localStorage.getItem('open_data_metadata_version');
     if (saved && version === DATA_VERSION) return JSON.parse(saved);
@@ -1455,7 +1506,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
     setShowViewModal(true);
   };
 
-  const handleEdit = (category: OpenDataCategory) => {
+  const handleEdit = (category: OpenDataCategory) => { if (category.approvalStatus === 'approved' || category.approvalStatus === 'pending') return; // đã phê duyệt / chờ duyệt: không cho sửa
     setSelectedCategory(category);
     setFormData({
       code: category.code,
@@ -1475,7 +1526,23 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
     setShowEditModal(true);
   };
 
+  // Nơi đang sử dụng danh mục dữ liệu mở: Metadata + Yêu cầu công bố (màn Công bố dữ liệu mở) — log 285
+  const [deleteBlocked, setDeleteBlocked] = useState<{ category: OpenDataCategory; usages: UsageRef[] } | null>(null);
+  const getCategoryUsages = (category: OpenDataCategory): UsageRef[] => {
+    let publishList: { fileName?: string; category?: string }[] = mockPublishedData;
+    try {
+      const saved = localStorage.getItem('open_data_published');
+      if (saved) publishList = JSON.parse(saved);
+    } catch { /* dùng dữ liệu mẫu */ }
+    return [
+      { label: 'Metadata', items: metadataEntries.filter(m => m.categoryCodes.includes(category.code)).map(m => m.fileName || m.categoryCodes.join(', ')) },
+      { label: 'Yêu cầu công bố dữ liệu', items: publishList.filter(p => p.category === category.name).map(p => p.fileName || category.name) },
+    ];
+  };
+
   const handleDelete = (category: OpenDataCategory) => {
+    const usages = getCategoryUsages(category);
+    if (activeUsages(usages).length) { setDeleteBlocked({ category, usages }); return; }
     setSelectedCategory(category);
     setShowDeleteModal(true);
   };
@@ -1488,8 +1555,22 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
     }
   };
 
+  // Metadata đang được yêu cầu công bố sử dụng → không cho xóa (log 285)
+  const [metaDeleteBlocked, setMetaDeleteBlocked] = useState<{ item: MetadataItem; usages: UsageRef[] } | null>(null);
+  const getMetadataUsages = (item: MetadataItem): UsageRef[] => {
+    let publishList: { fileName?: string; category?: string; metadataFile?: string }[] = mockPublishedData;
+    try {
+      const saved = localStorage.getItem('open_data_published');
+      if (saved) publishList = JSON.parse(saved);
+    } catch { /* dùng dữ liệu mẫu */ }
+    const catNames = categories.filter(c => item.categoryCodes.includes(c.code)).map(c => c.name);
+    const used = publishList.filter(p => p.metadataFile ? p.metadataFile === item.fileName : catNames.includes(p.category || ''));
+    return [{ label: 'Yêu cầu công bố dữ liệu', items: used.map(p => p.fileName || '') }];
+  };
   const handleDeleteMetadataClick = (item: MetadataItem) => {
     if (item.status === 'active') return;
+    const usages = getMetadataUsages(item);
+    if (activeUsages(usages).length) { setMetaDeleteBlocked({ item, usages }); return; }
     setMetadataToDelete(item);
     setShowDeleteMetadataModal(true);
   };
@@ -1673,6 +1754,19 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
           : c
       ));
 
+      // Phê duyệt / Từ chối ở tab Phê duyệt → đồng bộ trạng thái sang tab Quản lý danh mục (theo mã)
+      if (activeTab === 'approval' && (approvalAction === 'approved' || approvalAction === 'rejected')) {
+        setCategories(prev => prev.map(c => c.code === selectedCategory.code
+          ? {
+            ...c,
+            status: approvalAction,
+            approvalStatus: approvalAction,
+            approvalNote: approvalAction === 'approved' ? approvalNote : c.approvalNote,
+            rejectReason: approvalAction === 'rejected' ? rejectReason : c.rejectReason
+          }
+          : c));
+      }
+
       // Submitting for approval also pushes/updates the record in the Approval tab
       // so the reviewer sees the same "Nội dung trình duyệt" when phê duyệt/từ chối.
       if (approvalAction === 'pending') {
@@ -1726,6 +1820,17 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
         }
         : c
     ));
+    // Đồng bộ trạng thái sang tab Quản lý danh mục (theo mã)
+    const codes = approvalList.filter(c => ids.includes(c.id)).map(c => c.code);
+    setCategories(prev => prev.map(c => codes.includes(c.code)
+      ? {
+        ...c,
+        status: bulkApprovalAction,
+        approvalStatus: bulkApprovalAction,
+        approvalNote: bulkApprovalAction === 'approved' ? bulkApprovalNote : c.approvalNote,
+        rejectReason: bulkApprovalAction === 'rejected' ? bulkApprovalNote : c.rejectReason
+      }
+      : c));
     setSelectedApprovalIds([]);
     setShowBulkApprovalModal(false);
     setBulkApprovalNote('');
@@ -2146,7 +2251,8 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                             <RowIconAction label="Xem chi tiết" onClick={() => handleView(category)}>
                               <Eye className="w-4 h-4" />
                             </RowIconAction>
-                            <RowIconAction label="Chỉnh sửa" onClick={() => handleEdit(category)}>
+                            <RowIconAction label="Chỉnh sửa" onClick={() => handleEdit(category)}
+                              disabledReason={category.approvalStatus === 'approved' ? 'Danh mục đã phê duyệt, không được chỉnh sửa' : category.approvalStatus === 'pending' ? 'Danh mục đang chờ duyệt' : undefined}>
                               <Edit className="w-4 h-4" />
                             </RowIconAction>
                             <DropdownMenu>
@@ -2168,7 +2274,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                                   <MenuAction icon={<Send className="w-4 h-4" />} label="Gửi duyệt" reason={getSubmitBlockReason(category)}
                                     onSelect={() => handleSubmitForApproval(category)} />
                                 )}
-                                <MenuAction icon={<Trash2 className="w-4 h-4" />} label="Xóa" reason={null} danger
+                                <MenuAction icon={<Trash2 className="w-4 h-4" />} label="Xóa" reason={category.approvalStatus === 'pending' ? 'Danh mục đang chờ duyệt' : null} danger
                                   onSelect={() => handleDelete(category)} />
                               </DropdownMenuContent>
                             </DropdownMenu>
@@ -3274,6 +3380,17 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
           </div>
         </div>
       )}
+
+      <DeleteBlockedModal
+        isOpen={!!deleteBlocked} onClose={() => setDeleteBlocked(null)}
+        entityLabel="danh mục" name={deleteBlocked?.category.name || ''} usages={deleteBlocked?.usages || []}
+        hint="Vui lòng xóa Metadata và yêu cầu công bố của danh mục trước khi xóa."
+      />
+      <DeleteBlockedModal
+        isOpen={!!metaDeleteBlocked} onClose={() => setMetaDeleteBlocked(null)}
+        entityLabel="metadata" name={metaDeleteBlocked?.item.fileName || ''} usages={metaDeleteBlocked?.usages || []}
+        hint="Vui lòng xóa các yêu cầu công bố dùng metadata này trước khi xóa."
+      />
 
       {/* Delete Modal */}
       {showDeleteModal && selectedCategory && (() => {

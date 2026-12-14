@@ -4,6 +4,7 @@ import { X, Check, FileText, Plug, LayoutTemplate, ShieldCheck, Plus, Trash2, Co
 import {
   Badge, RowIconAction, SearchableSelect, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, FIELD_LABEL, REQUIRED_MARK, SECTION_TITLE,
 } from '../../collection/collectionUi';
+import { LifecycleNotice, type LifecycleLog } from '../../../common/LifecycleGuard';
 import { ScopeFieldSection, isScopeFieldsComplete } from '../scope/ScopeFieldSection';
 import { type ScopeField, getServiceScopeMap, scopeFieldsOf, setServiceScopeFields } from '../scope/scopeData';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
@@ -250,11 +251,13 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
 
       // Load open data list and fallback
       const savedOpenData = localStorage.getItem('open_data_published');
-      let list = [];
+      let list: any[] = [];
+      let allOpenData: any[] = [];
       if (savedOpenData) {
         try {
           const parsed = JSON.parse(savedOpenData);
           if (Array.isArray(parsed)) {
+            allOpenData = parsed;
             list = parsed.filter((item: any) => item.status === 'approved');
           }
         } catch (e) {
@@ -263,6 +266,12 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
       }
       if (list.length === 0) {
         list = defaultOpenDataList;
+      }
+      // Dịch vụ đã liên kết với yêu cầu nay không còn Đã công bố (VD: Đã thu hồi) → vẫn hiện tên tệp đang liên kết (log 285)
+      const linkedId = service?.selectedOpenDataId;
+      if (linkedId && !list.some((it: any) => String(it.id) === String(linkedId))) {
+        const linked = allOpenData.find((it: any) => String(it.id) === String(linkedId));
+        if (linked) list = [...list, { ...linked, notSelectable: true }];
       }
       setOpenDataList(list);
 
@@ -608,7 +617,16 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
             </button>
 
         {/* Main Content Area */}
-        <fieldset disabled={isViewMode} className={`flex-1 min-w-0 m-0 p-0 border-0 overflow-y-auto bg-white pl-6 pr-14 py-4 custom-scrollbar ${isViewMode ? 'pointer-events-none' : ''}`}>
+        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto bg-white pl-6 pr-14 py-4 custom-scrollbar">
+        {/* Cuộn ở div ngoài: fieldset chế độ xem có pointer-events-none nên không nhận lăn chuột */}
+        <fieldset disabled={isViewMode} className={`min-w-0 m-0 p-0 border-0 ${isViewMode ? 'pointer-events-none' : ''}`}>
+          {/* Dịch vụ đã ngừng hoạt động: lý do + người + thời gian (log 285) */}
+          {service?.status === 'stopped' && (
+            <div className="mb-4">
+              <LifecycleNotice title="Dịch vụ đã ngừng hoạt động"
+                log={[...((service?.logs || []) as LifecycleLog[])].reverse().find(l => l.action === 'Ngừng hoạt động')} />
+            </div>
+          )}
           {/* TAB 1: Thông tin chung */}
           {activeTab === 'general' && (
             <div className="space-y-6 animate-in fade-in duration-300">
@@ -652,8 +670,8 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
                           >
                             <option value="" disabled hidden>-- Chọn tệp dữ liệu mở (đã công bố) --</option>
                             {openDataList.map((item) => (
-                              <option key={item.id} value={item.id}>
-                                {item.fileName} ({item.category})
+                              <option key={item.id} value={item.id} disabled={item.notSelectable}>
+                                {item.fileName} ({item.category}){item.notSelectable ? (item.status === 'revoked' ? ' – Đã thu hồi' : ' – Không còn công bố') : ''}
                               </option>
                             ))}
                           </select>
@@ -1235,6 +1253,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
             </div>
           )}
         </fieldset>
+        </div>
           </div>
         </div>
 
