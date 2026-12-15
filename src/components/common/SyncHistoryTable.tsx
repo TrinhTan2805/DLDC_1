@@ -91,7 +91,7 @@ export function SyncHistoryTable({ records, isCollapsed = false }: SyncHistoryTa
             {records.length} lần
           </span>
         </div>
-        <button className="px-4 py-2 text-sm text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+        <button className="px-4 py-2 text-sm bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors">
           Làm mới
         </button>
       </div>

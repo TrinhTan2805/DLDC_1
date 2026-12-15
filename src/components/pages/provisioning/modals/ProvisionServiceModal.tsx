@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Check, FileText, Plug, LayoutTemplate, ShieldCheck, Plus, Trash2, Code, Key, Copy, Eye, EyeOff, Database, Send, Save, ArrowLeft, Pencil, Clock, ChevronDown } from 'lucide-react';
 import {
-  Badge, RowIconAction, SearchableSelect, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, FIELD_LABEL, REQUIRED_MARK, SECTION_TITLE,
-} from '../../collection/collectionUi';
+  Badge, RowIconAction, SearchableSelect, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, FIELD_LABEL, REQUIRED_MARK, SECTION_TITLE, BTN_CANCEL, BTN_OUTLINE_BLUE } from '../../collection/collectionUi';
 import { LifecycleNotice, type LifecycleLog } from '../../../common/LifecycleGuard';
 import { ScopeFieldSection, isScopeFieldsComplete } from '../scope/ScopeFieldSection';
 import { type ScopeField, getServiceScopeMap, scopeFieldsOf, setServiceScopeFields } from '../scope/scopeData';
@@ -612,7 +611,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
 
           {/* Nội dung bước */}
           <div className="relative flex-1 min-w-0 flex flex-col">
-            <button type="button" title="Đóng" aria-label="Đóng" onClick={onClose} className={`absolute top-3 right-4 z-10 ${BTN_GHOST_ICON}`}>
+            <button type="button" title="Đóng" aria-label="Đóng" onClick={onClose} className={`absolute top-3 right-4 z-10 ${BTN_GHOST_ICON} text-[#64748B] hover:bg-[#F1F5F9]`}>
               <X className="w-5 h-5" />
             </button>
 
@@ -886,7 +885,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
                               <Database className="w-4 h-4 text-blue-600" />
                               Bảng liên kết bổ sung ({joinedTables.length})
                             </h5>
-                            <button type="button" onClick={handleAddJoinTable} className={BTN_OUTLINE}>
+                            <button type="button" onClick={handleAddJoinTable} className={BTN_PRIMARY}>
                               <Plus className="w-4 h-4" /> Thêm bảng liên kết
                             </button>
                           </div>
@@ -1001,7 +1000,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
                         <button
                           type="button"
                           onClick={handleAddDataField}
-                          className={BTN_OUTLINE}
+                          className={BTN_OUTLINE_BLUE}
                           title="Thêm trường dữ liệu gốc"
                         >
                           <Plus className="w-4 h-4" /> Thêm trường dữ liệu
@@ -1266,11 +1265,11 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
               </button>
             ) : (
               <>
-                <button type="button" title="Lưu tạm" aria-label="Lưu tạm" onClick={handleSaveDraft} className={BTN_OUTLINE}>
+                <button type="button" title="Lưu tạm" aria-label="Lưu tạm" onClick={handleSaveDraft} className={BTN_OUTLINE_BLUE}>
                   <Save className="w-4 h-4" />
                   Lưu tạm
                 </button>
-                <button type="button" title="Hủy bỏ" aria-label="Hủy bỏ" onClick={onClose} className={BTN_OUTLINE}>
+                <button type="button" title="Hủy bỏ" aria-label="Hủy bỏ" onClick={onClose} className={BTN_CANCEL}>
                   Hủy bỏ
                 </button>
                 {activeTab !== 'general' && (

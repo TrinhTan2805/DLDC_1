@@ -75,7 +75,7 @@ export function DataSharingPage() {
                   <p className="text-gray-500 text-sm">{request.date}</p>
                 </div>
               ))}
-              <button className="w-full py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm text-gray-700">
+              <button className="w-full py-2 rounded-lg text-sm bg-transparent text-[#155DFC] hover:bg-[#F1F5F9]">
                 Xem tất cả
               </button>
             </div>
@@ -109,7 +109,7 @@ export function DataSharingPage() {
                   <p className="text-gray-500 text-sm">{request.date}</p>
                 </div>
               ))}
-              <button className="w-full py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm text-gray-700">
+              <button className="w-full py-2 rounded-lg text-sm bg-transparent text-[#155DFC] hover:bg-[#F1F5F9]">
                 Xem tất cả
               </button>
             </div>

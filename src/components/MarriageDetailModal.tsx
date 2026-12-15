@@ -197,7 +197,7 @@ export function MarriageDetailModal({
               <h3 className="text-lg font-bold">Nhập giá trị lọc</h3>
               <button 
                 onClick={() => setValueModal({ ...valueModal, isOpen: false })} 
-                className="text-white hover:bg-white/20 p-1 rounded transition-colors"
+                className="hover:bg-white/20 p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -236,13 +236,13 @@ export function MarriageDetailModal({
             <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
               <button 
                 onClick={saveValue}
-                className="px-6 py-2 bg-blue-600 text-white rounded font-medium text-sm hover:bg-blue-700 transition-colors"
+                className="px-6 py-2 rounded font-medium text-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 Lưu
               </button>
               <button 
                 onClick={() => setValueModal({ ...valueModal, isOpen: false })}
-                className="px-6 py-2 bg-slate-500 text-white rounded font-medium text-sm hover:bg-slate-600 transition-colors"
+                className="px-6 py-2 rounded font-medium text-sm transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -281,7 +281,7 @@ export function MarriageDetailModal({
               </div>
               <button
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600"
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng"
               >
                 <X className="w-5 h-5" />
@@ -332,7 +332,7 @@ export function MarriageDetailModal({
                 <h3 className="text-lg font-bold text-slate-900">Chi tiết bản ghi</h3>
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-slate-200 text-slate-600 transition-colors"
+                  className="w-9 h-9 flex items-center justify-center rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                   title="Đóng chi tiết"
                 >
                   <X className="w-5 h-5" />
@@ -495,7 +495,7 @@ export function MarriageDetailModal({
               <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-3 flex-shrink-0 bg-white">
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2 text-sm"
+                  className="px-4 py-2 rounded-lg flex items-center gap-2 text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   <XCircle className="w-4 h-4" />
                   Đóng

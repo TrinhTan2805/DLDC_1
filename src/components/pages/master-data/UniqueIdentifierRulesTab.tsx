@@ -4,8 +4,7 @@ import { toast } from 'sonner';
 import { BaseModal } from '../../common/BaseModal';
 import {
   Badge, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK,
-  FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS,
-} from '../collection/collectionUi';
+  FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, BTN_CANCEL } from '../collection/collectionUi';
 
 // Tạm ẩn nút Chỉnh sửa/Xóa theo yêu cầu — chỉ ẩn giao diện, không xóa code/luồng xử lý
 const SHOW_EDIT_DELETE_ACTIONS = false;
@@ -472,7 +471,7 @@ export function UniqueIdentifierRulesTab({ readOnly = false }: { readOnly?: bool
         customHeaderIcon={<Hash className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" />}
         footer={
           <>
-            <button onClick={handleCloseForm} className={BTN_OUTLINE}>
+            <button onClick={handleCloseForm} className={BTN_CANCEL}>
               Hủy
             </button>
             <button onClick={handleSubmit} className={BTN_PRIMARY}>
@@ -649,7 +648,7 @@ export function UniqueIdentifierRulesTab({ readOnly = false }: { readOnly?: bool
         customHeaderIcon={<Send className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" />}
         footer={
           <>
-            <button onClick={handleCloseApprovalModal} className={BTN_OUTLINE}>
+            <button onClick={handleCloseApprovalModal} className={BTN_CANCEL}>
               Hủy
             </button>
             <button onClick={handleConfirmApprove} disabled={!selectedApprover} className={BTN_PRIMARY}>
@@ -726,7 +725,7 @@ export function UniqueIdentifierRulesTab({ readOnly = false }: { readOnly?: bool
         customHeaderIcon={<Trash2 className="w-5 h-5 text-[#DC2626] mr-3 flex-shrink-0" />}
         footer={
           <>
-            <button onClick={() => setDeleteId(null)} className={BTN_OUTLINE}>
+            <button onClick={() => setDeleteId(null)} className={BTN_CANCEL}>
               Hủy
             </button>
             <button onClick={handleConfirmDelete} className={BTN_DESTRUCTIVE}>

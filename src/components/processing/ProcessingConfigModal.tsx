@@ -90,7 +90,7 @@ export function ProcessingConfigModal({
           <h3 className="text-slate-900">{title}</h3>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-600" />
           </button>
@@ -232,13 +232,13 @@ export function ProcessingConfigModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Save className="w-4 h-4" />
               Lưu

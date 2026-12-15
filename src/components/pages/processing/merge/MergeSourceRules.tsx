@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronUp, Plus, Trash2, Eraser, ListChecks, Shuffle, X, SquarePen } from 'lucide-react';
-import { BTN_FOCUS, BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, RowIconAction, tabClass } from '../../collection/collectionUi';
+import { BTN_FOCUS, BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_PRIMARY, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, RowIconAction, tabClass } from '../../collection/collectionUi';
 import {
   MergeSourceDataset, SourceRule, SourceRuleKind, RuleGroup, RULE_KINDS, RULE_INPUTS, RULE_GROUP_LABEL,
   countRules, inputEnabled, ruleIncomplete, SORT_DIR_LABEL, type SortDir,
@@ -122,7 +122,7 @@ export function MergeSourceRules({ dataset, rules, onChange, showErrors, readOnl
             ))}
             {lock && !sorts.length && <div className={`${ctrl} flex items-center text-[#64748B]`}>Không sắp xếp</div>}
             {!lock && (
-              <button type="button" className={`${BTN_OUTLINE} !h-8`} onClick={() => setSorts([...sorts, { field: '', dir: 'desc' }])}>
+              <button type="button" className={`${BTN_OUTLINE_BLUE} !h-8`} onClick={() => setSorts([...sorts, { field: '', dir: 'desc' }])}>
                 <Plus className="w-4 h-4" /> Thêm cột sắp xếp
               </button>
             )}
@@ -198,7 +198,7 @@ export function MergeSourceRules({ dataset, rules, onChange, showErrors, readOnl
                 })}
                 {!readOnly && (
                   <div className="flex items-center justify-between gap-3">
-                    <button type="button" onClick={() => addRule(k.kind)} className={BTN_OUTLINE}>
+                    <button type="button" onClick={() => addRule(k.kind)} className={BTN_PRIMARY}>
                       <Plus className="w-4 h-4" /> Thêm quy tắc
                     </button>
                     {list.some(r => r.editing) && <button type="button" onClick={() => saveBlock(k.kind)} className={BTN_PRIMARY}>Lưu quy tắc</button>}

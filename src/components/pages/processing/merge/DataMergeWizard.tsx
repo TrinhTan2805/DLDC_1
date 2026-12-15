@@ -8,7 +8,7 @@ import { BaseModal } from '../../../common/BaseModal';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../../ui/tooltip';
 import { ConfirmModal } from '../../../common/ConfirmModal';
 import {
-  Badge, TruncatedText, BTN_OUTLINE, BTN_PRIMARY, BTN_FOCUS, RowIconAction, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE,
+  Badge, TruncatedText, BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_CANCEL, BTN_PRIMARY, BTN_FOCUS, RowIconAction, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE,
   SECTION_TITLE, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, TABLE_WRAP_CLS, TOOLTIP_CLS, SearchableSelect, normalizeSearch,
 } from '../../collection/collectionUi';
 import { initialTargetDatabases } from '../mockTargetDatabases';
@@ -396,7 +396,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
             </table>
           </div>
         )}
-        <button type="button" className={`${BTN_OUTLINE} ${list.length ? '' : ''}`} onClick={() => onChange([...list, emptyWhere()])}>
+        <button type="button" className={`${BTN_OUTLINE_BLUE} ${list.length ? '' : ''}`} onClick={() => onChange([...list, emptyWhere()])}>
           <Plus className="w-4 h-4" /> Thêm điều kiện lọc
         </button>
       </>
@@ -480,7 +480,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
             </table>
           </div>
         )}
-        <button type="button" className={BTN_OUTLINE} onClick={() => update({ filters: [...cfg.filters, emptyWhere()] })}>
+        <button type="button" className={BTN_OUTLINE_BLUE} onClick={() => update({ filters: [...cfg.filters, emptyWhere()] })}>
           <Plus className="w-4 h-4" /> Thêm điều kiện lọc
         </button>
       </>
@@ -662,10 +662,10 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
 
   const footer = (
     <div className="flex items-center justify-between w-full gap-3">
-      <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy</button>
+      <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy</button>
       <div className="flex items-center gap-3">
         {step > 1 && <button type="button" onClick={() => { setErrors({}); setStep(step - 1); }} className={BTN_OUTLINE}>Quay lại</button>}
-        {step > 1 && <button type="button" onClick={() => save(false)} className={BTN_OUTLINE}>Lưu nháp</button>}
+        {step > 1 && <button type="button" onClick={() => save(false)} className={BTN_OUTLINE_BLUE}>Lưu nháp</button>}
         {step < LAST_STEP && <button type="button" onClick={goNext} className={BTN_PRIMARY}>Tiếp theo</button>}
         {step === LAST_STEP && <button type="button" onClick={() => save(true)} className={BTN_PRIMARY}>Lưu và kích hoạt</button>}
       </div>
@@ -867,7 +867,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <div className={LABEL_CLS}>Bảng nối thêm <span className={REQUIRED_MARK}>*</span></div>
-                    <button type="button" onClick={suggestConditions} className={`${BTN_OUTLINE} !h-8`}>
+                    <button type="button" onClick={suggestConditions} className={`${BTN_OUTLINE_BLUE} !h-8`}>
                       <Sparkles className="w-4 h-4" /> Gợi ý điều kiện
                     </button>
                   </div>
@@ -993,7 +993,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                                         </tbody>
                                       </table>
                                       </div>
-                                      <button type="button" className={`${BTN_OUTLINE} !h-8`} onClick={() => setJoin(i, { conditions: [...j.conditions, emptyValueCondition()] })}>
+                                      <button type="button" className={`${BTN_OUTLINE_BLUE} !h-8`} onClick={() => setJoin(i, { conditions: [...j.conditions, emptyValueCondition()] })}>
                                         <Plus className="w-4 h-4" /> Thêm điều kiện
                                       </button>
                                     </div>
@@ -1006,7 +1006,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                       </tbody>
                     </table>
                   </div>
-                  <button type="button" onClick={addJoin} className={`${BTN_OUTLINE} mt-3`} disabled={!unusedSources.length || !cfg.baseTable}>
+                  <button type="button" onClick={addJoin} className={`${BTN_OUTLINE_BLUE} mt-3`} disabled={!unusedSources.length || !cfg.baseTable}>
                     <Plus className="w-4 h-4" /> Thêm bảng nối
                   </button>
                 </div>
@@ -1024,7 +1024,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                       <option value="distinct">Chỉ giữ 1 dòng ({unionLabel(false)})</option>
                     </select>
                   </div>
-                  <button type="button" className={`${BTN_OUTLINE} !h-8`} onClick={() => update({ unionColumns: autoUnionFor(cfg) })}>
+                  <button type="button" className={`${BTN_OUTLINE_BLUE} !h-8`} onClick={() => update({ unionColumns: autoUnionFor(cfg) })}>
                     <Sparkles className="w-4 h-4" /> Tự khớp theo tên
                   </button>
                 </div>
@@ -1070,7 +1070,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                   </div>
                 </div>
                 {errorBox('union')}
-                <button type="button" className={`${BTN_OUTLINE} mt-3`} onClick={() => update({ unionColumns: [...cfg.unionColumns, { name: '', refs: {} }] })}>
+                <button type="button" className={`${BTN_OUTLINE_BLUE} mt-3`} onClick={() => update({ unionColumns: [...cfg.unionColumns, { name: '', refs: {} }] })}>
                   <Plus className="w-4 h-4" /> Thêm cột
                 </button>
               </div>
@@ -1185,7 +1185,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                 </div>
               )}
               {errorBox('order')}
-              <button type="button" className={BTN_OUTLINE} disabled={!orderOptions.length} onClick={() => update({ orderBy: [...cfg.orderBy, { field: '', dir: 'asc' }] })}>
+              <button type="button" className={BTN_OUTLINE_BLUE} disabled={!orderOptions.length} onClick={() => update({ orderBy: [...cfg.orderBy, { field: '', dir: 'asc' }] })}>
                 <Plus className="w-4 h-4" /> Thêm cột sắp xếp
               </button>
             </div>
@@ -1251,7 +1251,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                 <div className="flex items-start justify-between gap-3">
                   <span />
                   {tableMode === 'new' && (
-                    <button type="button" className={`${BTN_OUTLINE} shrink-0`} onClick={recreateColumns}>
+                    <button type="button" className={`${BTN_OUTLINE_BLUE} shrink-0`} onClick={recreateColumns}>
                       <Sparkles className="w-4 h-4" /> Tạo lại cột theo kết quả kết hợp
                     </button>
                   )}
@@ -1370,7 +1370,7 @@ export function DataMergeWizard({ isOpen, onClose, initial, onSave }: DataMergeW
                 </div>
                 <div className="flex items-start justify-between gap-3">
                   {tableMode === 'new' ? (
-                    <button type="button" className={BTN_OUTLINE}
+                    <button type="button" className={BTN_OUTLINE_BLUE}
                       onClick={() => update({ newTableColumns: [...(cfg.newTableColumns || []), { name: '', type: 'NVARCHAR2(200)', nullable: true }] })}>
                       <Plus className="w-4 h-4" /> Thêm cột
                     </button>

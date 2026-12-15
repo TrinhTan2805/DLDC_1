@@ -337,7 +337,7 @@ export function BackupPage() {
                                 type="button"
                                 aria-label="Xóa"
                                 onClick={() => openDeleteModal(backup)}
-                                className={`${ROW_ICON_BTN} !text-[#DC2626] hover:!bg-[#FEF2F2]`}
+                                className={`${ROW_ICON_BTN} !text-[#DC2626] hover:!bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEF2F2]`}
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>

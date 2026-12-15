@@ -233,7 +233,7 @@ export function ErrorRecordsList({ dataName, onClose }: ErrorRecordsListProps) {
               <h3 className="text-slate-900">Danh sách Bản ghi Lỗi</h3>
               <p className="text-sm text-slate-500 mt-1">{dataName}</p>
             </div>
-            <button onClick={onClose} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+            <button onClick={onClose} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
               <X className="w-6 h-6" />
             </button>
           </div>
@@ -340,7 +340,7 @@ export function ErrorRecordsList({ dataName, onClose }: ErrorRecordsListProps) {
                         <>
                           <button 
                             onClick={() => handleSendToSource(record)}
-                            className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                             title="Gửi hệ thống nguồn"
                           >
                             <Send className="w-4 h-4" />
@@ -364,18 +364,18 @@ export function ErrorRecordsList({ dataName, onClose }: ErrorRecordsListProps) {
           <div className="flex gap-3">
             <button 
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               Đóng
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-700 transition-colors">
+            <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
               <Download className="w-4 h-4" />
               Xuất danh sách lỗi
             </button>
             {stats.unprocessed > 0 && (
               <button 
                 onClick={handleSendAll}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Send className="w-4 h-4" />
                 Gửi tất cả về hệ thống nguồn
@@ -481,13 +481,13 @@ export function ErrorRecordsList({ dataName, onClose }: ErrorRecordsListProps) {
                   setShowSendToSourceModal(false);
                   setSelectedRecord(null);
                 }}
-                className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg text-sm transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={confirmSendToSource}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Send className="w-4 h-4" />
                 Xác nhận gửi về hệ thống nguồn
@@ -554,13 +554,13 @@ export function ErrorRecordsList({ dataName, onClose }: ErrorRecordsListProps) {
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowSendAllModal(false)}
-                className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg text-sm transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={confirmSendAll}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Send className="w-4 h-4" />
                 Xác nhận gửi tất cả

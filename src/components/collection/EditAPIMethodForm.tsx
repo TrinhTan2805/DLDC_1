@@ -213,7 +213,7 @@ export function EditAPIMethodForm({ method, onBack, onSave }: EditAPIMethodFormP
                         <button
                           type="button"
                           onClick={() => removeHeader(index)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
+                          className="p-2 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                         >
                           <X className="w-5 h-5" />
                         </button>
@@ -257,7 +257,7 @@ export function EditAPIMethodForm({ method, onBack, onSave }: EditAPIMethodFormP
                         <button
                           type="button"
                           onClick={() => removeParameter(index)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors"
+                          className="p-2 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                         >
                           <X className="w-5 h-5" />
                         </button>
@@ -369,13 +369,13 @@ export function EditAPIMethodForm({ method, onBack, onSave }: EditAPIMethodFormP
       <div className="flex justify-end gap-3">
         <button
           onClick={onBack}
-          className="px-6 py-2 border border-slate-300 rounded-lg text-base hover:bg-slate-50 transition-colors"
+          className="px-6 py-2 rounded-lg text-base transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
         >
           Hủy bỏ
         </button>
         <button 
           onClick={onSave}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg text-base hover:bg-blue-700 transition-colors"
+          className="px-6 py-2 rounded-lg text-base transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           Lưu thay đổi
         </button>

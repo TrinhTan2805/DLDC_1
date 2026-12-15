@@ -95,14 +95,14 @@ export function MasterDataDetailPage({ categoryName, categoryId }: MasterDataDet
             Import
           </button>
           <button 
-            className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2"
+            className="px-4 py-2 rounded-lg flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             <Download className="w-4 h-4" />
             Export
           </button>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 bg-slate-700 text-white rounded-lg hover:bg-slate-800 flex items-center gap-2"
+            className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Plus className="w-4 h-4" />
             Thêm mới
@@ -242,10 +242,10 @@ export function MasterDataDetailPage({ categoryName, categoryId }: MasterDataDet
                       <td className="px-4 py-3 text-sm text-slate-700">{item.updatedBy}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Chỉnh sửa">
+                          <button className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                             <SquarePen className="w-4 h-4" />
                           </button>
-                          <button className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                          <button className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>

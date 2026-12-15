@@ -14,8 +14,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON,
   ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch
-} from '../collection/collectionUi';
+  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, BTN_CANCEL } from '../collection/collectionUi';
 import { MenuAction } from '../collection/collectionUi';
 
 type TabType = 'setup' | 'attributes' | 'merge-rules' | 'relationships' | 'identifier-rules' | 'approval';
@@ -914,7 +913,7 @@ export function MasterDataScaleManagementPage() {
                               <button
                                 type="button"
                                 onClick={() => setSourceFormOpen(true)}
-                                className={BTN_OUTLINE}
+                                className={BTN_PRIMARY}
                               >
                                 <Plus className="w-4 h-4" /> Thêm nguồn
                               </button>
@@ -936,7 +935,7 @@ export function MasterDataScaleManagementPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveSource(src.id)}
-                                  className="p-0.5 rounded text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                                  className="p-0.5 rounded transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 text-[#DC2626] hover:bg-[#FEF2F2]"
                                   title="Xóa nguồn"
                                   aria-label="Xóa nguồn"
                                 >
@@ -1064,7 +1063,7 @@ export function MasterDataScaleManagementPage() {
                       </div>
 
                       <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3 shrink-0">
-                        <button type="button" onClick={handleCloseForm} className={BTN_OUTLINE}>
+                        <button type="button" onClick={handleCloseForm} className={BTN_CANCEL}>
                           Hủy
                         </button>
                         <button type="button" onClick={handleSubmit} className={BTN_PRIMARY}>
@@ -1762,7 +1761,7 @@ export function MasterDataScaleManagementPage() {
                 </p>
               </div>
               <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3 shrink-0">
-                <button type="button" onClick={() => setDeleteConfirmId(null)} className={BTN_OUTLINE}>
+                <button type="button" onClick={() => setDeleteConfirmId(null)} className={BTN_CANCEL}>
                   Hủy
                 </button>
                 <button type="button" onClick={handleConfirmDelete} className={BTN_DESTRUCTIVE}>
@@ -1836,7 +1835,7 @@ export function MasterDataScaleManagementPage() {
               </div>
 
               <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3 shrink-0">
-                <button type="button" onClick={handleCloseApprovalModal} className={BTN_OUTLINE}>
+                <button type="button" onClick={handleCloseApprovalModal} className={BTN_CANCEL}>
                   Hủy
                 </button>
                 <button

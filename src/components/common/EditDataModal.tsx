@@ -53,7 +53,7 @@ export function EditDataModal({
       <button
  type="button"
  onClick={handleCancel}
- className="px-6 py-2.5 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 transition-all active:scale-95 text-sm"
+ className="px-6 py-2.5 bg-[#6C757D] text-white rounded-xl hover:bg-[#5A6268] transition-all active:scale-95 text-sm"
  >
         Hủy
       </button>

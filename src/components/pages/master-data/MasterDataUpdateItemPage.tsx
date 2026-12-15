@@ -7,8 +7,7 @@ import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass,
   BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS,
   INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch,
-} from '../collection/collectionUi';
+  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, BTN_CANCEL, BTN_SUCCESS } from '../collection/collectionUi';
 import { MenuAction } from '../collection/collectionUi';
 
 // --- Lớp giao diện dùng chung trong file (compomennt.md 5.3, 5.4, 5.6.1) ---
@@ -1222,7 +1221,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
                 <span className="text-[13px] text-[#475569]">
                   Đã chọn: <span className="font-medium text-blue-600">{selectedApprovalIds.length}</span> bản ghi
                 </span>
-                <button type="button" onClick={handleBulkApprove} className={BTN_PRIMARY}>
+                <button type="button" onClick={handleBulkApprove} className={BTN_SUCCESS}>
                   <CheckCircle2 className="w-4 h-4" />
                   Phê duyệt hàng loạt
                 </button>
@@ -1406,7 +1405,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
               ))}
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={handleCloseEdit} className={BTN_OUTLINE}>Hủy bỏ</button>
+              <button type="button" onClick={handleCloseEdit} className={BTN_CANCEL}>Hủy bỏ</button>
               <button type="button" onClick={handleSaveEdit} className={BTN_PRIMARY}>
                 <Check className="w-4 h-4" />
                 Lưu thay đổi
@@ -1459,7 +1458,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={handleCloseSendApproval} className={BTN_OUTLINE}>Hủy bỏ</button>
+              <button type="button" onClick={handleCloseSendApproval} className={BTN_CANCEL}>Hủy bỏ</button>
               <button type="button" onClick={handleConfirmSendApproval} disabled={!sendApprovalApprover} className={BTN_PRIMARY}>
                 <Send className="w-4 h-4" />
                 Gửi duyệt
@@ -1497,7 +1496,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setRejectModal({ open: false, ids: [], reason: '' })} className={BTN_OUTLINE}>Hủy bỏ</button>
+              <button type="button" onClick={() => setRejectModal({ open: false, ids: [], reason: '' })} className={BTN_CANCEL}>Hủy bỏ</button>
               <button type="button" onClick={handleConfirmReject} className={BTN_DESTRUCTIVE}>
                 <XCircle className="w-4 h-4" />
                 Xác nhận từ chối
@@ -1535,7 +1534,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setUnapproveModal({ open: false, id: '', reason: '' })} className={BTN_OUTLINE}>Hủy bỏ</button>
+              <button type="button" onClick={() => setUnapproveModal({ open: false, id: '', reason: '' })} className={BTN_CANCEL}>Hủy bỏ</button>
               <button type="button" onClick={handleConfirmUnapprove} className={BTN_DESTRUCTIVE}>
                 <RotateCcw className="w-4 h-4" />
                 Xác nhận hủy phê duyệt
@@ -1859,7 +1858,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setShowSyncModal(false)} className={BTN_OUTLINE}>Hủy</button>
+              <button type="button" onClick={() => setShowSyncModal(false)} className={BTN_CANCEL}>Hủy</button>
               <button type="button" onClick={handleConfirmSync} className={BTN_PRIMARY}>
                 <RefreshCw className="w-4 h-4" />
                 Bắt đầu đồng bộ
@@ -2084,7 +2083,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setDeleteModal({ open: false, id: '' })} className={BTN_OUTLINE}>Hủy bỏ</button>
+              <button type="button" onClick={() => setDeleteModal({ open: false, id: '' })} className={BTN_CANCEL}>Hủy bỏ</button>
               <button type="button" onClick={handleConfirmDelete} className={BTN_DESTRUCTIVE}>
                 <Trash2 className="w-4 h-4" />
                 Xác nhận xóa

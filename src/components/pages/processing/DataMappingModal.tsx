@@ -5,7 +5,7 @@ import { BaseModal } from '../../common/BaseModal';
 import { TargetDatabase, mockTables, mockColumns } from './mockTargetDatabases';
 import { MergeSplitModal } from './MergeSplitModal';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
-import { Badge, BTN_OUTLINE, BTN_PRIMARY, BTN_FOCUS, INPUT_CLS, TOOLTIP_CLS, normalizeSearch } from '../collection/collectionUi';
+import { Badge, BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_PRIMARY, BTN_CANCEL, BTN_FOCUS, INPUT_CLS, TOOLTIP_CLS, normalizeSearch } from '../collection/collectionUi';
 
 interface DataMappingModalProps {
   isOpen: boolean;
@@ -228,7 +228,7 @@ export function DataMappingModal({ isOpen, onClose, targetDatabase, sourceDatase
 
   const footer = (
     <>
-      <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+      <button type="button" onClick={onClose} className={BTN_CANCEL}>
         Hủy
       </button>
       <button type="button" onClick={handleSaveConfig} className={BTN_PRIMARY}>
@@ -252,7 +252,7 @@ export function DataMappingModal({ isOpen, onClose, targetDatabase, sourceDatase
             <button
               type="button"
               onClick={isAutoMapped ? resetMapping : handleAutoMap}
-              className={isAutoMapped ? BTN_OUTLINE : ACCENT_BTN}
+              className={isAutoMapped ? BTN_OUTLINE : BTN_OUTLINE_BLUE}
             >
               {isAutoMapped ? <X className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
               {isAutoMapped ? 'Hủy tự động' : 'Tự động ánh xạ'}
@@ -352,7 +352,7 @@ export function DataMappingModal({ isOpen, onClose, targetDatabase, sourceDatase
                     <div className="shrink-0 flex items-center gap-0.5 -mt-1 -mr-1">
                       {isMapped && !isAutoMapped && (
                         <WithTooltip label="Bỏ ánh xạ">
-                          <button type="button" aria-label="Bỏ ánh xạ" onClick={(e) => unmapField(field.name, e)} className={`${CARD_ICON_BTN} hover:text-[#DC2626]`}>
+                          <button type="button" aria-label="Bỏ ánh xạ" onClick={(e) => unmapField(field.name, e)} className={`${CARD_ICON_BTN} !text-[#DC2626]`}>
                             <X className="w-4 h-4" />
                           </button>
                         </WithTooltip>
@@ -370,7 +370,7 @@ export function DataMappingModal({ isOpen, onClose, targetDatabase, sourceDatase
                             </button>
                           </WithTooltip>
                           <WithTooltip label="Xóa">
-                            <button type="button" aria-label="Xóa" onClick={(e) => deleteCustomField(field.id, e)} className={`${CARD_ICON_BTN} hover:text-[#DC2626]`}>
+                            <button type="button" aria-label="Xóa" onClick={(e) => deleteCustomField(field.id, e)} className={`${CARD_ICON_BTN} !text-[#DC2626]`}>
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </WithTooltip>

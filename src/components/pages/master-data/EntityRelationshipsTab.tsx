@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Plus, Edit, Trash2, Save, Network, ArrowRight, Key, Table, AlertCircle, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { BaseModal } from '../../common/BaseModal';
-import { Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK } from '../collection/collectionUi';
+import { Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, BTN_CANCEL } from '../collection/collectionUi';
 
 // Bảng chuẩn (mục 5.3)
 const TH = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px]';
@@ -435,7 +435,7 @@ export function EntityRelationshipsTab({ readOnly = false }: { readOnly?: boolea
             <button
               type="button"
               onClick={handleCloseForm}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy
             </button>
@@ -722,7 +722,7 @@ export function EntityRelationshipsTab({ readOnly = false }: { readOnly?: boolea
             <button
               type="button"
               onClick={handleCloseApprovalModal}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy
             </button>

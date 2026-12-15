@@ -1,7 +1,7 @@
 // Khối "Trường phân vùng dữ liệu" ở tab Thiết kế cấu trúc gói tin (Bước 3) của popup dịch vụ (log 261)
 // BR06: có khai báo ⇒ luôn áp dụng phạm vi · BR07: chiều + cột của bảng đã cấu hình, mỗi chiều 1 lần, nhiều dòng = VÀ
 import { Filter, Plus, Trash2, Info, AlertTriangle, Lock } from 'lucide-react';
-import { Badge, RowIconAction, SearchableSelect, BTN_OUTLINE } from '../../collection/collectionUi';
+import { Badge, RowIconAction, SearchableSelect, BTN_OUTLINE, BTN_OUTLINE_BLUE } from '../../collection/collectionUi';
 import { type ScopeField, DEFAULT_ACCOUNT_SCOPES, useScopeDimensions } from './scopeData';
 
 const TH = 'px-3 py-[13px] leading-4 text-left font-bold text-black whitespace-nowrap text-[13px]';
@@ -54,7 +54,7 @@ export function ScopeFieldSection({ value, onChange, tables, schema, apiFields, 
         {!readOnly && (
           <button
             type="button"
-            className={BTN_OUTLINE}
+            className={BTN_OUTLINE_BLUE}
             disabled={used.length >= activeDims.length}
             onClick={() => onChange([...value, { dimension: '', table: '', column: '' }])}
           >

@@ -110,7 +110,7 @@ export function AttributeManagementModal({ onClose, entityName = 'Dữ liệu ch
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -122,7 +122,7 @@ export function AttributeManagementModal({ onClose, entityName = 'Dữ liệu ch
           {!showAddForm && (
             <button
               onClick={() => setShowAddForm(true)}
-              className="w-full px-4 py-3 border-2 border-dashed border-slate-300 rounded-lg text-slate-600 hover:border-blue-400 hover:text-blue-600 transition-colors flex items-center justify-center gap-2"
+              className="w-full px-4 py-3 border-2 border-dashed rounded-lg transition-colors flex items-center justify-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Plus className="w-5 h-5" />
               Thêm thuộc tính mới
@@ -230,7 +230,7 @@ export function AttributeManagementModal({ onClose, entityName = 'Dữ liệu ch
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+                  className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-[#059669] hover:bg-[#ECFDF5]"
                 >
                   <Save className="w-4 h-4" />
                   {editingAttr ? 'Cập nhật' : 'Thêm mới'}
@@ -273,14 +273,14 @@ export function AttributeManagementModal({ onClose, entityName = 'Dữ liệu ch
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => handleEdit(attr)}
-                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                          className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                           title="Sửa"
                         >
                           <SquarePen className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(attr.id)}
-                          className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                          className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                           title="Xóa"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -308,7 +308,7 @@ export function AttributeManagementModal({ onClose, entityName = 'Dữ liệu ch
           </div>
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors"
+            className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             Đóng
           </button>

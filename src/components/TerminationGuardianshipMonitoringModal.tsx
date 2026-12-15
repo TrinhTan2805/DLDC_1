@@ -150,7 +150,7 @@ export function TerminationGuardianshipMonitoringModal({
             {!isInline && (
               <button
                  onClick={onClose}
-                 className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600"
+                 className="w-8 h-8 flex items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                  title="Đóng"
               >
                 <X className="w-5 h-5" />
@@ -189,11 +189,11 @@ export function TerminationGuardianshipMonitoringModal({
                     </div>
                     
                     <div className="flex items-center gap-3">
-                      <button className="p-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 transition-all shadow-sm" title="Tải lại">
+                      <button className="p-2 rounded-lg transition-all shadow-sm text-[#475569] hover:bg-[#F1F5F9] border border-[#CBD5E1]" title="Tải lại">
                         <RefreshCw className="w-4 h-4" />
                       </button>
                       {!isInline && (
-                        <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-all flex items-center gap-2 text-sm font-semibold shadow-sm">
+                        <button className="px-4 py-2 rounded-lg transition-all flex items-center gap-2 text-sm font-semibold shadow-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                           <Download className="w-4 h-4" />
                           Kết xuất
                         </button>
@@ -229,11 +229,11 @@ export function TerminationGuardianshipMonitoringModal({
                       </div>
 
                       <div className="mt-6 pt-4 border-t border-slate-200 flex items-center gap-3 relative z-10">
-                        <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-bold text-sm hover:bg-blue-700 flex items-center gap-2 shadow-md transition-all active:scale-95">
+                        <button className="px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow-md transition-all active:scale-95 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                           <CheckCircle className="w-4 h-4" />
                           Áp dụng bộ lọc
                         </button>
-                        <button onClick={() => setShowAdvancedSearch(false)} className="px-4 py-2 bg-white border border-slate-300 text-slate-600 rounded-lg font-bold text-sm hover:bg-slate-50 transition-all">
+                        <button onClick={() => setShowAdvancedSearch(false)} className="px-4 py-2 rounded-lg font-bold text-sm transition-all bg-[#DC2626] text-white hover:bg-[#B91C1C]">
                           Xóa tất cả
                         </button>
                       </div>
@@ -273,7 +273,7 @@ export function TerminationGuardianshipMonitoringModal({
                           <td className="px-4 py-4 text-center">
                             <button
                               onClick={() => setSelectedRecord(record)}
-                              className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-all"
+                              className="p-2 rounded-full transition-all text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem chi tiết"
                             >
                               <Eye className="w-4.5 h-4.5" />
@@ -314,7 +314,7 @@ export function TerminationGuardianshipMonitoringModal({
                 <h3 className="text-lg font-semibold text-slate-900">Chi tiết bản ghi</h3>
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                   title="Đóng chi tiết"
                 >
                   <X className="w-5 h-5" />
@@ -439,7 +439,7 @@ export function TerminationGuardianshipMonitoringModal({
               <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-3 flex-shrink-0 bg-white">
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2 text-sm"
+                  className="px-4 py-2 rounded-lg flex items-center gap-2 text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   <XCircle className="w-4 h-4" />
                   Đóng

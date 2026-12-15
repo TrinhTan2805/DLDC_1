@@ -381,7 +381,7 @@ export function EditDataCollectionForm({ data, onBack, onSave }: EditDataCollect
           <button
             type="button"
             onClick={onBack}
-            className="px-6 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2"
+            className="px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             <X className="w-4 h-4" />
             Hủy bỏ

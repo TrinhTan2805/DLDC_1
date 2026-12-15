@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Settings, CheckCircle, XCircle, Share2, Search, Filter, Plus, FileText, Activity, Eye, Ban, Database, Clock, X, Trash2, Edit, MoreVertical, PauseCircle, PlayCircle } from 'lucide-react';
-import { Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, FIELD_LABEL, FIELD_VALUE, TOOLTIP_CLS, normalizeSearch } from '../collection/collectionUi';
+import { Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, FIELD_LABEL, FIELD_VALUE, TOOLTIP_CLS, normalizeSearch, BTN_CANCEL, BTN_OUTLINE_BLUE, BTN_SUCCESS } from '../collection/collectionUi';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from '../../ui/dropdown-menu';
 import { MenuAction, ROW_ICON_BTN } from '../collection/collectionUi';
@@ -433,7 +433,7 @@ export function DataProvisionServiceSetupPage() {
                         <button
                           type="button"
                           onClick={() => { setSelectedService(item); setServiceModalMode('view'); setShowServiceModal(true); }}
-                          className={BTN_OUTLINE}
+                          className={BTN_OUTLINE_BLUE}
                           title="Kiểm tra"
                         >
                           <Eye className="w-4 h-4" />
@@ -468,7 +468,7 @@ export function DataProvisionServiceSetupPage() {
                                   type="button"
                                   disabled={!canDecide}
                                   onClick={() => { setSelectedService(item); setApprovalModalMode('approve'); setShowApprovalModal(true); }}
-                                  className={BTN_PRIMARY}
+                                  className={BTN_SUCCESS}
                                   title={canDecide ? 'Phê duyệt' : undefined}
                                 >
                                   <CheckCircle className="w-4 h-4" />
@@ -959,7 +959,7 @@ export function DataProvisionServiceSetupPage() {
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirmModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>

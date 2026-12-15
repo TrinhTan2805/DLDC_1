@@ -85,7 +85,7 @@ export function IdentifierRuleModal({ onClose, entityName = 'Dữ liệu chủ' 
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -192,7 +192,7 @@ export function IdentifierRuleModal({ onClose, entityName = 'Dữ liệu chủ' 
               </h3>
               <button
                 onClick={() => handleChange('sample', generateSample(rule))}
-                className="p-1.5 text-amber-600 hover:bg-amber-100 rounded transition-colors"
+                className="p-1.5 rounded transition-colors text-[#475569] hover:bg-[#F1F5F9]"
                 title="Làm mới"
               >
                 <RefreshCw className="w-4 h-4" />
@@ -207,7 +207,7 @@ export function IdentifierRuleModal({ onClose, entityName = 'Dữ liệu chủ' 
           <div>
             <button
               onClick={handleTest}
-              className="w-full px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+              className="w-full px-4 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
             >
               <Play className="w-5 h-5" />
               Kiểm tra trùng lặp (Tạo 5 mã mẫu)
@@ -244,13 +244,13 @@ export function IdentifierRuleModal({ onClose, entityName = 'Dữ liệu chủ' 
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>
             <button
               onClick={handleSave}
-              className="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors flex items-center gap-2"
+              className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Save className="w-4 h-4" />
               Lưu quy tắc

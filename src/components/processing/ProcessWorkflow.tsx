@@ -389,7 +389,7 @@ export function ProcessWorkflow() {
 
               <button
                 onClick={() => setSelectedRecord(record)}
-                className="mt-4 w-full py-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors text-sm text-slate-600"
+                className="mt-4 w-full py-2 rounded-lg transition-colors text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Xem chi tiết từng bước
               </button>

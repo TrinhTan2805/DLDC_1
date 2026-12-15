@@ -159,7 +159,7 @@ export function CollectionActivityLog() {
 
           {/* Export */}
           <div>
-            <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-white border border-slate-300 rounded-lg text-base font-medium hover:bg-slate-50 transition-colors shadow-sm">
+            <button className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-base font-medium transition-colors shadow-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
               <Download className="w-4 h-4" />
               Kết xuất
             </button>
@@ -207,7 +207,7 @@ export function CollectionActivityLog() {
                   <td className="px-6 py-4 text-center">
                     <button 
                       onClick={() => setSelectedLog(log)}
-                      className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-full transition-all"
+                      className="p-1.5 rounded-full transition-all text-[#155DFC] hover:bg-[#EFF6FF]"
                       title="Xem chi tiết"
                     >
                       <Eye className="w-4 h-4" />
@@ -302,7 +302,7 @@ export function CollectionActivityLog() {
               <h3 className="text-slate-900 font-bold">Chi tiết nhật ký hoạt động</h3>
               <button
                 onClick={() => setSelectedLog(null)}
-                className="p-1 hover:bg-slate-200 rounded-full transition-colors"
+                className="p-1 rounded-full transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5 text-slate-400" />
               </button>
@@ -356,7 +356,7 @@ export function CollectionActivityLog() {
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end bg-slate-50/50">
               <button
                 onClick={() => setSelectedLog(null)}
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg text-base font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-100 active:scale-95"
+                className="px-6 py-2 rounded-lg text-base font-bold transition-all shadow-md shadow-blue-100 active:scale-95 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

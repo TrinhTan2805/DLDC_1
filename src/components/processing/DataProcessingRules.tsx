@@ -646,7 +646,7 @@ function CategoryItem({ category, level, onConfigureRule }: CategoryItemProps) {
                 {getTypeBadge(rule.type)}
                 {getStatusBadge(rule.status)}
                 <button
-                  className="p-1.5 opacity-0 group-hover:opacity-100 hover:bg-blue-100 rounded transition-all"
+                  className="p-1.5 opacity-0 group-hover:opacity-100 rounded transition-all text-[#475569] hover:bg-[#F1F5F9]"
                   onClick={(e) => {
                     e.stopPropagation();
                     onConfigureRule(rule);

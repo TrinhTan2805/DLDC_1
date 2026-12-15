@@ -549,7 +549,7 @@ export function OpenDataCategoryPage() {
             </div>
             <button
               onClick={() => setShowAddModal(true)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Plus className="w-5 h-5" />
               Tạo danh mục mới
@@ -597,7 +597,7 @@ export function OpenDataCategoryPage() {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => setViewingCategory(category)}
-                            className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4 h-4" />
@@ -606,21 +606,21 @@ export function OpenDataCategoryPage() {
                             <>
                               <button
                                 onClick={() => handleEdit(category)}
-                                className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                                 title="Sửa"
                               >
                                 <SquarePen className="w-4 h-4" />
                               </button>
                               <button
                                 onClick={() => handleDelete(category.id)}
-                                className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                                 title="Xóa"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
                               <button
                                 onClick={() => handleSendApproval(category.id)}
-                                className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                                 title="Gửi phê duyệt"
                               >
                                 <Send className="w-4 h-4" />
@@ -696,19 +696,19 @@ export function OpenDataCategoryPage() {
                 <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
                   <button
                     onClick={() => setViewingCategory(category)}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                    className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     Xem chi tiết
                   </button>
                   <button
                     onClick={() => handleReject(category.id)}
-                    className="px-4 py-2 border border-red-300 text-red-700 rounded-lg hover:bg-red-50 transition-colors"
+                    className="px-4 py-2 rounded-lg transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                   >
                     Từ chối
                   </button>
                   <button
                     onClick={() => handleApprove(category.id)}
-                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    className="px-4 py-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]"
                   >
                     Phê duyệt
                   </button>
@@ -912,14 +912,14 @@ export function OpenDataCategoryPage() {
             </div>
             <button
               onClick={() => setShowAdvancedSearch(true)}
-              className="flex items-center gap-2 px-4 py-2.5 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               <Filter className="w-5 h-5" />
               Tìm kiếm nâng cao
             </button>
             <button
               onClick={handleExportReport}
-              className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               <Download className="w-5 h-5" />
               Xuất báo cáo
@@ -967,7 +967,7 @@ export function OpenDataCategoryPage() {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => setViewingCategory(category)}
-                            className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4 h-4" />
@@ -1164,7 +1164,7 @@ export function OpenDataCategoryPage() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -1279,7 +1279,7 @@ export function OpenDataCategoryPage() {
             <div className="border-t border-slate-200 px-6 py-4 flex justify-end">
               <button
                 onClick={() => setViewingCategory(null)}
-                className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
@@ -1336,13 +1336,13 @@ export function OpenDataCategoryPage() {
                   setSelectedApprover('');
                   setApprovalNote('');
                 }}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={handleConfirmSendApproval}
-                className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 Gửi yêu cầu
               </button>
@@ -1420,7 +1420,7 @@ export function OpenDataCategoryPage() {
                   setCategoryToPublish(null);
                   setPublishShareScope('public');
                 }}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -1444,7 +1444,7 @@ export function OpenDataCategoryPage() {
               <h2 className="text-slate-900">Tìm kiếm nâng cao</h2>
               <button
                 onClick={() => setShowAdvancedSearch(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -1556,13 +1556,13 @@ export function OpenDataCategoryPage() {
               </button>
               <button
                 onClick={() => setShowAdvancedSearch(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={handleAdvancedSearch}
-                className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]"
               >
                 Tìm kiếm
               </button>

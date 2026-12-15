@@ -5,7 +5,7 @@ import { MasterDataAttribute, FieldDataType, MasterDataEntity } from '../../cate
 import { BaseModal } from '../../../../common/BaseModal';
 import { approvers } from '../../categoryConstants';
 import { ApprovalRequestModal } from './ApprovalRequestModal';
-import { BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL } from '../../../collection/collectionUi';
+import { BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, BTN_CANCEL } from '../../../collection/collectionUi';
 
 interface AttributeFormModalProps {
   isOpen: boolean;
@@ -47,7 +47,7 @@ export function AttributeFormModal({
       <button
         type="button"
         onClick={onClose}
-        className={BTN_OUTLINE}
+        className={BTN_CANCEL}
       >
         Hủy
       </button>

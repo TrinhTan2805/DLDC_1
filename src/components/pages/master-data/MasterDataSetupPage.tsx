@@ -91,7 +91,7 @@ export function MasterDataSetupPage() {
           <p className="text-sm text-slate-600 mt-1">Quản lý cấu hình và thiết lập cho các dữ liệu chủ</p>
         </div>
         <button 
-          className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center gap-2"
+          className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
           onClick={() => setShowAddModal(true)}
         >
           <Plus className="w-4 h-4" />
@@ -190,7 +190,7 @@ export function MasterDataSetupPage() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <button 
-                        className="p-1.5 text-amber-600 hover:bg-amber-50 rounded"
+                        className="p-1.5 rounded text-[#D97706] hover:bg-[#FFFBEB]"
                         title="Chỉnh sửa"
                         onClick={() => {
                           setSelectedConfig(config);
@@ -201,7 +201,7 @@ export function MasterDataSetupPage() {
                         <Edit className="w-4 h-4" />
                       </button>
                       <button 
-                        className="p-1.5 text-red-600 hover:bg-red-50 rounded"
+                        className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                         title="Xóa"
                         onClick={() => {
                           setSelectedConfig(config);
@@ -225,7 +225,7 @@ export function MasterDataSetupPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Thêm cấu hình mới</h2>
-              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowAddModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -302,13 +302,13 @@ export function MasterDataSetupPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center gap-2"
+                className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Save className="w-4 h-4" />
                 Lưu
@@ -324,7 +324,7 @@ export function MasterDataSetupPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Chỉnh sửa cấu hình</h2>
-              <button onClick={() => setShowEditModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowEditModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -398,13 +398,13 @@ export function MasterDataSetupPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowEditModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={() => setShowEditModal(false)}
-                className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center gap-2"
+                className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Save className="w-4 h-4" />
                 Cập nhật
@@ -420,7 +420,7 @@ export function MasterDataSetupPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Xác nhận xóa</h2>
-              <button onClick={() => setShowDeleteModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowDeleteModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -435,13 +435,13 @@ export function MasterDataSetupPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+                className="px-4 py-2 rounded-lg bg-[#DC2626] text-white hover:bg-[#B91C1C]"
               >
                 Xóa
               </button>

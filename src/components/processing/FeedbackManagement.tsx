@@ -170,7 +170,7 @@ export function FeedbackManagement() {
             Gửi phản hồi về dữ liệu không đạt yêu cầu và theo dõi xử lý
           </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
           <RefreshCw className="w-4 h-4" />
           Làm mới
         </button>
@@ -300,7 +300,7 @@ export function FeedbackManagement() {
                   <td className="px-4 py-3">
                     <button
                       onClick={() => setSelectedFeedback(feedback)}
-                      className="p-2 hover:bg-blue-50 rounded-lg transition-colors"
+                      className="p-2 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                     >
                       <Eye className="w-4 h-4 text-slate-600" />
                     </button>
@@ -325,7 +325,7 @@ export function FeedbackManagement() {
                 </div>
                 <button
                   onClick={() => setSelectedFeedback(null)}
-                  className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   <XCircle className="w-5 h-5 text-slate-600" />
                 </button>
@@ -440,7 +440,7 @@ export function FeedbackManagement() {
               </div>
               <button
                 onClick={() => setSelectedFeedback(null)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

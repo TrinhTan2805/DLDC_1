@@ -315,7 +315,7 @@ export function CategoryPublishedListPage() {
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => handleViewDetail(item)}
-                        className="p-1.5 text-blue-600 hover:bg-blue-50 rounded"
+                        className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                         title="Xem chi tiết"
                       >
                         <Eye className="w-4 h-4" />
@@ -330,7 +330,7 @@ export function CategoryPublishedListPage() {
                         </button>
                       )}
                       {activeTab === 'publish' && item.status === 'published' && (
-                        <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded" title="Cập nhật thông tin công bố">
+                        <button className="p-1.5 rounded text-[#475569] hover:bg-[#F1F5F9]" title="Cập nhật thông tin công bố">
                           <RefreshCw className="w-4 h-4" />
                         </button>
                       )}
@@ -338,7 +338,7 @@ export function CategoryPublishedListPage() {
                       {activeTab === 'unpublish' && item.status === 'published' && (
                         <button 
                           onClick={() => { setSelectedData(item); setShowUnpublishModal(true); }}
-                          className="p-1.5 text-red-600 hover:bg-red-50 rounded" 
+                          className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]" 
                           title="Hủy công khai"
                         >
                           <Ban className="w-4 h-4" />
@@ -346,7 +346,7 @@ export function CategoryPublishedListPage() {
                       )}
 
                       <div className="relative group">
-                        <button className="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded" title="Tải xuống">
+                        <button className="p-1.5 rounded text-[#0891B2] hover:bg-[#ECFEFF]" title="Tải xuống">
                           <Download className="w-4 h-4" />
                         </button>
                         <div className="absolute right-0 mt-1 w-32 bg-white border border-slate-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
@@ -456,7 +456,7 @@ export function CategoryPublishedListPage() {
             <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-end">
               <button
                 onClick={() => setShowDetailModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

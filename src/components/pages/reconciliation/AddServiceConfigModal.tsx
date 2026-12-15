@@ -1,6 +1,6 @@
 import { X, CheckCircle, Send, Calendar, HelpCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, SECTION_TITLE } from '../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, SECTION_TITLE, BTN_CANCEL, BTN_OUTLINE_BLUE } from '../collection/collectionUi';
 
 export interface ReconciliationApiConfigFormData {
   systemName: string;
@@ -152,11 +152,11 @@ export function AddServiceConfigModal({ isOpen, onClose, isEdit, initialData, on
 
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between gap-3 flex-wrap flex-shrink-0">
           <div className="flex items-center gap-3 flex-wrap">
-            <button type="button" className={BTN_OUTLINE}>
+            <button type="button" className={BTN_OUTLINE_BLUE}>
               <CheckCircle className="w-4 h-4" />
               Kiểm tra kết nối
             </button>
-            <button type="button" className={BTN_OUTLINE}>
+            <button type="button" className={BTN_PRIMARY}>
               <Send className="w-4 h-4" />
               Gửi thử
             </button>
@@ -167,7 +167,7 @@ export function AddServiceConfigModal({ isOpen, onClose, isEdit, initialData, on
             <HelpCircle className="w-4 h-4 text-[#94A3B8]" />
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+            <button type="button" onClick={onClose} className={BTN_CANCEL}>
               Hủy
             </button>
             <button type="button" onClick={handleSave} className={BTN_PRIMARY}>

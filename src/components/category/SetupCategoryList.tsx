@@ -139,7 +139,7 @@ export function SetupCategoryList() {
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Plus className="w-5 h-5" />
           Tạo danh mục mới
@@ -159,7 +159,7 @@ export function SetupCategoryList() {
               className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          <button className="flex items-center gap-2 px-4 py-2.5 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Filter className="w-5 h-5 text-slate-600" />
             Lọc
           </button>
@@ -225,14 +225,14 @@ export function SetupCategoryList() {
                           </button>
                           <button
                             onClick={() => handleDelete(category.id)}
-                            className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                             title="Xóa"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleSendApproval(category.id)}
-                            className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                             title="Gửi phê duyệt"
                           >
                             <Send className="w-4 h-4" />

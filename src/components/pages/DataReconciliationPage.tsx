@@ -395,7 +395,7 @@ export function DataReconciliationPage() {
               title="Tìm kiếm quy trình đối soát"
             />
           </div>
-          <button className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Download className="w-4 h-4" />
             Xuất báo cáo
           </button>
@@ -511,7 +511,7 @@ export function DataReconciliationPage() {
                       </button>
                       <button
                         onClick={() => setSelectedReconciliation(item)}
-                        className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                        className="p-2 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                         title="Xem chi tiết"
                       >
                         <Eye className="w-4 h-4" />
@@ -597,13 +597,13 @@ export function DataReconciliationPage() {
               <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
                 <button
                   onClick={() => setConfirmReconcileId(null)}
-                  className="px-4 py-2.5 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
                 <button
                   onClick={() => handleStartReconciliation(item)}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <PlayCircle className="w-4 h-4" />
                   Xác nhận đối soát
@@ -630,7 +630,7 @@ export function DataReconciliationPage() {
               </div>
               <button
                 onClick={() => setSelectedReconciliation(null)}
-                className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng chi tiết"
               >
                 <X className="w-5 h-5 text-slate-500" />
@@ -793,7 +793,7 @@ export function DataReconciliationPage() {
                 {selectedReconciliation.discrepanciesFound > 0 && (
                   <button
                     onClick={() => setIsNotificationModalOpen(true)}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <Bell className="w-4 h-4" />
                     Gửi thông báo
@@ -801,7 +801,7 @@ export function DataReconciliationPage() {
                 )}
                 <button
                   onClick={() => setSelectedReconciliation(null)}
-                  className="px-6 py-2.5 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition-colors"
+                  className="px-6 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   Đóng
                 </button>

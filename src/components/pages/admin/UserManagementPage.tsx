@@ -7,8 +7,7 @@ import {
   BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK,
   FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
   SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL,
-  normalizeSearch, formatDateVN,
-} from '../collection/collectionUi';
+  normalizeSearch, formatDateVN, BTN_CANCEL } from '../collection/collectionUi';
 import { ResetPasswordModal } from '../../user/ResetPasswordModal';
 import { ImportExcelModal, type ImportUser } from '../../user/ImportExcelModal';
 import * as XLSX from 'xlsx';
@@ -630,7 +629,7 @@ export function UserManagementPage() {
           </div>
 
           <div className="flex items-center gap-1.5">
-            <button type="button" onClick={() => handleOpenModal('sync')} className={BTN_OUTLINE}>
+            <button type="button" onClick={() => handleOpenModal('sync')} className={BTN_PRIMARY}>
               <RefreshCw className="w-4 h-4" />
               Đồng bộ
             </button>
@@ -896,7 +895,7 @@ export function UserManagementPage() {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={handleCloseModal} className={BTN_OUTLINE}>
+              <button type="button" onClick={handleCloseModal} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button type="button" onClick={handleSaveUser} className={BTN_PRIMARY}>
@@ -1037,7 +1036,7 @@ export function UserManagementPage() {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={handleCloseModal} className={BTN_OUTLINE}>
+              <button type="button" onClick={handleCloseModal} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button type="button" onClick={handleSaveGroups} className={BTN_PRIMARY}>
@@ -1117,7 +1116,7 @@ export function UserManagementPage() {
               </ul>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" className={BTN_PRIMARY} onClick={handleExportUsers}>
+              <button type="button" className={BTN_OUTLINE} onClick={handleExportUsers}>
                 <Download className="w-4 h-4" />
                 Xuất khẩu
               </button>
@@ -1434,7 +1433,7 @@ export function UserManagementPage() {
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={handleCloseModal} className={BTN_OUTLINE}>
+              <button type="button" onClick={handleCloseModal} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button

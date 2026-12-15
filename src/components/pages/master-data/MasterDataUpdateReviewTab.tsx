@@ -324,14 +324,14 @@ export function MasterDataUpdateReviewTab() {
                   </span>
                   <button
                     onClick={handleSendApproval}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <Send className="w-4 h-4" />
                     Gửi phê duyệt
                   </button>
                   <button
                     onClick={handlePublish}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <Globe className="w-4 h-4" />
                     Công khai
@@ -356,7 +356,7 @@ export function MasterDataUpdateReviewTab() {
                     className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
-                <button className="flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+                <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Filter className="w-4 h-4" />
                   Tìm kiếm nâng cao
                 </button>
@@ -364,7 +364,7 @@ export function MasterDataUpdateReviewTab() {
                   <Upload className="w-4 h-4" />
                   Nhập
                 </button>
-                <button className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Download className="w-4 h-4" />
                   Xuất
                 </button>
@@ -433,7 +433,7 @@ export function MasterDataUpdateReviewTab() {
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1">
                           <button
-                            className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                            className="p-1 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                             onClick={() => setSelectedRecord(record)}
                             title="Xem chi tiết"
                           >
@@ -449,7 +449,7 @@ export function MasterDataUpdateReviewTab() {
                             </button>
                           ) : (
                             <button
-                              className="p-1 text-red-600 hover:bg-red-50 rounded"
+                              className="p-1 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                               onClick={() => handleDelete(record.id)}
                               title="Xóa"
                             >

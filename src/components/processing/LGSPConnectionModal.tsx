@@ -55,7 +55,7 @@ export function LGSPConnectionModal({ isOpen, onClose }: LGSPConnectionModalProp
           <h2 className="text-lg text-slate-900">Thêm kết nối API</h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 transition-colors" title="Đóng" aria-label="Đóng"
+            className="transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5" />
           </button>
@@ -268,7 +268,7 @@ export function LGSPConnectionModal({ isOpen, onClose }: LGSPConnectionModalProp
         <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 bg-slate-50">
           <button
             onClick={handleTestConnection}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-sm rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
           >
             <PlayCircle className="w-4 h-4" />
             Test Kết nối
@@ -276,13 +276,13 @@ export function LGSPConnectionModal({ isOpen, onClose }: LGSPConnectionModalProp
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors text-sm"
+              className="px-4 py-2 rounded-lg transition-colors text-sm bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>
             <button
               onClick={handleSave}
-              className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm"
+              className="px-4 py-2 rounded-lg transition-colors text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               Lưu cấu hình
             </button>

@@ -192,20 +192,20 @@ export function DataFileList() {
                 {(file.status === 'received' || file.status === 'completed') && (
                   <button
                     onClick={() => handleViewTable(file)}
-                    className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     <Table className="w-4 h-4" />
                     Xem bảng dữ liệu
                   </button>
                 )}
-                <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Eye className="w-4 h-4" />
                   Xem chi tiết
                 </button>
-                <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors">
+                <button className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                   Kiểm tra ngay
                 </button>
-                <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors">
+                <button className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   Xem log
                 </button>
               </div>

@@ -96,7 +96,7 @@ export function LGSPConnectionList() {
             setSelectedConnection(null);
             setShowModal(true);
           }}
-          className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-sm rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Link className="w-4 h-4" />
           Thêm kết nối
@@ -199,14 +199,14 @@ export function LGSPConnectionList() {
                     </button>
                     <button
                       onClick={() => handleEdit(connection.id)}
-                      className="p-1.5 text-purple-600 hover:bg-purple-50 rounded transition-colors"
+                      className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                       title="Chỉnh sửa"
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleDelete(connection.id)}
-                      className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                      className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                       title="Xóa"
                     >
                       <Trash2 className="w-4 h-4" />

@@ -404,7 +404,7 @@ export function APIConnectionForm() {
                 />
                 <button
                   onClick={() => removeHeader(index)}
-                  className="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  className="px-3 py-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -450,7 +450,7 @@ export function APIConnectionForm() {
                 />
                 <button
                   onClick={() => removeQueryParam(index)}
-                  className="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  className="px-3 py-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -517,14 +517,14 @@ export function APIConnectionForm() {
       <div className="flex items-center gap-3 pt-4 border-t border-slate-200">
         <button
           onClick={handleTestConnection}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-sm rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
         >
           <PlayCircle className="w-4 h-4" />
           Test Kết nối
         </button>
         <button
           onClick={handleSave}
-          className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-sm rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Save className="w-4 h-4" />
           Lưu cấu hình

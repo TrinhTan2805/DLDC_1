@@ -1,7 +1,7 @@
 import { useState, useEffect, ChangeEvent } from 'react';
 import { Clock, CheckSquare, SquarePen, XCircle, Eye, Ban, CheckCircle2, Search, Edit2 } from 'lucide-react';
 import { ApprovalRequest, ApprovalType, ApprovalStatus, MasterDataEntity } from '../../categoryTypes';
-import { Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch } from '../../../collection/collectionUi';
+import { Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch, BTN_SUCCESS } from '../../../collection/collectionUi';
 
 interface ApprovalTabProps {
   entities: MasterDataEntity[];
@@ -139,7 +139,7 @@ export function ApprovalTab({
             <button
               type="button"
               onClick={() => onQuickApprove(selectedIds)}
-              className={BTN_PRIMARY}
+              className={BTN_SUCCESS}
             >
               <CheckCircle2 className="w-4 h-4" />
               Phê duyệt nhanh
@@ -187,7 +187,7 @@ export function ApprovalTab({
               aria-label="Bỏ lọc theo danh mục"
               title="Bỏ lọc"
               onClick={onClearEntityFilter}
-              className="w-5 h-5 inline-flex items-center justify-center rounded-full hover:bg-[#BFDBFE] outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="w-5 h-5 inline-flex items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-600 text-[#64748B] hover:bg-[#F1F5F9]"
             >
               <XCircle className="w-3.5 h-3.5" />
             </button>

@@ -87,7 +87,7 @@ export function ApprovalReviewModal({ isOpen, onClose, serviceData }: ApprovalRe
               <p className="text-sm text-slate-500 mb-6">Thông tin yêu cầu đã được gửi đến <strong>{svc.submitter}</strong>. Dịch vụ chuyển sang trạng thái <span className="text-amber-600 font-semibold">Chờ bổ sung</span>.</p>
             </>
           )}
-          <button onClick={onClose} className="w-full px-4 py-2.5 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-medium text-sm">Đóng</button>
+          <button onClick={onClose} className="w-full px-4 py-2.5 rounded-lg font-medium text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">Đóng</button>
         </div>
       </div>
     );
@@ -109,7 +109,7 @@ export function ApprovalReviewModal({ isOpen, onClose, serviceData }: ApprovalRe
               <span className="font-mono text-slate-300">{svc.id}</span>
             </div>
           </div>
-          <button onClick={onClose} aria-label="Đóng" title="Đóng" className="p-1.5 hover:bg-slate-100 rounded"><X className="w-5 h-5 text-slate-500" /></button>
+          <button onClick={onClose} aria-label="Đóng" title="Đóng" className="p-1.5 rounded text-[#64748B] hover:bg-[#F1F5F9]"><X className="w-5 h-5 text-slate-500" /></button>
         </div>
 
         {/* Cảnh báo vi phạm */}
@@ -226,7 +226,7 @@ export function ApprovalReviewModal({ isOpen, onClose, serviceData }: ApprovalRe
  type="button"
  disabled={!note.trim()}
  onClick={() => handleDecision('approve')}
- className="group px-5 py-3.5 bg-green-600 hover:bg-green-700 text-white rounded-xl flex items-center justify-center gap-2 shadow-sm shadow-green-100 transition-all active:scale-95 disabled:grayscale disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+ className="group px-5 py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm shadow-green-100 transition-all active:scale-95 disabled:grayscale disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed bg-[#10B981] text-white hover:bg-[#059669]"
  >
  <CheckCircle2 className="w-5 h-5" />
  <span className=" text-sm">Phê duyệt</span>
@@ -236,7 +236,7 @@ export function ApprovalReviewModal({ isOpen, onClose, serviceData }: ApprovalRe
  type="button"
  disabled={!note.trim()}
  onClick={() => handleDecision('reject')}
- className="group px-5 py-3.5 bg-red-600 hover:bg-red-700 text-white rounded-xl flex items-center justify-center gap-2 shadow-sm shadow-red-100 transition-all active:scale-95 disabled:grayscale disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+ className="group px-5 py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm shadow-red-100 transition-all active:scale-95 disabled:grayscale disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed bg-[#DC2626] text-white hover:bg-[#B91C1C]"
  >
  <XCircle className="w-5 h-5" />
  <span className=" text-sm">Từ chối</span>
@@ -258,7 +258,7 @@ export function ApprovalReviewModal({ isOpen, onClose, serviceData }: ApprovalRe
 
         {/* Footer actions */}
         <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="px-5 py-2.5 text-sm text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors">
+          <button type="button" onClick={onClose} className="px-5 py-2.5 text-sm rounded-xl transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             Đóng
           </button>
         </div>

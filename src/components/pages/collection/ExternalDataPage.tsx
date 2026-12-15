@@ -205,10 +205,10 @@ export function ExternalDataPage() {
                       <td className="px-6 py-4 text-center">{getStatusBadge(source.status)}</td>
                       <td className="px-6 py-4">
                         <div className="flex items-center justify-end gap-1">
-                          <button className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all" title="Xem chi tiết">
+                          <button className="w-8 h-8 inline-flex items-center justify-center text-[#155DFC] hover:bg-[#EFF6FF] rounded-lg transition-colors" title="Xem chi tiết">
                             <Eye className="w-4 h-4" />
                           </button>
-                          <button className="p-1.5 text-slate-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all" title="Đồng bộ ngay">
+                          <button className="w-8 h-8 inline-flex items-center justify-center text-[#059669] hover:bg-[#ECFDF5] rounded-lg transition-colors" title="Đồng bộ ngay">
                             <Download className="w-4 h-4" />
                           </button>
                         </div>

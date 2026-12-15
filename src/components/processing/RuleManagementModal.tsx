@@ -213,7 +213,7 @@ export function RuleManagementModal({ config, onClose }: RuleManagementModalProp
                             const tags = (rule.config?.value || '').split(',').filter((_: any, i: number) => i !== idx);
                             updateRuleConfig(rule.id, 'value', tags.join(','));
                           }}
-                          className="hover:text-blue-900"
+                          className="text-[#64748B] hover:bg-[#F1F5F9]"
                         >
                           <X className="w-2.5 h-2.5" />
                         </button>
@@ -645,7 +645,7 @@ export function RuleManagementModal({ config, onClose }: RuleManagementModalProp
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-600" />
           </button>
@@ -694,7 +694,7 @@ export function RuleManagementModal({ config, onClose }: RuleManagementModalProp
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setExpandedRuleId(expandedRuleId === rule.id ? null : rule.id)}
-                      className="p-1 hover:bg-slate-100 rounded"
+                      className="p-1 rounded text-[#475569] hover:bg-[#F1F5F9]"
                     >
                       <ChevronDown
                         className={`w-4 h-4 text-slate-600 transition-transform ${
@@ -783,13 +783,13 @@ export function RuleManagementModal({ config, onClose }: RuleManagementModalProp
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+              className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               Lưu cấu hình
             </button>

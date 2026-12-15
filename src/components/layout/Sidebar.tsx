@@ -735,7 +735,7 @@ export function Sidebar({
         {isCollapsed ? (
           <button
             onClick={onToggleCollapse}
-            className="absolute top-1/2 -translate-y-1/2 w-6 h-6 bg-white border border-slate-200 rounded-full flex items-center justify-center text-slate-400 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50 transition-all z-50 shadow-sm"
+            className="absolute top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center transition-all z-50 shadow-sm text-[#475569] hover:bg-[#F1F5F9] border border-[#CBD5E1]"
             style={{ right: '-12px' }}
             title="Mở rộng menu"
           >
@@ -761,7 +761,7 @@ export function Sidebar({
           {isCollapsed ? (
             <button
               onClick={onToggleCollapse}
-              className="w-full flex justify-center p-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-400 hover:text-blue-500 hover:bg-white transition-all"
+              className="w-full flex justify-center p-2 rounded-lg transition-all bg-[#10B981] text-white hover:bg-[#059669]"
               title="Tìm kiếm menu"
             >
               <Search className="w-5 h-5" />
@@ -780,7 +780,7 @@ export function Sidebar({
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-slate-200 rounded-full transition-colors"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                   title="Xóa tìm kiếm"
                 >
                   <X className="w-3.5 h-3.5 text-slate-400" />

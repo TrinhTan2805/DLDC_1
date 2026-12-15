@@ -234,7 +234,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
               <h3 className="text-slate-900">Xem và Sửa Dữ liệu</h3>
               <p className="text-sm text-slate-500 mt-1">{dataName} • {filteredRecords.length} bản ghi</p>
             </div>
-            <button onClick={onClose} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+            <button onClick={onClose} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
               <X className="w-6 h-6" />
             </button>
           </div>
@@ -287,7 +287,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
             </div>
             <button 
               onClick={() => setShowAdvancedSearch(true)}
-              className="flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               <SearchX className="w-4 h-4" />
               Tìm kiếm nâng cao
@@ -374,14 +374,14 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
                           <div className="flex items-center gap-1">
                             <button
                               onClick={() => handleSave(record.id)}
-                              className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                               title="Lưu"
                             >
                               <Save className="w-4 h-4" />
                             </button>
                             <button
                               onClick={handleCancel}
-                              className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                               title="Hủy"
                             >
                               <XCircle className="w-4 h-4" />
@@ -390,7 +390,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
                         ) : (
                           <button
                             onClick={() => handleEdit(record)}
-                            className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                             title="Sửa"
                           >
                             <SquarePen className="w-4 h-4" />
@@ -420,11 +420,11 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
           <div className="flex items-center gap-3">
             <button 
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               Đóng
             </button>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors">
+            <button className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
               Xuất dữ liệu
             </button>
           </div>
@@ -437,7 +437,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h4 className="text-slate-900">Chọn cột hiển thị</h4>
-              <button onClick={() => setShowFilterDialog(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowFilterDialog(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -461,7 +461,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end">
               <button 
                 onClick={() => setShowFilterDialog(false)}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors"
+                className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
@@ -476,7 +476,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-xl">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h4 className="text-slate-900">Tìm kiếm theo mệnh đề truy vấn</h4>
-              <button onClick={() => setShowAdvancedSearch(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowAdvancedSearch(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -534,7 +534,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
             <div className="px-6 py-4 border-t border-slate-200 flex justify-between">
               <button
                 onClick={buildQuery}
-                className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
               >
                 Kiểm tra
               </button>
@@ -546,13 +546,13 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
                     setSearchValue('');
                     setQueryText('');
                   }}
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg text-sm transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                 >
                   Xóa
                 </button>
                 <button 
                   onClick={() => setShowAdvancedSearch(false)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   Đóng
                 </button>
@@ -568,7 +568,7 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h4 className="text-slate-900">Tính toán giá trị trường dữ liệu</h4>
-              <button onClick={() => setShowFieldCalculator(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowFieldCalculator(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -682,25 +682,25 @@ export function DataViewer({ dataName, onClose }: DataViewerProps) {
             <div className="px-6 py-4 border-t border-slate-200 flex justify-between">
               <button
                 onClick={buildQuery}
-                className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
               >
                 Kiểm tra
               </button>
               <div className="flex gap-3">
                 <button
                   onClick={() => setCalcExpression('')}
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg text-sm transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                 >
                   Xóa
                 </button>
                 <button
-                  className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg text-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   Cập nhật
                 </button>
                 <button 
                   onClick={() => setShowFieldCalculator(false)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   Đóng
                 </button>

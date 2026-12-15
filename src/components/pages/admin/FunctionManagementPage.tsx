@@ -3,7 +3,7 @@ import { Plus, ChevronRight, ChevronDown, Save, Trash2, Search, X, Settings, Use
 import { toast } from 'sonner';
 import { menuStructure } from './menuStructure';
 import { ConfirmModal } from '../../common/ConfirmModal';
-import { TruncatedText, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, SECTION_TITLE, normalizeSearch } from '../collection/collectionUi';
+import { TruncatedText, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, SECTION_TITLE, normalizeSearch, BTN_CANCEL } from '../collection/collectionUi';
 
 interface LocalMenuItem {
   id: string;
@@ -821,7 +821,7 @@ export function FunctionManagementPage() {
               <button
                 type="button"
                 onClick={() => setModalType(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>

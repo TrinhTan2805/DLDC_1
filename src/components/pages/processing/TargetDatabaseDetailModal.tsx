@@ -44,7 +44,7 @@ export function TargetDatabaseDetailModal({ isOpen, onClose, data }: TargetDatab
           </div>
           <button
             onClick={onClose}
-            className="p-3 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-2xl transition-all"
+            className="p-3 rounded-2xl transition-all text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-6 h-6" />
           </button>
@@ -194,7 +194,7 @@ export function TargetDatabaseDetailModal({ isOpen, onClose, data }: TargetDatab
         <div className="px-8 py-5 border-t border-slate-100 flex justify-end bg-slate-50/30">
           <button
             onClick={onClose}
-            className="px-8 py-2.5 text-[13px] font-bold text-white bg-slate-800 rounded-2xl hover:bg-slate-900 transition-all shadow-lg shadow-slate-200"
+            className="px-8 py-2.5 text-[13px] font-bold rounded-2xl transition-all shadow-lg shadow-slate-200 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             Đóng cửa sổ
           </button>

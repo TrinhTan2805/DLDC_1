@@ -389,7 +389,7 @@ export function AdvancedDataMapping({ onClose }: { onClose?: () => void }) {
                         </div>
 
                         <div className="flex items-center gap-1.5 cursor-pointer" onClick={() => toggleActiveTable(table.instanceId)}>
-                          <button type="button" aria-label="Mở rộng/Thu gọn" className="p-0.5 text-slate-400 hover:text-slate-700 rounded focus:outline-none">
+                          <button type="button" aria-label="Mở rộng/Thu gọn" className="p-0.5 rounded focus:outline-none text-[#475569] hover:bg-[#F1F5F9]">
                             <ChevronRight className={`w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
                           </button>
                           <Icon className="w-4 h-4 text-blue-500" />
@@ -404,7 +404,7 @@ export function AdvancedDataMapping({ onClose }: { onClose?: () => void }) {
                       <button 
                         type="button" 
                         onClick={() => removeActiveTable(table.instanceId)}
-                        className="text-slate-300 hover:text-red-500 hover:bg-red-50 p-1 rounded transition-colors opacity-0 group-hover:opacity-100"
+                        className="p-1 rounded transition-colors opacity-0 group-hover:opacity-100 text-[#DC2626] hover:bg-[#FEF2F2]"
                         title="Xóa cấu hình bảng này"
                       >
                          <Trash2 className="w-3.5 h-3.5" />
@@ -496,7 +496,7 @@ export function AdvancedDataMapping({ onClose }: { onClose?: () => void }) {
           <button
             type="button"
             onClick={() => setIsDataLoaded(true)}
-            className="px-6 py-2.5 mt-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-sm"
+            className="px-6 py-2.5 mt-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 shadow-sm bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
           >
             <Download className="w-4 h-4" />
             Nạp cấu trúc

@@ -270,7 +270,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
           </div>
           <button
             onClick={handleAdd}
-            className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Plus className="w-4 h-4" />
             Thêm quy tắc mới
@@ -380,7 +380,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
                         {rule.updateType === 'auto' && rule.status === 'active' && (
                           <button
                             onClick={() => handleRunNow(rule)}
-                            className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                            className="p-1 rounded text-[#059669] hover:bg-[#ECFDF5]"
                             title="Chạy ngay"
                           >
                             <Play className="w-4 h-4" />
@@ -391,7 +391,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
                             setSelectedRule(rule);
                             setShowHistoryModal(true);
                           }}
-                          className="p-1 text-slate-600 hover:bg-slate-100 rounded"
+                          className="p-1 rounded text-[#7C3AED] hover:bg-[#F5F3FF]"
                           title="Lịch sử chạy"
                         >
                           <Clock className="w-4 h-4" />
@@ -401,15 +401,15 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
                             setSelectedRule(rule);
                             setShowViewModal(true);
                           }}
-                          className="p-1 text-emerald-600 hover:bg-emerald-50 rounded"
+                          className="p-1 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                           title="Xem chi tiết"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
-                        <button className="p-1 text-blue-600 hover:bg-blue-50 rounded" title="Sửa">
+                        <button className="p-1 rounded text-[#D97706] hover:bg-[#FFFBEB]" title="Sửa">
                           <Edit className="w-4 h-4" />
                         </button>
-                        <button className="p-1 text-red-600 hover:bg-red-50 rounded" title="Xóa">
+                        <button className="p-1 rounded text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -427,7 +427,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
             <div className="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
               <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
                 <h3 className="text-lg text-slate-900">Thêm quy tắc cập nhật mới</h3>
-                <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600">
+                <button onClick={() => setShowAddModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -451,7 +451,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
                             className="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500"
                             placeholder="RULE_001"
                           />
-                          <button className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg" title="Tự động tạo">
+                          <button className="p-2 rounded-lg text-[#475569] hover:bg-[#F1F5F9]" title="Tự động tạo">
                             <RefreshCw className="w-4 h-4" />
                           </button>
                         </div>
@@ -981,7 +981,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
                               <button
                                 type="button"
                                 onClick={() => handleRemoveEmail(email)}
-                                className="text-slate-500 hover:text-red-600"
+                                className="text-[#64748B] hover:bg-[#F1F5F9]"
                               >
                                 <X className="w-3 h-3" />
                               </button>
@@ -1105,7 +1105,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
               <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-between">
                 <button
                   onClick={handlePreview}
-                  className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   <Eye className="w-4 h-4" />
                   Xem trước
@@ -1113,20 +1113,20 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setShowAddModal(false)}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100"
+                    className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                   >
                     Hủy
                   </button>
                   <button
                     onClick={handleSaveDraft}
-                    className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <Save className="w-4 h-4" />
                     Lưu
                   </button>
                   <button
                     onClick={handleSaveAndActivate}
-                    className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <CheckCircle className="w-4 h-4" />
                     Lưu & Kích hoạt
@@ -1143,7 +1143,7 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
             <div className="bg-white rounded-lg w-full max-w-3xl max-h-[90vh] overflow-y-auto">
               <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
                 <h3 className="text-lg text-slate-900">Lịch sử chạy - {selectedRule.name}</h3>
-                <button onClick={() => setShowHistoryModal(false)} className="text-slate-400 hover:text-slate-600">
+                <button onClick={() => setShowHistoryModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -1168,10 +1168,10 @@ export function OpenDataUpdateRulesPage({ onNavigate }: OpenDataUpdateRulesPageP
                           )}
                         </div>
                         <div className="flex items-center gap-2">
-                          <button className="p-1 text-slate-600 hover:bg-slate-100 rounded" title="Tải xuống log">
+                          <button className="p-1 rounded text-[#0891B2] hover:bg-[#ECFEFF]" title="Tải xuống log">
                             <Download className="w-4 h-4" />
                           </button>
-                          <button className="p-1 text-slate-600 hover:bg-slate-100 rounded" title="Sao chép">
+                          <button className="p-1 rounded text-[#0891B2] hover:bg-[#ECFEFF]" title="Sao chép">
                             <Copy className="w-4 h-4" />
                           </button>
                         </div>

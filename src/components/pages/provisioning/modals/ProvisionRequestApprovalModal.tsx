@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, CheckCircle, XCircle } from 'lucide-react';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE } from '../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, BTN_CANCEL } from '../../collection/collectionUi';
 
 interface ProvisionRequestApprovalModalProps {
   isOpen: boolean;
@@ -80,7 +80,7 @@ export function ProvisionRequestApprovalModal({ isOpen, onClose, requestData, on
 
         {/* Footer (mục 5.4) */}
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3 flex-shrink-0">
-          <button type="button" aria-label="Hủy bỏ" onClick={onClose} className={BTN_OUTLINE}>Hủy bỏ</button>
+          <button type="button" aria-label="Hủy bỏ" onClick={onClose} className={BTN_CANCEL}>Hủy bỏ</button>
           <button
             type="button"
             aria-label="Xác nhận"

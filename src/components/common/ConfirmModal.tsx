@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useState, useEffect, ReactNode } from 'react';
 import { Trash2, AlertTriangle, Info, CheckCircle2, X } from 'lucide-react';
 import { Portal } from './Portal';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON } from '../pages/collection/collectionUi';
+import { BTN_PRIMARY, BTN_DESTRUCTIVE, BTN_GHOST_ICON, confirmBtnClass, cancelBtnClass } from '../pages/collection/collectionUi';
 
 interface ConfirmModalProps {
   isOpen: boolean;
@@ -18,7 +18,7 @@ interface ConfirmModalProps {
   hideConfirm?: boolean;
 }
 
-// Màu theo bảng màu compomennt.md (mục 2). delete/warning là thao tác nguy hiểm → nút Destructive;
+// Màu nút xác nhận theo NHÃN (confirmBtnClass — chuẩn màu nút bấm); confirmCls chỉ còn để tham khảo. delete/warning là thao tác nguy hiểm → nút Destructive;
 // info/success → nút Primary (mục 5.1).
 const typeConfig = {
   delete: { icon: Trash2, iconTone: 'bg-[#FEF2F2] text-[#DC2626]', confirmCls: BTN_DESTRUCTIVE },
@@ -111,7 +111,7 @@ export function ConfirmModal({
 
           {/* Chân: nền #F8FAFC, nút căn phải (Hủy → Xác nhận) */}
           <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-            <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+            <button type="button" onClick={onClose} className={cancelBtnClass(cancelText)}>
               {cancelText}
             </button>
             {!hideConfirm && (
@@ -121,7 +121,7 @@ export function ConfirmModal({
                   onConfirm();
                   onClose();
                 }}
-                className={config.confirmCls}
+                className={confirmBtnClass(confirmText, type === 'delete' ? BTN_DESTRUCTIVE : BTN_PRIMARY)}
               >
                 {confirmText}
               </button>

@@ -478,7 +478,7 @@ export function StatisticsPage() {
                       <button
                         type="button"
                         onClick={() => setDateRange({ from: '', to: '' })}
-                        className={`${BTN_GHOST_ICON} shrink-0`}
+                        className={`${BTN_GHOST_ICON} shrink-0 text-[#64748B] hover:bg-[#F1F5F9]`}
                         title="Bỏ lọc thời gian"
                         aria-label="Bỏ lọc thời gian"
                       >

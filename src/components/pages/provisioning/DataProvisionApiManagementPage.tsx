@@ -13,8 +13,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import { ConfirmModal } from '../../common/ConfirmModal';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON,
-  ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch
-} from '../collection/collectionUi';
+  ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, BTN_CANCEL } from '../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
 
@@ -1261,14 +1260,14 @@ export function DataProvisionApiManagementPage() {
               <button
                 type="button"
                 onClick={() => setConfirmRefreshAccountId(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>
               <button
                 type="button"
                 onClick={() => executeRefreshToken(confirmRefreshAccountId)}
-                className={BTN_DESTRUCTIVE}
+                className={BTN_PRIMARY}
               >
                 Xác nhận Làm mới
               </button>
@@ -1302,7 +1301,7 @@ export function DataProvisionApiManagementPage() {
                     navigator.clipboard.writeText(newTokenResult.token);
                     triggerToast('Đã sao chép App Key!');
                   }}
-                  className={`${BTN_GHOST_ICON} shrink-0`}
+                  className={`${BTN_GHOST_ICON} shrink-0 text-[#0891B2] hover:bg-[#ECFEFF]`}
                   aria-label="Sao chép"
                   title="Sao chép"
                 >
@@ -1352,7 +1351,7 @@ export function DataProvisionApiManagementPage() {
               <button
                 type="button"
                 onClick={() => setStatusConfirmData(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>
@@ -1412,7 +1411,7 @@ export function DataProvisionApiManagementPage() {
               <button
                 type="button"
                 onClick={() => setDeleteConfirmApi(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>

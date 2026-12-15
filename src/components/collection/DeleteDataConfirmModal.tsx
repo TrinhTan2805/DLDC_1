@@ -28,7 +28,7 @@ export function DeleteDataConfirmModal({ data, onConfirm, onCancel }: DeleteData
           </div>
           <button
             onClick={onCancel}
-            className="p-1 hover:bg-slate-100 rounded transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-600" />
           </button>
@@ -82,13 +82,13 @@ export function DeleteDataConfirmModal({ data, onConfirm, onCancel }: DeleteData
         <div className="flex items-center justify-end gap-3 px-6 py-4 bg-slate-50 border-t border-slate-200">
           <button
             onClick={onCancel}
-            className="px-6 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-white transition-colors"
+            className="px-6 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy bỏ
           </button>
           <button
             onClick={handleConfirm}
-            className="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors flex items-center gap-2"
+            className="px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
           >
             <AlertTriangle className="w-4 h-4" />
             Xác nhận xóa

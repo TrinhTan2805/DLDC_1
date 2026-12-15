@@ -249,7 +249,7 @@ export function AddDataSourceForm({ onBack }: AddDataSourceFormProps) {
                   <button
                     type="button"
                     onClick={() => removeHeader(index)}
-                    className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    className="p-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -289,7 +289,7 @@ export function AddDataSourceForm({ onBack }: AddDataSourceFormProps) {
                   <button
                     type="button"
                     onClick={() => removeParameter(index)}
-                    className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    className="p-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -409,13 +409,13 @@ export function AddDataSourceForm({ onBack }: AddDataSourceFormProps) {
           <button
             type="button"
             onClick={handleCancel}
-            className="px-6 py-2 border border-slate-300 rounded-lg text-base hover:bg-slate-50 transition-colors font-medium shadow-sm"
+            className="px-6 py-2 rounded-lg text-base transition-colors font-medium shadow-sm bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy bỏ
           </button>
           <button
             type="submit"
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg text-base hover:bg-blue-700 transition-colors font-medium shadow-sm"
+            className="px-6 py-2 rounded-lg text-base transition-colors font-medium shadow-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             Thêm mới
           </button>

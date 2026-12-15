@@ -637,7 +637,7 @@ export function MasterDataPage() {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => setViewingEntity(entity)}
-                            className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4 h-4" />
@@ -646,14 +646,14 @@ export function MasterDataPage() {
                             <>
                               <button
                                 onClick={() => handleEdit(entity)}
-                                className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                                 title="Sửa"
                               >
                                 <SquarePen className="w-4 h-4" />
                               </button>
                               <button
                                 onClick={() => setShowAttributeModal(true)}
-                                className="p-1.5 text-purple-600 hover:bg-purple-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#475569] hover:bg-[#F1F5F9]"
                                 title="Quản lý thuộc tính"
                               >
                                 <Settings className="w-4 h-4" />
@@ -802,7 +802,7 @@ export function MasterDataPage() {
                   {entity.status === 'draft' && (
                     <button
                       onClick={() => handleSendReview(entity.id)}
-                      className="px-3 py-2 text-sm bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors"
+                      className="px-3 py-2 text-sm rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                     >
                       Gửi phê duyệt
                     </button>
@@ -810,7 +810,7 @@ export function MasterDataPage() {
                   {entity.isLocked ? (
                     <button
                       onClick={() => handleUnlock(entity.id)}
-                      className="px-3 py-2 text-sm border border-amber-300 text-amber-700 rounded-lg hover:bg-amber-50 transition-colors flex items-center gap-2"
+                      className="px-3 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 bg-[#10B981] text-white hover:bg-[#059669]"
                     >
                       <Unlock className="w-4 h-4" />
                       Mở khóa
@@ -818,7 +818,7 @@ export function MasterDataPage() {
                   ) : (
                     <button
                       onClick={() => handleLock(entity.id)}
-                      className="px-3 py-2 text-sm border border-slate-400 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2"
+                      className="px-3 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                     >
                       <Lock className="w-4 h-4" />
                       Khóa
@@ -836,7 +836,7 @@ export function MasterDataPage() {
                     <>
                       <button
                         onClick={() => handleArchive(entity.id)}
-                        className="px-3 py-2 text-sm border border-orange-300 text-orange-700 rounded-lg hover:bg-orange-50 transition-colors flex items-center gap-2"
+                        className="px-3 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                       >
                         <Archive className="w-4 h-4" />
                         Lưu trữ
@@ -909,19 +909,19 @@ export function MasterDataPage() {
                 <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
                   <button
                     onClick={() => setViewingEntity(entity)}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                    className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     Xem chi tiết
                   </button>
                   <button
                     onClick={() => handleReject(entity.id)}
-                    className="px-4 py-2 border border-red-300 text-red-700 rounded-lg hover:bg-red-50 transition-colors"
+                    className="px-4 py-2 rounded-lg transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                   >
                     Từ chối
                   </button>
                   <button
                     onClick={() => handleApprove(entity.id)}
-                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    className="px-4 py-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]"
                   >
                     Phê duyệt
                   </button>
@@ -1044,7 +1044,7 @@ export function MasterDataPage() {
                   {entity.isPublished ? (
                     <button
                       onClick={() => handleUnpublish(entity.id)}
-                      className="px-4 py-2 border border-orange-300 text-orange-700 rounded-lg hover:bg-orange-50 transition-colors flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                     >
                       <GlobeLock className="w-4 h-4" />
                       Hủy công khai
@@ -1052,7 +1052,7 @@ export function MasterDataPage() {
                   ) : (
                     <button
                       onClick={() => handlePublish(entity.id)}
-                      className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                     >
                       <Globe className="w-4 h-4" />
                       Công khai dữ liệu chủ
@@ -1061,7 +1061,7 @@ export function MasterDataPage() {
                   {entity.status === 'approved' && (
                     <button
                       onClick={() => handleRevokeApproval(entity.id)}
-                      className="px-4 py-2 border border-red-300 text-red-700 rounded-lg hover:bg-red-50 transition-colors"
+                      className="px-4 py-2 rounded-lg transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                     >
                       Hủy phê duyệt
                     </button>
@@ -1212,7 +1212,7 @@ export function MasterDataPage() {
               </div>
             </div>
             <div className="flex justify-end gap-3 mt-4">
-              <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Đặt lại
               </button>
               <button className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition-colors flex items-center gap-2">
@@ -1254,7 +1254,7 @@ export function MasterDataPage() {
                       <td className="px-4 py-3">
                         <button
                           onClick={() => setViewingEntity(entity)}
-                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                          className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                           title="Xem chi tiết"
                         >
                           <Eye className="w-4 h-4" />
@@ -1292,7 +1292,7 @@ export function MasterDataPage() {
                   <span className="text-slate-900 font-medium">245</span>
                 </div>
               </div>
-              <button className="w-full mt-4 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center justify-center gap-2">
+              <button className="w-full mt-4 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 <Download className="w-4 h-4" />
                 Xuất báo cáo
               </button>
@@ -1316,7 +1316,7 @@ export function MasterDataPage() {
                   <span className="text-slate-900 font-medium">120 ngày</span>
                 </div>
               </div>
-              <button className="w-full mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2">
+              <button className="w-full mt-4 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 <Download className="w-4 h-4" />
                 Xuất báo cáo
               </button>
@@ -1340,7 +1340,7 @@ export function MasterDataPage() {
                   <span className="text-green-700 font-medium">96.2%</span>
                 </div>
               </div>
-              <button className="w-full mt-4 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2">
+              <button className="w-full mt-4 px-4 py-2 rounded-lg transition-colors flex items-center justify-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 <Download className="w-4 h-4" />
                 Xuất báo cáo
               </button>
@@ -1430,7 +1430,7 @@ export function MasterDataPage() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -1537,7 +1537,7 @@ export function MasterDataPage() {
             <div className="border-t border-slate-200 px-6 py-4 flex justify-end">
               <button
                 onClick={() => setViewingEntity(null)}
-                className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

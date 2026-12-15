@@ -262,7 +262,7 @@ export function NotificationSystemError() {
             <option value="processing">Đang xử lý</option>
             <option value="resolved">Đã khắc phục</option>
           </select>
-          <button className="flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Download className="w-4 h-4" />
             Xuất Excel
           </button>
@@ -321,7 +321,7 @@ export function NotificationSystemError() {
                           setSelectedError(error);
                           setShowDetailModal(true);
                         }}
-                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                         title="Xem chi tiết"
                       >
                         <Eye className="w-4 h-4" />
@@ -485,11 +485,11 @@ export function NotificationSystemError() {
             <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-end gap-3">
               <button
                 onClick={() => setShowDetailModal(false)}
-                className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-white transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu phân công
               </button>
               {selectedError.status !== 'resolved' && (

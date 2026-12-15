@@ -86,7 +86,7 @@ export function VersionHistoryTab({
                  </div>
                </div>
             </div>
-            <button className="px-4 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 flex items-center gap-2 shadow-sm text-sm font-medium transition-all active:scale-95 cursor-pointer">
+            <button className="px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm text-sm font-medium transition-all active:scale-95 cursor-pointer bg-[#155DFC] text-white hover:bg-[#1447E6]">
                <PlusCircle className="w-4 h-4" /> Tạo bản cập nhật
             </button>
           </div>
@@ -121,7 +121,7 @@ export function VersionHistoryTab({
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => toast.info(`Đang tải về bộ dữ liệu phiên bản ${item.version}...`)}
-                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg transition-colors cursor-pointer text-[#0891B2] hover:bg-[#ECFEFF]"
                           title={`Tải xuống bản ${item.version}`}
                         >
                           <Download className="w-4 h-4" />

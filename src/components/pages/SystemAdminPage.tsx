@@ -130,7 +130,7 @@ export function SystemAdminPage({ initialTab = 'users' }: { initialTab?: TabType
         <div className="bg-white rounded-lg border border-gray-200">
           <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
             <h3 className="text-gray-900">Quản trị người dùng</h3>
-            <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm">
+            <button className="px-4 py-2 rounded-lg text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]">
               Thêm người dùng
             </button>
           </div>
@@ -183,7 +183,7 @@ export function SystemAdminPage({ initialTab = 'users' }: { initialTab?: TabType
         <div className="bg-white rounded-lg border border-gray-200">
           <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
             <h3 className="text-gray-900">Quản trị quyền</h3>
-            <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+            <button className="px-4 py-2 rounded-lg text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]">
               Thêm vai trò
             </button>
           </div>
@@ -209,7 +209,7 @@ export function SystemAdminPage({ initialTab = 'users' }: { initialTab?: TabType
         <div className="bg-white rounded-lg border border-gray-200">
           <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
             <h3 className="text-gray-900">Quản trị nhóm người dùng</h3>
-            <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+            <button className="px-4 py-2 rounded-lg text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]">
               Thêm nhóm
             </button>
           </div>
@@ -273,7 +273,7 @@ export function SystemAdminPage({ initialTab = 'users' }: { initialTab?: TabType
               </div>
             </div>
             <div className="mt-6">
-              <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button className="px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu cấu hình
               </button>
             </div>

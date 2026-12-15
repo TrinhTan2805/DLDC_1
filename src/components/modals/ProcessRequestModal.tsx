@@ -83,7 +83,7 @@ export function ProcessRequestModal({ isOpen, onClose, request, onProcess }: Pro
           <button
             onClick={onClose}
             disabled={processing}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none " title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>

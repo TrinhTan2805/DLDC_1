@@ -241,7 +241,7 @@ export function MaritalStatusCertModal({
               </div>
               <button
                  onClick={onClose}
-                 className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600"
+                 className="w-8 h-8 flex items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                  title="Đóng"
               >
                 <X className="w-5 h-5" />
@@ -298,7 +298,7 @@ export function MaritalStatusCertModal({
                 <h3 className="text-lg font-semibold text-slate-900">Chi tiết bản ghi</h3>
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                   title="Đóng chi tiết"
                 >
                   <X className="w-5 h-5" />
@@ -370,7 +370,7 @@ export function MaritalStatusCertModal({
               <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-3 flex-shrink-0 bg-white">
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2 text-[13px]"
+                  className="px-4 py-2 rounded-lg flex items-center gap-2 text-[13px] bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   <XCircle className="w-4 h-4" />
                   Đóng

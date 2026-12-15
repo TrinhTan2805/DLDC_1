@@ -198,7 +198,7 @@ export function ScheduleManagementModal({ isOpen, onClose, systemName, datasetNa
           </div>
           <button 
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-md transition-colors"
+            className="p-2 text-[#64748B] hover:bg-[#F1F5F9] rounded-md transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -257,14 +257,14 @@ export function ScheduleManagementModal({ isOpen, onClose, systemName, datasetNa
                             <div className="flex items-center justify-center gap-2">
                               <button 
                                 onClick={() => handleEdit(schedule)}
-                                className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                                className="w-8 h-8 inline-flex items-center justify-center text-[#D97706] hover:bg-[#FFFBEB] rounded-lg transition-colors"
                                 title="Sửa"
                               >
                                 <SquarePen className="w-4 h-4" />
                               </button>
                               <button 
                                 onClick={() => handleDelete(schedule.id)}
-                                className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                                className="w-8 h-8 inline-flex items-center justify-center text-[#DC2626] hover:bg-[#FEF2F2] rounded-lg transition-colors"
                                 title="Xóa"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -473,7 +473,7 @@ export function ScheduleManagementModal({ isOpen, onClose, systemName, datasetNa
             <button
               onClick={onClose}
               style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="text-[13px] text-slate-600 bg-white border border-slate-300 hover:bg-slate-50 transition-colors shadow-sm"
+              className="text-[13px] text-[#334155] bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors shadow-sm"
             >
               Đóng
             </button>
@@ -482,7 +482,7 @@ export function ScheduleManagementModal({ isOpen, onClose, systemName, datasetNa
               <button
                 onClick={() => setView('list')}
                 style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-                className="text-[13px] text-slate-600 bg-white border border-slate-300 hover:bg-slate-50 transition-colors shadow-sm"
+                className="text-[13px] text-white bg-[#6C757D] border border-[#6C757D] hover:bg-[#5A6268] transition-colors shadow-sm"
               >
                 Hủy
               </button>

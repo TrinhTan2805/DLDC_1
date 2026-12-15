@@ -97,7 +97,7 @@ export function DataQualityScore({ onDetailClick }: DataQualityScoreProps) {
             <div className="text-xs text-slate-500">Điểm trung bình</div>
           </div>
           <button
-            className="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-blue-50 rounded-lg"
+            className="opacity-0 group-hover:opacity-100 transition-opacity p-2 rounded-lg text-[#155DFC] hover:bg-[#EFF6FF]"
             title="Xem chi tiết"
           >
             <Maximize2 className="w-5 h-5 text-blue-600" />

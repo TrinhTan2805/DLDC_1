@@ -1,7 +1,7 @@
 import { ChangeEvent, useState, useEffect } from 'react';
 import { Send, AlertCircle } from 'lucide-react';
 import { BaseModal } from '../../../../common/BaseModal';
-import { BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, DateInput } from '../../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, DateInput, BTN_CANCEL } from '../../../collection/collectionUi';
 
 const TEXTAREA_CLS = 'w-full px-3 py-2 border border-[#E2E8F0] rounded-lg text-[13px] text-[#020817] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none';
 const ERROR_BORDER = '!border-[#DC2626]';
@@ -74,7 +74,7 @@ export function CategoryApprovalModal({
       maxWidth="max-w-2xl"
       footer={
         <>
-          <button onClick={onClose} className={BTN_OUTLINE}>
+          <button onClick={onClose} className={BTN_CANCEL}>
             Hủy
           </button>
           <button onClick={handleValidationAndSubmit} className={BTN_PRIMARY}>
@@ -186,7 +186,7 @@ export function VersionApprovalModal({
       maxWidth="max-w-2xl"
       footer={
         <>
-          <button onClick={onClose} className={BTN_OUTLINE}>
+          <button onClick={onClose} className={BTN_CANCEL}>
             Hủy
           </button>
           <button onClick={handleValidationAndSubmit} className={BTN_PRIMARY}>

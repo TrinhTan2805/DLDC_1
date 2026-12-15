@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Clock, Shield, CheckCircle, Calendar, User, Plug, Activity, Database, Lock, AlertTriangle, Layers, Info, FileText } from 'lucide-react';
-import { Badge, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE } from '../../collection/collectionUi';
+import { Badge, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, BTN_SUCCESS } from '../../collection/collectionUi';
 
 const TH_CLS = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px] text-left';
 const TD_CLS = 'px-3 py-1 text-[13px] text-black text-left';
@@ -281,7 +281,7 @@ export function ProvisionApiDetailModal({ isOpen, onClose, service, onApprove, o
                   if (onApprove) onApprove(service);
                   onClose();
                 }}
-                className={BTN_PRIMARY}
+                className={BTN_SUCCESS}
               >
                 <CheckCircle className="w-4 h-4" />
                 Phê duyệt

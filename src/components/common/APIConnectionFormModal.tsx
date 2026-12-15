@@ -197,9 +197,9 @@ export function APIConnectionFormModal({
           <h3 className="text-slate-900">{title}</h3>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
           >
-            <X className="w-5 h-5 text-slate-600" />
+            <X className="w-5 h-5 text-[#64748B]" />
           </button>
         </div>
 
@@ -514,7 +514,7 @@ export function APIConnectionFormModal({
                   <button
                     type="button"
                     onClick={addHeader}
-                    className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                    className="flex items-center gap-1 px-3 py-1.5 bg-white border border-[#155DFC] text-[#155DFC] text-sm rounded-lg hover:border-[#1447E6] hover:text-[#1447E6] transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     Add Header
@@ -545,7 +545,7 @@ export function APIConnectionFormModal({
                         <button
                           type="button"
                           onClick={() => removeHeader(index)}
-                          className="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          className="px-3 py-2 text-[#DC2626] hover:bg-[#F1F5F9] rounded-lg transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -564,7 +564,7 @@ export function APIConnectionFormModal({
                   <button
                     type="button"
                     onClick={addQueryParam}
-                    className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                    className="flex items-center gap-1 px-3 py-1.5 bg-white border border-[#155DFC] text-[#155DFC] text-sm rounded-lg hover:border-[#1447E6] hover:text-[#1447E6] transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     Add Query Param
@@ -595,7 +595,7 @@ export function APIConnectionFormModal({
                         <button
                           type="button"
                           onClick={() => removeQueryParam(index)}
-                          className="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          className="px-3 py-2 text-[#DC2626] hover:bg-[#F1F5F9] rounded-lg transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -657,7 +657,7 @@ export function APIConnectionFormModal({
                 <button
                   type="button"
                   onClick={handleTestConnection}
-                  className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white text-sm rounded-lg hover:bg-purple-700 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-white border border-[#155DFC] text-[#155DFC] text-sm rounded-lg hover:border-[#1447E6] hover:text-[#1447E6] transition-colors"
                 >
                   <PlayCircle className="w-4 h-4" />
                   Test Kết nối
@@ -668,7 +668,7 @@ export function APIConnectionFormModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className={`px-4 py-2 rounded-lg transition-colors ${isViewMode ? 'border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]' : 'bg-[#6C757D] text-white hover:bg-[#5A6268]'}`}
               >
                 {isViewMode ? 'Đóng' : 'Hủy'}
               </button>

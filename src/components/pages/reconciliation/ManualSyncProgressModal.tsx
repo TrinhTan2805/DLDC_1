@@ -69,7 +69,7 @@ export function ManualSyncProgressModal({ isOpen, onClose }: ManualSyncProgressM
             <h2 className="text-lg font-medium text-slate-900">Đồng bộ dữ liệu đối soát</h2>
             <p className="text-sm text-slate-500 mt-1">Hệ thống đang tiến hành đồng bộ dữ liệu từ các bộ ngành</p>
           </div>
-          <button onClick={onClose} title="Đóng" className="text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-2 rounded-lg transition-colors">
+          <button onClick={onClose} title="Đóng" className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]">
             <X className="w-5 h-5" />
           </button>
         </div>

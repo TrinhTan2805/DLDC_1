@@ -155,10 +155,10 @@ export function NotificationManagement() {
                 {/* Actions */}
                 <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
                   <div className="flex gap-3">
-                    <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-white text-base">
+                    <button className="px-4 py-2 rounded-lg text-base bg-[#155DFC] text-white hover:bg-[#1447E6]">
                       Gửi lại
                     </button>
-                    <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-white text-base">
+                    <button className="px-4 py-2 rounded-lg text-base bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                       Xem chi tiết
                     </button>
                     <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-white text-base">
@@ -217,7 +217,7 @@ export function NotificationManagement() {
                 ></textarea>
               </div>
               <div className="flex gap-3">
-                <button className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                <button className="px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                   Lưu cấu hình
                 </button>
               </div>

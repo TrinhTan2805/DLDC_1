@@ -31,7 +31,7 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
       <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
         <div className="flex items-center justify-between p-6 border-b border-slate-200">
           <h2 className="text-slate-900">Đổi mật khẩu</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+          <button onClick={onClose} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -51,7 +51,7 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
                 <button
                   type="button"
                   onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   {showCurrentPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -71,7 +71,7 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
                 <button
                   type="button"
                   onClick={() => setShowNewPassword(!showNewPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   {showNewPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -94,7 +94,7 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -106,13 +106,13 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+              className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               Đổi mật khẩu
             </button>

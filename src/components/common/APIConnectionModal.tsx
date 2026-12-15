@@ -66,9 +66,9 @@ export function APIConnectionModal({
           <h3 className="text-slate-900">{title}</h3>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
           >
-            <X className="w-5 h-5 text-slate-600" />
+            <X className="w-5 h-5 text-[#64748B]" />
           </button>
         </div>
 
@@ -228,7 +228,7 @@ export function APIConnectionModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className={`px-4 py-2 rounded-lg transition-colors ${isViewMode ? 'border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]' : 'bg-[#6C757D] text-white hover:bg-[#5A6268]'}`}
             >
               {isViewMode ? 'Đóng' : 'Hủy'}
             </button>

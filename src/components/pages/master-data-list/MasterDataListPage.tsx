@@ -349,7 +349,7 @@ export function MasterDataListPage() {
                   <h2 className="text-slate-900">Thiết lập dữ liệu chủ</h2>
                   <p className="text-sm text-slate-600 mt-1">Quản lý cấu hình và thiết lập các dữ liệu chủ</p>
                 </div>
-                <button className="px-4 py-2 bg-slate-700 text-white rounded-lg hover:bg-slate-800 flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                   <Plus className="w-4 h-4" />
                   Thêm dữ liệu chủ mới
                 </button>
@@ -519,19 +519,19 @@ export function MasterDataListPage() {
                             <td className="px-4 py-3 text-sm text-slate-700">{data.updatedDate}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
-                                <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                                <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                                   <Eye className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded transition-colors" title="Gửi phê duyệt">
+                                <button className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]" title="Gửi phê duyệt">
                                   <Send className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors" title="Phê duyệt">
+                                <button className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]" title="Phê duyệt">
                                   <CheckCircle className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded transition-colors" title="Chỉnh sửa">
+                                <button className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                                   <Edit className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                                <button className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
@@ -700,15 +700,15 @@ export function MasterDataListPage() {
                             <td className="px-4 py-3 text-sm">{getApprovalStatusBadge(request.status)}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
-                                <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                                <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                                   <Eye className="w-4 h-4" />
                                 </button>
                                 {request.status === 'pending' && (
                                   <>
-                                    <button className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors" title="Phê duyệt">
+                                    <button className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]" title="Phê duyệt">
                                       <CheckSquare className="w-4 h-4" />
                                     </button>
-                                    <button className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors" title="Từ chối">
+                                    <button className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Từ chối">
                                       <Trash2 className="w-4 h-4" />
                                     </button>
                                   </>
@@ -829,10 +829,10 @@ export function MasterDataListPage() {
                             <td className="px-4 py-3 text-sm">{getPublishStatusBadge(data.status)}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
-                                <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                                <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                                   <Eye className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded transition-colors" title="Chỉnh sửa">
+                                <button className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                                   <Edit className="w-4 h-4" />
                                 </button>
                               </div>

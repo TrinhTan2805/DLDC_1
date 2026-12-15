@@ -57,8 +57,7 @@ import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass,
   BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, ROW_ICON_BTN,
   INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, normalizeSearch, DateInput
-} from '../collection/collectionUi';
+  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, normalizeSearch, DateInput, BTN_CANCEL, BTN_LINK, BTN_OUTLINE_BLUE, BTN_SUCCESS } from '../collection/collectionUi';
 
 // --- Lớp giao diện dùng chung trong file (compomennt.md 5.3, 5.4) ---
 const TH = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px]';
@@ -1260,7 +1259,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                               const newF = filterConditions.filter(item => item.id !== fc.id);
                               setFilterConditions(newF);
                             }}
-                            className={`${BTN_GHOST_ICON} !text-[#DC2626] hover:!bg-[#FEF2F2]`}
+                            className={`${BTN_GHOST_ICON} !text-[#DC2626] hover:!bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEF2F2]`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1270,14 +1269,14 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                         <button
                           type="button"
                           onClick={() => setFilterConditions(prev => [...prev, { id: Date.now().toString(), field: 'code', operator: '=', value: '', logic: 'AND' }])}
-                          className={BTN_OUTLINE}
+                          className={BTN_OUTLINE_BLUE}
                         >
                           <Plus className="w-4 h-4" /> Thêm điều kiện
                         </button>
                         <button
                           type="button"
                           onClick={() => { setFilterConditions([]); setAppliedFilterConditions([]); setCurrentPageNum(1); }}
-                          className={BTN_OUTLINE}
+                          className={BTN_LINK}
                         >
                           <X className="w-4 h-4" /> Xóa bộ lọc
                         </button>
@@ -1339,7 +1338,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                             aria-label="Xóa điều kiện"
                             title="Xóa điều kiện"
                             onClick={() => setSortConditions(prev => prev.filter(s => s.id !== sc.id))}
-                            className={`${BTN_GHOST_ICON} !text-[#DC2626] hover:!bg-[#FEF2F2]`}
+                            className={`${BTN_GHOST_ICON} !text-[#DC2626] hover:!bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEF2F2]`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1349,14 +1348,14 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                         <button
                           type="button"
                           onClick={() => setSortConditions(prev => [...prev, { id: Date.now().toString(), field: 'name', order: 'ASC' }])}
-                          className={BTN_OUTLINE}
+                          className={BTN_OUTLINE_BLUE}
                         >
                           <Plus className="w-4 h-4" /> Thêm điều kiện
                         </button>
                         <button
                           type="button"
                           onClick={() => setSortConditions([])}
-                          className={BTN_OUTLINE}
+                          className={BTN_LINK}
                         >
                           <X className="w-4 h-4" /> Xóa bộ lọc
                         </button>
@@ -1585,7 +1584,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                       <span className="text-[13px] text-[#475569]">
                         Đã chọn: <span className="font-medium text-blue-600">{selectedApprovalIds.length}</span> yêu cầu
                       </span>
-                      <button type="button" onClick={handleBulkApprove} className={BTN_PRIMARY}>
+                      <button type="button" onClick={handleBulkApprove} className={BTN_SUCCESS}>
                         <CheckCircle2 className="w-4 h-4" />
                         Phê duyệt hàng loạt
                       </button>
@@ -2056,7 +2055,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setShowPublishModal(false)} className={BTN_OUTLINE}>
+              <button type="button" onClick={() => setShowPublishModal(false)} className={BTN_CANCEL}>
                 Hủy bỏ
               </button>
               <button
@@ -2121,7 +2120,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                   setShowUnpublishModal(false);
                   setUnpublishReason('');
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>
@@ -2530,7 +2529,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
             </div>
 
             <div className={MODAL_FOOTER}>
-              <button type="button" title="Đóng" aria-label="Đóng" onClick={() => setShowAddFieldModal(false)} className={BTN_OUTLINE}>
+              <button type="button" title="Đóng" aria-label="Đóng" onClick={() => setShowAddFieldModal(false)} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button
@@ -2741,7 +2740,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
             </div>
 
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setShowFieldFormModal(false)} className={BTN_OUTLINE}>
+              <button type="button" onClick={() => setShowFieldFormModal(false)} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button
@@ -2940,7 +2939,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                 )}
               </div>
               <div className="flex gap-3">
-                <button type="button" title="Đóng" aria-label="Đóng" onClick={handleCancelImport} className={BTN_OUTLINE}>
+                <button type="button" title="Đóng" aria-label="Đóng" onClick={handleCancelImport} className={BTN_CANCEL}>
                   Hủy
                 </button>
                 <button
@@ -3073,7 +3072,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                       handleApprove(selectedApprovalRequest.id);
                       setShowApprovalDetailModal(false);
                     }}
-                    className={BTN_PRIMARY}
+                    className={BTN_SUCCESS}
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     Phê duyệt
@@ -3140,7 +3139,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                   setApprovalComment('');
                   setPendingApprovalIds([]);
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -3208,7 +3207,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                   setApprovalComment('');
                   setPendingApprovalIds([]);
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -3400,7 +3399,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
               Hệ thống sẽ chuyển đổi trạng thái của phiên bản {selectedVersionData.version} sang "Chờ duyệt". Phiên bản hiện tại đang sử dụng vẫn giữ nguyên trạng thái "Hiệu lực".
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setShowRestoreModal(false)} className={BTN_OUTLINE}>
+              <button type="button" onClick={() => setShowRestoreModal(false)} className={BTN_CANCEL}>
                 Hủy bỏ
               </button>
               <button
@@ -3450,7 +3449,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
               </div>
             </div>
             <div className={MODAL_FOOTER}>
-              <button type="button" onClick={() => setShowCreateVersionModal(false)} className={BTN_OUTLINE}>Hủy bỏ</button>
+              <button type="button" onClick={() => setShowCreateVersionModal(false)} className={BTN_CANCEL}>Hủy bỏ</button>
               <button
                 type="button"
                 onClick={() => {

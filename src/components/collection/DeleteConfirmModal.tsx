@@ -21,7 +21,7 @@ export function DeleteConfirmModal({ method, onCancel, onConfirm }: DeleteConfir
           </div>
           <button
             onClick={onCancel}
-            className="p-1 hover:bg-slate-100 rounded transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -59,13 +59,13 @@ export function DeleteConfirmModal({ method, onCancel, onConfirm }: DeleteConfir
         <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
           <button
             onClick={onCancel}
-            className="px-6 py-2 border border-slate-300 rounded-lg text-base hover:bg-slate-50 transition-colors"
+            className="px-6 py-2 rounded-lg text-base transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy bỏ
           </button>
           <button
             onClick={onConfirm}
-            className="px-6 py-2 bg-red-600 text-white rounded-lg text-base hover:bg-red-700 transition-colors"
+            className="px-6 py-2 rounded-lg text-base transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
           >
             Xóa phương thức
           </button>

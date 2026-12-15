@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Check, Shield, Key, Copy, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge, BTN_GHOST_ICON, BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, DateInput } from '../../collection/collectionUi';
+import { Badge, BTN_GHOST_ICON, BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, DateInput, BTN_CANCEL } from '../../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
 
@@ -295,7 +295,7 @@ export function ProvisionAccessControlModal({
             <button
               type="button"
               onClick={onClose}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy bỏ
             </button>

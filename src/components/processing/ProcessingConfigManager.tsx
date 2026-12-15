@@ -150,7 +150,7 @@ export function ProcessingConfigManager({ title, description, dataSourceKey }: P
         </div>
         <button 
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Plus className="w-4 h-4" />
           Thêm cấu hình
@@ -247,7 +247,7 @@ export function ProcessingConfigManager({ title, description, dataSourceKey }: P
                       setSelectedConfig(config);
                       setShowDetailModal(true);
                     }}
-                    className="flex items-center gap-2 px-4 py-2 text-xs text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors whitespace-nowrap font-medium"
+                    className="flex items-center gap-2 px-4 py-2 text-xs rounded transition-colors whitespace-nowrap font-medium bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     <Eye className="w-4 h-4" />
                     Xem chi tiết
@@ -267,7 +267,7 @@ export function ProcessingConfigManager({ title, description, dataSourceKey }: P
                   </button>
                   <button
                     onClick={() => handleRunRules(config)}
-                    className="flex items-center gap-2 px-4 py-2 text-xs text-blue-700 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors whitespace-nowrap"
+                    className="flex items-center gap-2 px-4 py-2 text-xs rounded transition-colors whitespace-nowrap bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <Play className="w-4 h-4" />
                     Chạy quy tắc
@@ -289,7 +289,7 @@ export function ProcessingConfigManager({ title, description, dataSourceKey }: P
           <p className="text-sm text-slate-600 mb-4">Bắt đ���u bằng cách thêm cấu hình xử lý dữ liệu mới</p>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors text-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Plus className="w-4 h-4" />
             Thêm cấu hình
@@ -563,7 +563,7 @@ export function ProcessingConfigManager({ title, description, dataSourceKey }: P
                     setShowRunModal(false);
                     setRunningConfig(null);
                   }}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>

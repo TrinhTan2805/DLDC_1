@@ -206,7 +206,7 @@ export function VisualQueryBuilder() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]"
       >
         <Search className="w-5 h-5" />
         Tìm kiếm theo mệnh đề truy vấn
@@ -221,7 +221,7 @@ export function VisualQueryBuilder() {
                 <h3 className="text-slate-900">Tìm kiếm theo mệnh đề truy vấn</h3>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   <X className="w-5 h-5 text-slate-600" />
                 </button>
@@ -374,7 +374,7 @@ export function VisualQueryBuilder() {
                       />
                       <button
                         onClick={addCondition}
-                        className="mt-2 flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                        className="mt-2 flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                       >
                         <Plus className="w-4 h-4" />
                         Thêm điều kiện
@@ -404,7 +404,7 @@ export function VisualQueryBuilder() {
                       </select>
                       <button
                         onClick={addCondition}
-                        className="mt-2 flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                        className="mt-2 flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                       >
                         <Plus className="w-4 h-4" />
                         Thêm điều kiện
@@ -438,7 +438,7 @@ export function VisualQueryBuilder() {
                           </span>
                           <button
                             onClick={() => removeCondition(condition.id)}
-                            className="ml-auto p-1 hover:bg-red-100 rounded transition-colors"
+                            className="ml-auto p-1 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                           >
                             <Trash2 className="w-4 h-4 text-red-600" />
                           </button>
@@ -475,14 +475,14 @@ export function VisualQueryBuilder() {
                 <div className="flex gap-3">
                   <button
                     onClick={validateQuery}
-                    className="flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                   >
                     <Check className="w-4 h-4" />
                     Kiểm tra
                   </button>
                   <button
                     onClick={clearAll}
-                    className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                   >
                     <Trash2 className="w-4 h-4" />
                     Xóa
@@ -491,14 +491,14 @@ export function VisualQueryBuilder() {
                 <div className="flex gap-3">
                   <button
                     onClick={executeQuery}
-                    className="flex items-center gap-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    className="flex items-center gap-2 px-6 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <Play className="w-4 h-4" />
                     Thực thi
                   </button>
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                    className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     Đóng
                   </button>

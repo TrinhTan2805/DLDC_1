@@ -69,7 +69,7 @@ export function DataCleaningManagementPage() {
                 </div>
               </div>
 
-              <button className="w-full py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+              <button className="w-full py-2 rounded-lg text-sm bg-transparent text-[#155DFC] hover:bg-[#F1F5F9]">
                 Xem tất cả tác vụ trong ngành
               </button>
             </div>
@@ -117,7 +117,7 @@ export function DataCleaningManagementPage() {
                 </div>
               </div>
 
-              <button className="w-full py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+              <button className="w-full py-2 rounded-lg text-sm bg-transparent text-[#155DFC] hover:bg-[#F1F5F9]">
                 Xem tất cả tác vụ ngoài ngành
               </button>
             </div>

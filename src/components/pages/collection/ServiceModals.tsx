@@ -16,7 +16,7 @@ import { AdvancedDataMapping } from './AdvancedDataMapping';
 import { initialSourceSystems } from './mockSourceSystems';
 import { StatusTag } from '../../common/StatusTag';
 import { toast } from 'sonner';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, tabClass, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, resolveConnectionType } from './collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_CANCEL, BTN_ICON_CLOSE, tabClass, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, resolveConnectionType } from './collectionUi';
 
 // Kết nối thành công + hỏi bước tiếp theo → popup xác nhận loại success (compomennt.md 5.4.1)
 const ConnectionSuccessModal = ({ isOpen, onClose, onContinue }: { isOpen: boolean, onClose: () => void, onContinue: () => void }) => (
@@ -46,7 +46,7 @@ const ConnectionErrorModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: (
           style={{ maxWidth: '450px' }}
           onClick={(e) => e.stopPropagation()}
         >
-          <button onClick={onClose} aria-label="Đóng" className={`absolute right-4 top-4 z-10 ${BTN_GHOST_ICON}`}>
+          <button onClick={onClose} aria-label="Đóng" className={`absolute right-4 top-4 z-10 ${BTN_ICON_CLOSE}`}>
             <X className="w-4 h-4"/>
           </button>
           <div className="p-6 pb-4 flex flex-col items-center">
@@ -71,7 +71,7 @@ const ConnectionErrorModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: (
             </div>
           </div>
           <div className="px-6 py-4 flex justify-center bg-[#F8FAFC] border-t border-[#E2E8F0] w-full">
-            <button onClick={onClose} className={BTN_PRIMARY}>Đã hiểu & Đóng</button>
+            <button onClick={onClose} className={BTN_OUTLINE}>Đã hiểu & Đóng</button>
           </div>
         </div>
       </div>
@@ -92,7 +92,7 @@ const DataErrorModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
           style={{ maxWidth: '450px' }}
           onClick={(e) => e.stopPropagation()}
         >
-          <button onClick={onClose} aria-label="Đóng" className={`absolute right-4 top-4 z-10 ${BTN_GHOST_ICON}`}>
+          <button onClick={onClose} aria-label="Đóng" className={`absolute right-4 top-4 z-10 ${BTN_ICON_CLOSE}`}>
             <X className="w-4 h-4"/>
           </button>
           <div className="p-6 pb-4 flex flex-col items-center">
@@ -117,7 +117,7 @@ const DataErrorModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => v
             </div>
           </div>
           <div className="px-6 py-4 flex justify-center bg-[#F8FAFC] border-t border-[#E2E8F0] w-full">
-            <button onClick={onClose} className={BTN_PRIMARY}>Đã hiểu & Đóng</button>
+            <button onClick={onClose} className={BTN_OUTLINE}>Đã hiểu & Đóng</button>
           </div>
         </div>
       </div>
@@ -132,7 +132,7 @@ const DataMappingModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =>
       <div className="bg-slate-50 rounded-xl shadow-2xl w-full max-w-[1000px] h-full max-h-[90vh] overflow-hidden flex flex-col relative border border-slate-200">
         <div className="px-6 py-4 border-b border-slate-200 bg-white flex justify-between items-center z-10 shrink-0">
           <h2 className="text-[16px] font-semibold text-[#020817]">Cấu hình ánh xạ dữ liệu đích (Data Mapping)</h2>
-          <button onClick={onClose} aria-label="Đóng" className={BTN_GHOST_ICON}><X className="w-5 h-5" /></button>
+          <button onClick={onClose} aria-label="Đóng" className={BTN_ICON_CLOSE}><X className="w-5 h-5" /></button>
         </div>
         <div className="flex-1 flex flex-col overflow-hidden bg-[#fafafa]">
           <AdvancedDataMapping onClose={onClose} />
@@ -246,7 +246,7 @@ function AddServiceModalContent({ isOpen, onClose }: ServiceModalProps) {
         <div className="bg-white rounded-2xl shadow-2xl w-2/3 h-[90vh] overflow-hidden flex flex-col">
           <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
             <h2 className="text-[16px] font-semibold text-[#020817]">Thông tin kết nối</h2>
-            <button onClick={onClose} title="Đóng" aria-label="Đóng" className={BTN_GHOST_ICON}>
+            <button onClick={onClose} title="Đóng" aria-label="Đóng" className={BTN_ICON_CLOSE}>
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -373,11 +373,11 @@ function AddServiceModalContent({ isOpen, onClose }: ServiceModalProps) {
             <div className="sticky bottom-0 z-10 shrink-0 flex items-center justify-between px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC]">
               <div>
                 {activeTab === 'connection' && !['FILE', 'API_RECEIVE_JSON', 'API_RECEIVE_XML'].includes(connectionType) && (
-                  <button type="button" onClick={handleTestConnection} className={BTN_OUTLINE}>Kiểm tra kết nối</button>
+                  <button type="button" onClick={handleTestConnection} className={BTN_OUTLINE_BLUE}>Kiểm tra kết nối</button>
                 )}
               </div>
               <div className="flex items-center gap-3">
-                <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy</button>
+                <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy</button>
                 {activeTab !== 'collection' ? (
                   <button
                     type="button"
@@ -509,7 +509,7 @@ function EditServiceModalContent({ isOpen, onClose, service, initialTab }: Servi
       <div className="bg-white rounded-2xl shadow-2xl w-2/3 h-[90vh] overflow-hidden flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
           <h2 className="text-[16px] font-semibold text-[#020817] truncate">Chỉnh sửa kết nối API - {service.name}</h2>
-          <button onClick={onClose} title="Đóng" aria-label="Đóng" className={BTN_GHOST_ICON}>
+          <button onClick={onClose} title="Đóng" aria-label="Đóng" className={BTN_ICON_CLOSE}>
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -635,11 +635,11 @@ function EditServiceModalContent({ isOpen, onClose, service, initialTab }: Servi
           <div className="sticky bottom-0 z-10 shrink-0 flex items-center justify-between px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC]">
             <div>
               {activeTab === 'connection' && !['FILE', 'API_RECEIVE_JSON', 'API_RECEIVE_XML'].includes(connectionType) && (
-                <button type="button" onClick={handleTestConnection} className={BTN_OUTLINE}>Kiểm tra kết nối</button>
+                <button type="button" onClick={handleTestConnection} className={BTN_OUTLINE_BLUE}>Kiểm tra kết nối</button>
               )}
             </div>
             <div className="flex items-center gap-3">
-              <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy</button>
+              <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy</button>
               {activeTab !== 'collection' ? (
                 <button
                   type="button"

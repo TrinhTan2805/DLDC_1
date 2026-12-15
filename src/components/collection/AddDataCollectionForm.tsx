@@ -325,7 +325,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
                 </div>
                 <button 
                   type="button" onClick={handleTestConnection}
-                  className="px-4 py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-md text-base font-medium transition-colors border border-slate-300"
+                  className="px-4 py-1.5 rounded-md text-base font-medium transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                 >
                   Kiểm tra Kết nối (Ping)
                 </button>
@@ -378,7 +378,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
                           onChange={(e) => setFormData({ ...formData, authKey: e.target.value })}
                           className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
                         />
-                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]">
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
                       </div>
@@ -394,7 +394,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
                         <label className="block text-base font-medium text-slate-700 mb-2">Password</label>
                         <div className="relative">
                           <input aria-label="Input field" type={showPassword ? "text" : "password"} value={formData.authPassword} onChange={(e) => setFormData({...formData, authPassword: e.target.value})} className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-                          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]">
                             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
                         </div>
@@ -468,7 +468,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
                         <label className="block text-base font-medium text-slate-700 mb-2">Password</label>
                         <div className="relative">
                           <input aria-label="Input field" type={showPassword ? "text" : "password"} value={formData.authPassword} onChange={(e) => setFormData({...formData, authPassword: e.target.value})} className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-                          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]">
                             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
                         </div>
@@ -536,7 +536,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
                     <label className="block text-base font-medium text-slate-700 mb-2">Password <span className="text-red-500">*</span></label>
                     <div className="relative">
                       <input aria-label="Input field" required type={showPassword ? "text" : "password"} value={formData.authPassword} onChange={(e) => setFormData({ ...formData, authPassword: e.target.value })} className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]">
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
@@ -570,7 +570,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
                     <label className="block text-base font-medium text-slate-700 mb-2">Password <span className="text-red-500">*</span></label>
                     <div className="relative">
                       <input aria-label="Input field" required type={showPassword ? "text" : "password"} value={formData.authPassword} onChange={(e) => setFormData({...formData, authPassword: e.target.value})} className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
-                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]">
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
@@ -710,14 +710,14 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
           <button
             type="button"
             onClick={onBack}
-            className="px-6 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 font-medium transition-colors flex items-center gap-2"
+            className="px-6 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             <X className="w-4 h-4" />
             Hủy bỏ
           </button>
           <button
             type="submit"
-            className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors flex items-center gap-2 shadow-sm"
+            className="px-6 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 shadow-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Save className="w-4 h-4" />
             Lưu cấu hình
@@ -731,7 +731,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6 border border-slate-200">
             <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
               <h3 className="text-lg font-bold text-slate-900">Thêm mới Đơn vị</h3>
-              <button onClick={() => setShowCreateDonViModal(false)} aria-label="Đóng" className="text-slate-400 hover:text-slate-600 transition-colors">
+              <button onClick={() => setShowCreateDonViModal(false)} aria-label="Đóng" className="transition-colors text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -779,7 +779,7 @@ export function AddDataCollectionForm({ onBack, onSave }: AddDataCollectionFormP
               <button
                 type="button"
                 onClick={() => setShowCreateDonViModal(false)}
-                className="px-4 py-2 text-slate-700 hover:bg-slate-100 border border-slate-300 rounded-lg text-base font-medium transition-colors"
+                className="px-4 py-2 rounded-lg text-base font-medium transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy bỏ
               </button>

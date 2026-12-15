@@ -58,9 +58,9 @@ export function ErrorDetailModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-red-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
           >
-            <X className="w-5 h-5 text-slate-600" />
+            <X className="w-5 h-5 text-[#64748B]" />
           </button>
         </div>
 
@@ -180,7 +180,7 @@ export function ErrorDetailModal({
           <div className="flex items-center justify-end gap-3 mt-4">
             <button
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors"
             >
               Đóng
             </button>
@@ -205,7 +205,7 @@ export function ErrorDetailModal({
                 link.download = `loi-dong-bo-${record.timestamp.replace(/[/:]/g, '-')}.csv`;
                 link.click();
               }}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="px-4 py-2 bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors"
             >
               Xuất Excel
             </button>

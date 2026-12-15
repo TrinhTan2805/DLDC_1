@@ -4,8 +4,7 @@ import { toast } from 'sonner';
 import { BaseModal } from '../../common/BaseModal';
 import {
   Badge, RowIconAction, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS,
-  REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS,
-} from '../collection/collectionUi';
+  REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, BTN_CANCEL } from '../collection/collectionUi';
 import { defaultAttributes } from './AttributesManagementTab';
 
 // Tạm ẩn nút Chỉnh sửa/Xóa theo yêu cầu — chỉ ẩn giao diện, không xóa code/luồng xử lý
@@ -758,7 +757,7 @@ export function MergeRulesManagementTab({ readOnly = false }: { readOnly?: boole
         customHeaderIcon={<GitMerge className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" />}
         footer={
           <>
-            <button onClick={handleCloseForm} className={BTN_OUTLINE}>
+            <button onClick={handleCloseForm} className={BTN_CANCEL}>
               Hủy
             </button>
             <button onClick={handleSubmit} className={BTN_PRIMARY}>
@@ -913,7 +912,7 @@ export function MergeRulesManagementTab({ readOnly = false }: { readOnly?: boole
                   )}
                 </table>
               </div>
-              <button type="button" onClick={handleAddMatchingRule} className={BTN_OUTLINE}>
+              <button type="button" onClick={handleAddMatchingRule} className={BTN_PRIMARY}>
                 <Plus className="w-4 h-4" />
                 Thêm quy tắc so khớp
               </button>
@@ -935,7 +934,7 @@ export function MergeRulesManagementTab({ readOnly = false }: { readOnly?: boole
                     onClick={() => handleRemoveHardBlockField(f)}
                     aria-label="Bỏ trường"
                     title="Bỏ trường"
-                    className="rounded text-[#2563EB] hover:text-[#DC2626] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="rounded transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 text-[#64748B] hover:bg-[#F1F5F9]"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -962,7 +961,7 @@ export function MergeRulesManagementTab({ readOnly = false }: { readOnly?: boole
                 type="button"
                 onClick={() => { handleAddHardBlockField(hardBlockInput); setHardBlockInput(''); }}
                 disabled={!hardBlockInput}
-                className={BTN_OUTLINE}
+                className={BTN_PRIMARY}
               >
                 <Plus className="w-4 h-4" /> Thêm
               </button>
@@ -1091,7 +1090,7 @@ export function MergeRulesManagementTab({ readOnly = false }: { readOnly?: boole
                   </tbody>
                 </table>
               </div>
-              <button type="button" onClick={handleAddExtractionRule} className={BTN_OUTLINE}>
+              <button type="button" onClick={handleAddExtractionRule} className={BTN_PRIMARY}>
                 <Plus className="w-4 h-4" />
                 Thêm quy tắc hợp nhất giá trị
               </button>
@@ -1300,7 +1299,7 @@ export function MergeRulesManagementTab({ readOnly = false }: { readOnly?: boole
             </div>
 
             <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-              <button onClick={handleCloseApprovalModal} className={BTN_OUTLINE}>
+              <button onClick={handleCloseApprovalModal} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button onClick={handleConfirmApprove} disabled={!selectedApprover} className={BTN_PRIMARY}>
@@ -1321,7 +1320,7 @@ export function MergeRulesManagementTab({ readOnly = false }: { readOnly?: boole
         customHeaderIcon={<AlertTriangle className="w-5 h-5 text-[#D97706] mr-3 flex-shrink-0" />}
         footer={
           <>
-            <button onClick={handleCancelPendingAction} className={BTN_OUTLINE}>
+            <button onClick={handleCancelPendingAction} className={BTN_CANCEL}>
               Hủy
             </button>
             <button

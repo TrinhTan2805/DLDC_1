@@ -28,7 +28,7 @@ export function ChangeBackgroundModal({ isOpen, onClose }: ChangeBackgroundModal
       <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl">
         <div className="flex items-center justify-between p-6 border-b border-slate-200">
           <h2 className="text-slate-900">Thay đổi nền giao diện</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+          <button onClick={onClose} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -54,7 +54,7 @@ export function ChangeBackgroundModal({ isOpen, onClose }: ChangeBackgroundModal
         <div className="flex justify-end gap-2 p-6 border-t border-slate-200">
           <button
             onClick={onClose}
-            className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+            className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             Đóng
           </button>

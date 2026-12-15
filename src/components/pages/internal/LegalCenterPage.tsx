@@ -31,8 +31,7 @@ import {
 import { toast } from 'sonner';
 import {
   TruncatedText, RowIconAction, Pagination, filterBtnClass, INPUT_CLS, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON,
-  ROW_ICON_BTN, TOOLTIP_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-} from '../collection/collectionUi';
+  ROW_ICON_BTN, TOOLTIP_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, BTN_DESTRUCTIVE } from '../collection/collectionUi';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 
 // Bảng theo compomennt.md 5.3 / căn lề 5.3.3
@@ -488,7 +487,7 @@ export function LegalCenterPage({ mode = 'thu thập', context = 'thu thập', o
                         type="button"
                         aria-label="Xóa điều kiện"
                         onClick={() => setFilterConditions(filterConditions.filter(c => c.id !== condition.id))}
-                        className={`${ROW_ICON_BTN} hover:!text-[#DC2626]`}
+                        className={`${ROW_ICON_BTN} hover:!text-[#DC2626] text-[#DC2626] hover:bg-[#FEF2F2]`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -512,7 +511,7 @@ export function LegalCenterPage({ mode = 'thu thập', context = 'thu thập', o
                   <CheckCircle className="w-4 h-4" />
                   Áp dụng bộ lọc
                 </button>
-                <button type="button" onClick={() => setFilterConditions([])} className={BTN_OUTLINE}>
+                <button type="button" onClick={() => setFilterConditions([])} className={BTN_DESTRUCTIVE}>
                   Xóa tất cả
                 </button>
               </div>

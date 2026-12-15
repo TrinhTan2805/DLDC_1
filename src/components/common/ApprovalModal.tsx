@@ -181,9 +181,9 @@ export function ApprovalModal({ isOpen, onClose, record, onApprove, onReject }: 
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-white rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
           >
-            <X className="w-5 h-5 text-slate-600" />
+            <X className="w-5 h-5 text-[#64748B]" />
           </button>
         </div>
 
@@ -504,20 +504,20 @@ export function ApprovalModal({ isOpen, onClose, record, onApprove, onReject }: 
         <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 bg-slate-50">
           <button
             onClick={onClose}
-            className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+            className="px-4 py-2 bg-[#6C757D] text-white rounded-lg hover:bg-[#5A6268] transition-colors"
           >
             Hủy
           </button>
           <div className="flex items-center gap-3">
             <button
               onClick={handleReject}
-              className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+              className="px-4 py-2 bg-[#DC2626] text-white rounded-lg hover:bg-[#B91C1C] transition-colors"
             >
               Từ chối
             </button>
             <button
               onClick={handleApprove}
-              className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              className="px-4 py-2 bg-[#10B981] text-white rounded-lg hover:bg-[#059669] transition-colors"
             >
               Phê duyệt
             </button>

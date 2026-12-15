@@ -35,7 +35,7 @@ export function OpenDataCategoryFilters({
       {/* Search Button */}
       <button
         type="button"
-        className="w-10 h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-95 shadow-sm"
+        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-95 shadow-sm bg-[#10B981] text-white hover:bg-[#059669]"
         title="Tìm kiếm"
       >
         <Search className="w-4 h-4" />

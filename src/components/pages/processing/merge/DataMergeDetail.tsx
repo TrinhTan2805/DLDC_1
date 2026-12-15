@@ -4,7 +4,7 @@ import { ArrowLeft, Play, SquarePen, Eye, LayoutGrid, ArrowLeftRight, History, T
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../../ui/tooltip';
 import { BaseModal } from '../../../common/BaseModal';
 import {
-  Badge, TruncatedText, BTN_OUTLINE, BTN_GHOST_ICON, BTN_FOCUS, RowIconAction, TOOLTIP_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
+  Badge, TruncatedText, BTN_OUTLINE, BTN_ICON_ACTION, BTN_FOCUS, RowIconAction, TOOLTIP_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
   TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, TABLE_WRAP_CLS, CARD_CLS, tabClass, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, Pagination, normalizeSearch,
 } from '../../collection/collectionUi';
 import { initialTargetDatabases } from '../mockTargetDatabases';
@@ -83,7 +83,7 @@ export function DataMergeDetail({ config, runs, onBack, onEdit, onRun, onClearDa
       {/* Đầu trang chi tiết */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-2 min-w-0">
-          <button type="button" onClick={onBack} aria-label="Quay lại danh sách" className={BTN_GHOST_ICON}>
+          <button type="button" onClick={onBack} aria-label="Quay lại danh sách" className={BTN_ICON_ACTION}>
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="min-w-0">

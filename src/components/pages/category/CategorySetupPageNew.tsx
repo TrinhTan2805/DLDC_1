@@ -334,7 +334,7 @@ export function CategorySetupPageNew() {
                 </div>
                 <button
                   onClick={() => setShowAddModal(true)}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <Plus className="w-4 h-4" />
                   Thêm danh mục mới
@@ -420,7 +420,7 @@ export function CategorySetupPageNew() {
                                   setSelectedCategory(category);
                                   setShowDetailModal(true);
                                 }}
-                                className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                                className="p-1 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                                 title="Xem chi tiết"
                               >
                                 <Eye className="w-4 h-4" />
@@ -436,13 +436,13 @@ export function CategorySetupPageNew() {
                                 <Columns className="w-4 h-4" />
                               </button>
                               <button
-                                className="p-1 text-orange-600 hover:bg-orange-50 rounded"
+                                className="p-1 rounded text-[#D97706] hover:bg-[#FFFBEB]"
                                 title="Chỉnh sửa"
                               >
                                 <SquarePen className="w-4 h-4" />
                               </button>
                               <button
-                                className="p-1 text-red-600 hover:bg-red-50 rounded"
+                                className="p-1 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                                 title="Xóa"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -491,7 +491,7 @@ export function CategorySetupPageNew() {
               <h3 className="text-lg text-slate-900">Thêm danh mục mới</h3>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng"
               >
                 <X className="w-5 h-5" />
@@ -628,7 +628,7 @@ export function CategorySetupPageNew() {
                               onClick={() => {
                                 setNewCategoryFields(newCategoryFields.filter((_, i) => i !== index));
                               }}
-                              className="p-1.5 text-red-600 hover:bg-red-50 rounded"
+                              className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                               title="Xóa trường"
                             >
                               <Trash2 className="w-3 h-3" />
@@ -652,11 +652,11 @@ export function CategorySetupPageNew() {
             <div className="p-6 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 <Save className="w-4 h-4" />
                 Lưu
               </button>
@@ -674,7 +674,7 @@ export function CategorySetupPageNew() {
                   setShowDetailModal(false);
                   setSelectedCategory(null);
                 }}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -766,11 +766,11 @@ export function CategorySetupPageNew() {
                   setShowDetailModal(false);
                   setSelectedCategory(null);
                 }}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 <SquarePen className="w-4 h-4" />
                 Chỉnh sửa
               </button>
@@ -785,7 +785,7 @@ export function CategorySetupPageNew() {
               <h3 className="text-lg text-slate-900">Thêm trường dữ liệu mới</h3>
               <button
                 onClick={() => setShowAddFieldModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng"
               >
                 <X className="w-5 h-5" />
@@ -849,7 +849,7 @@ export function CategorySetupPageNew() {
             <div className="p-6 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowAddFieldModal(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -874,7 +874,7 @@ export function CategorySetupPageNew() {
               <h3 className="text-lg text-slate-900">Thêm trường dữ liệu mới</h3>
               <button
                 onClick={() => setShowFieldFormModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng"
               >
                 <X className="w-5 h-5" />
@@ -1053,7 +1053,7 @@ export function CategorySetupPageNew() {
             <div className="p-6 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowFieldFormModal(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>

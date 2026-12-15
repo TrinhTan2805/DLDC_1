@@ -283,7 +283,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 hover:bg-gray-200 rounded-full transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-full transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Xóa tìm kiếm"
               >
                 <X className="w-3.5 h-3.5 text-gray-400" />

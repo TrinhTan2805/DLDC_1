@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Database, Server, ArrowRight, Search } from 'lucide-react';
 import { initialTargetDatabases, TargetDatabase } from './mockTargetDatabases';
 import { BaseModal } from '../../common/BaseModal';
-import { BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS, normalizeSearch } from '../collection/collectionUi';
+import { BTN_OUTLINE, BTN_PRIMARY, BTN_CANCEL, INPUT_CLS, normalizeSearch } from '../collection/collectionUi';
 
 interface SelectTargetDatabaseModalProps {
   isOpen: boolean;
@@ -37,7 +37,7 @@ export function SelectTargetDatabaseModal({ isOpen, onClose, onContinue }: Selec
 
   const footer = (
     <>
-      <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+      <button type="button" onClick={onClose} className={BTN_CANCEL}>
         Hủy
       </button>
       <button type="button" onClick={handleContinue} disabled={!selectedId} className={BTN_PRIMARY}>

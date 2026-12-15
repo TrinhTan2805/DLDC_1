@@ -88,7 +88,7 @@ export function ErrorDetailsModal({ isOpen, onClose, recordCode }: ErrorDetailsM
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5" />
           </button>
@@ -252,11 +252,11 @@ export function ErrorDetailsModal({ isOpen, onClose, recordCode }: ErrorDetailsM
         <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+            className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             Đóng
           </button>
-          <button className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2">
+          <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
             <AlertCircle className="w-4 h-4" />
             Gửi lại danh sách
           </button>

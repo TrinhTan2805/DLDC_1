@@ -13,7 +13,7 @@ import { Portal } from '../../common/Portal';
 import { StatusTag } from '../../common/StatusTag';
 import { BaseModal } from '../../common/BaseModal';
 import { ConfirmModal } from '../../common/ConfirmModal';
-import { TOOLTIP_CLS, Badge, TruncatedText, BTN_FOCUS, BTN_DISABLED, BTN_PRIMARY, BTN_OUTLINE, BTN_PAGE, BTN_PAGE_IDLE, BTN_GHOST_ICON, ROW_ICON_BTN, MENU_ITEM, RowIconAction, INPUT_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, DATE_BOX_CLS, DateInput, formatDateVN, toLocalIsoDate, normalizeSearch, Pagination, SearchableSelect, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, TABLE_WRAP_CLS } from './collectionUi';
+import { TOOLTIP_CLS, Badge, TruncatedText, BTN_FOCUS, BTN_DISABLED, BTN_PRIMARY, BTN_OUTLINE, BTN_CANCEL, BTN_DESTRUCTIVE, BTN_PAGE, BTN_PAGE_IDLE, BTN_GHOST_ICON, BTN_ICON_CLOSE, ROW_ICON_BTN, MENU_ITEM, RowIconAction, INPUT_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, DATE_BOX_CLS, DateInput, formatDateVN, toLocalIsoDate, normalizeSearch, Pagination, SearchableSelect, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, TABLE_WRAP_CLS } from './collectionUi';
 import { MenuAction } from './collectionUi';
 
 // Định dạng dung lượng dữ liệu suy ra từ số bản ghi (dùng khi dịch vụ chưa có sẵn dataSize)
@@ -779,7 +779,7 @@ export function CollectionSetupPage({ onNavigate, activeTab: propActiveTab, onTa
               </div>
               <button
                 onClick={() => setShowErrorDetailModal(false)}
-                className={BTN_GHOST_ICON}
+                className={BTN_ICON_CLOSE}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -910,7 +910,7 @@ export function CollectionSetupPage({ onNavigate, activeTab: propActiveTab, onTa
                   </div>
                   Ngừng hoạt động
                 </h3>
-                <button onClick={() => setShowInactiveModal(false)} className={BTN_GHOST_ICON}>
+                <button onClick={() => setShowInactiveModal(false)} className={BTN_ICON_CLOSE}>
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -942,7 +942,7 @@ export function CollectionSetupPage({ onNavigate, activeTab: propActiveTab, onTa
               <div className="px-8 py-5 bg-slate-50/50 border-t border-slate-100 flex justify-end gap-4">
                 <button
                   onClick={() => setShowInactiveModal(false)}
-                  className={BTN_OUTLINE}
+                  className={BTN_CANCEL}
                 >
                   Hủy bỏ
                 </button>
@@ -953,7 +953,7 @@ export function CollectionSetupPage({ onNavigate, activeTab: propActiveTab, onTa
                     setShowInactiveModal(false);
                     setInactiveReason('');
                   }}
-                  className={BTN_PRIMARY}
+                  className={BTN_DESTRUCTIVE}
                 >
                   Xác nhận ngừng
                 </button>

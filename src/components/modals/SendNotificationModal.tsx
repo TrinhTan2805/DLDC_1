@@ -40,7 +40,7 @@ export function SendNotificationModal({
           </div>
           <button
             onClick={onClose}
-            className="p-1 hover:bg-slate-100 rounded transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -276,7 +276,7 @@ export function SendNotificationModal({
                   <p className="text-xs text-slate-500">Hỗ trợ: PDF, DOC, DOCX (tối đa 10MB)</p>
                   <button
                     type="button"
-                    className="mt-3 px-4 py-2 text-sm text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors"
+                    className="mt-3 px-4 py-2 text-sm rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                   >
                     Chọn file
                   </button>
@@ -309,7 +309,7 @@ export function SendNotificationModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 text-sm rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>

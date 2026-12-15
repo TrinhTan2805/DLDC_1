@@ -11,6 +11,7 @@ import {
   LucideIcon,
   PowerOff
 } from 'lucide-react';
+import { rowIconCls, type IconTone } from '../pages/collection/collectionUi';
 
 export type ActionType = 'view' | 'edit' | 'delete' | 'setup' | 'approve' | 'reject' | 'submit' | 'add' | 'expire';
 
@@ -23,16 +24,17 @@ interface ActionIconButtonProps {
   disabled?: boolean;
 }
 
-const actionConfig: Record<ActionType, { icon: LucideIcon; colorClass: string; hoverClass: string; defaultTitle: string; iconClass?: string }> = {
-  view: { icon: Eye, colorClass: 'text-blue-500', hoverClass: 'hover:bg-blue-50', defaultTitle: 'Xem chi tiết' },
-  add: { icon: Plus, colorClass: 'text-blue-500', hoverClass: 'hover:bg-blue-50', defaultTitle: 'Thêm mới' },
-  edit: { icon: SquarePen, colorClass: 'text-orange-500', hoverClass: 'hover:bg-orange-50', defaultTitle: 'Chỉnh sửa' },
-  delete: { icon: Trash2, colorClass: 'text-red-500', hoverClass: 'hover:bg-red-50', defaultTitle: 'Xóa' },
-  setup: { icon: Settings, colorClass: 'text-slate-700', hoverClass: 'hover:bg-slate-100', defaultTitle: 'Thiết lập' },
-  approve: { icon: Check, colorClass: 'text-blue-500', hoverClass: 'hover:bg-blue-50', defaultTitle: 'Phê duyệt' },
-  reject: { icon: Ban, colorClass: 'text-red-600', hoverClass: 'hover:bg-red-50', defaultTitle: 'Từ chối' },
-  submit: { icon: Send, colorClass: 'text-blue-500', hoverClass: 'hover:bg-blue-50', defaultTitle: 'Trình duyệt', iconClass: 'rotate-[-20deg]' },
-  expire: { icon: PowerOff, colorClass: 'text-orange-600', hoverClass: 'hover:bg-orange-50', defaultTitle: 'Hết hiệu lực' },
+// Màu theo nhóm hành động — artifact Chuẩn màu nút bấm (icon cột Thao tác, chốt 15/12/2026)
+const actionConfig: Record<ActionType, { icon: LucideIcon; tone: IconTone; defaultTitle: string; iconClass?: string }> = {
+  view: { icon: Eye, tone: 'view', defaultTitle: 'Xem chi tiết' },
+  add: { icon: Plus, tone: 'other', defaultTitle: 'Thêm mới' },
+  edit: { icon: SquarePen, tone: 'edit', defaultTitle: 'Chỉnh sửa' },
+  delete: { icon: Trash2, tone: 'danger', defaultTitle: 'Xóa' },
+  setup: { icon: Settings, tone: 'other', defaultTitle: 'Thiết lập' },
+  approve: { icon: Check, tone: 'approve', defaultTitle: 'Phê duyệt' },
+  reject: { icon: Ban, tone: 'danger', defaultTitle: 'Từ chối' },
+  submit: { icon: Send, tone: 'approve', defaultTitle: 'Trình duyệt', iconClass: 'rotate-[-20deg]' },
+  expire: { icon: PowerOff, tone: 'danger', defaultTitle: 'Hết hiệu lực' },
 };
 
 export function ActionIconButton(props: ActionIconButtonProps) {
@@ -40,18 +42,14 @@ export function ActionIconButton(props: ActionIconButtonProps) {
   const config = actionConfig[action];
   if (!config) return null;
   
-  const { icon: Icon, colorClass, hoverClass, defaultTitle, iconClass = '' } = config;
+  const { icon: Icon, tone, defaultTitle, iconClass = '' } = config;
 
   return (
     <button
       type="button"
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
-      className={`p-1.5 rounded-lg transition-all flex items-center justify-center ${
-        disabled 
-          ? 'opacity-30 cursor-not-allowed grayscale' 
-          : `${colorClass} ${hoverClass} active:scale-95`
-      } ${className}`}
+      className={`${rowIconCls(undefined, tone)} ${disabled ? '' : 'active:scale-95'} ${className}`}
       title={disabled ? (title || defaultTitle) + " (Không khả dụng)" : (title || defaultTitle)}
     >
       <Icon className={`w-${iconSize} h-${iconSize} ${iconClass}`} />

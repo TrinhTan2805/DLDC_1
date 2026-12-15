@@ -1,5 +1,5 @@
 import { X, AlertTriangle } from 'lucide-react';
-import { BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON } from '../collection/collectionUi';
+import { BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_CANCEL } from '../collection/collectionUi';
 
 interface DeleteConfirmModalProps {
   isOpen: boolean;
@@ -36,7 +36,7 @@ export function DeleteConfirmModal({ isOpen, onClose, onConfirm, itemName }: Del
           </p>
         </div>
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3 flex-shrink-0">
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>
             Hủy
           </button>
           <button

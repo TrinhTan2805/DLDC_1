@@ -1,7 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { X, Share2, Globe, Server, Check } from 'lucide-react';
-import { BTN_GHOST_ICON, BTN_OUTLINE, BTN_PRIMARY, FIELD_LABEL, LABEL_CLS } from '../../collection/collectionUi';
+import { BTN_GHOST_ICON, BTN_OUTLINE, BTN_PRIMARY, FIELD_LABEL, LABEL_CLS, BTN_CANCEL } from '../../collection/collectionUi';
 
 interface ProvisionServicePublishModalProps {
   isOpen: boolean;
@@ -83,7 +83,7 @@ export function ProvisionServicePublishModal({ isOpen, onClose, requestData, onC
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-          <button type="button" aria-label="Đóng" onClick={onClose} className={BTN_OUTLINE}>
+          <button type="button" aria-label="Đóng" onClick={onClose} className={BTN_CANCEL}>
             Hủy bỏ
           </button>
           <button type="button" aria-label="Xác nhận Công khai"

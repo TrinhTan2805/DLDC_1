@@ -22,7 +22,7 @@ export function DetailServiceModal({ isOpen, onClose, service }: ServiceModalPro
           <h2 className="text-lg text-slate-900">Chi tiết kết nối API</h2>
           <button
             onClick={onClose}
-            className="p-1 hover:bg-slate-100 rounded transition-colors"
+            className="p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
             title="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
@@ -73,7 +73,7 @@ export function DetailServiceModal({ isOpen, onClose, service }: ServiceModalPro
                     </div>
                     <button
                       onClick={() => setShowDocModal(true)}
-                      className="flex items-center gap-1 px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs hover:bg-blue-200 transition-colors"
+                      className="flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                     >
                       <Eye className="w-3 h-3" />
                       Xem văn bản
@@ -265,7 +265,7 @@ export function DetailServiceModal({ isOpen, onClose, service }: ServiceModalPro
         <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+            className="px-4 py-2 text-sm rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             Đóng
           </button>

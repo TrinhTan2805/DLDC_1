@@ -84,7 +84,7 @@ const SelectedChips = ({ items, onRemove }: { items: { value: string; label: str
         <span key={it.value} className={`inline-flex items-center gap-1 h-6 pl-2 ${onRemove ? 'pr-1' : 'pr-2'} rounded-full bg-[#EAF3FF] text-[12px] text-blue-700`}>
           {it.label}
           {onRemove && (
-            <button type="button" onClick={() => onRemove(it.value)} aria-label={`Bỏ chọn ${it.label}`} className={`rounded-full p-0.5 hover:bg-blue-100 ${BTN_FOCUS}`}>
+            <button type="button" onClick={() => onRemove(it.value)} aria-label={`Bỏ chọn ${it.label}`} className={`rounded-full p-0.5 ${BTN_FOCUS} text-[#64748B] hover:bg-[#F1F5F9]`}>
               <X className="w-3 h-3" />
             </button>
           )}

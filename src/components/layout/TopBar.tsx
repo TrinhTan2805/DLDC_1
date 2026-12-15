@@ -365,7 +365,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Ngôn ngữ & Múi giờ</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -391,10 +391,10 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">
                 Hủy
               </button>
-              <button onClick={closeSettingsModal} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>
@@ -413,7 +413,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Giao diện</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -447,10 +447,10 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">
                 Hủy
               </button>
-              <button onClick={closeSettingsModal} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>
@@ -469,7 +469,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Định dạng hiển thị</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -503,10 +503,10 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">
                 Hủy
               </button>
-              <button onClick={closeSettingsModal} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>
@@ -525,7 +525,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Email thông báo</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -569,10 +569,10 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">
                 Hủy
               </button>
-              <button onClick={closeSettingsModal} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>
@@ -591,7 +591,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Cài đặt âm thanh</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -636,10 +636,10 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">
                 Hủy
               </button>
-              <button onClick={closeSettingsModal} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>
@@ -658,7 +658,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Xác thực 2 yếu tố</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -700,7 +700,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Đóng
               </button>
             </div>
@@ -719,7 +719,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Quản lý phiên đăng nhập</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -780,10 +780,10 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="sticky bottom-0 bg-white px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Đóng
               </button>
-              <button onClick={closeSettingsModal} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>
@@ -802,7 +802,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Sao lưu & Phục hồi</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -861,13 +861,13 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
               </div>
 
-              <button className="w-full py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+              <button className="w-full py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Tạo bản sao lưu ngay
               </button>
             </div>
 
             <div className="sticky bottom-0 bg-white px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Đóng
               </button>
             </div>
@@ -886,7 +886,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Quản lý cơ sở dữ liệu</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -947,7 +947,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Đóng
               </button>
             </div>
@@ -966,7 +966,7 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </div>
                 <h2 className="text-slate-900">Nhật ký hệ thống</h2>
               </div>
-              <button onClick={closeSettingsModal} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+              <button onClick={closeSettingsModal} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -1015,16 +1015,16 @@ export function TopBar({ title, description, onUserMenuClick, currentPage, bread
                 </label>
               </div>
 
-              <button className="w-full py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50">
+              <button className="w-full py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Xuất file log
               </button>
             </div>
 
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={closeSettingsModal} className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">
                 Hủy
               </button>
-              <button onClick={closeSettingsModal} className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button onClick={closeSettingsModal} className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>

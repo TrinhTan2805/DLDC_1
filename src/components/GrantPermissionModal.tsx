@@ -206,7 +206,7 @@ export function GrantPermissionModal({
             </div>
             <button
               onClick={handleClose}
-              className="text-white/80 hover:text-white hover:bg-white/10 p-2 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+              className="text-white/80 hover:bg-white/10 p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
             >
               <X className="w-5 h-5" />
             </button>
@@ -349,7 +349,7 @@ export function GrantPermissionModal({
                   </div>
                   <button
                     onClick={() => setShowCreateOrgModal(true)}
-                    className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
                   >
                     <Plus className="w-4 h-4" />
                     Tạo đơn vị mới
@@ -577,7 +577,7 @@ export function GrantPermissionModal({
                       {allowedIPs.length > 1 && (
                         <button
                           onClick={() => setAllowedIPs(allowedIPs.filter((_, i) => i !== idx))}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded"
+                          className="p-2 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                           title="Xóa IP"
                           aria-label="Xóa địa chỉ IP này"
                         >
@@ -631,7 +631,7 @@ export function GrantPermissionModal({
                   (currentStep === 1 && !selectedApi) ||
                   (currentStep === 2 && !selectedOrganization)
                 }
-                className="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:cursor-not-allowed flex items-center gap-2 disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none "
+                className="px-5 py-2.5 rounded-lg transition-colors disabled:cursor-not-allowed flex items-center gap-2 disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 Tiếp tục
                 <ChevronRight className="w-4 h-4" />
@@ -639,7 +639,7 @@ export function GrantPermissionModal({
             ) : (
               <button
                 onClick={handleSubmit}
-                className="px-5 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Check className="w-4 h-4" />
                 Xác nhận cấp quyền

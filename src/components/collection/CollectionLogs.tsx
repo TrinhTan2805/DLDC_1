@@ -185,7 +185,7 @@ export function CollectionLogs() {
               <option value="info">Thông tin</option>
             </select>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+          <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Download className="w-5 h-5 text-gray-600" />
             Xuất log
           </button>

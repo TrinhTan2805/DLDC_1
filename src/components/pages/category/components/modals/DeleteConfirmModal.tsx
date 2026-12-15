@@ -39,13 +39,13 @@ export function DeleteConfirmModal({
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="flex-1 py-2.5 border border-slate-200 text-slate-600 rounded-lg font-medium hover:bg-slate-50 transition-colors"
+              className="flex-1 py-2.5 rounded-lg font-medium transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>
             <button
  onClick={onConfirm}
- className="flex-1 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors shadow-lg shadow-red-100"
+ className="flex-1 py-2.5 rounded-lg transition-colors shadow-lg shadow-red-100 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
  >
               Xác nhận xóa
             </button>

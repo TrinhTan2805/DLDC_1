@@ -1,7 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { X, Check } from 'lucide-react';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, DateInput } from '../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, DateInput, BTN_CANCEL } from '../../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
 
@@ -182,7 +182,7 @@ export function ProvisionDataRequestModal({ isOpen, onClose, onCreate, requestDa
             <button type="button" onClick={onClose} className={BTN_OUTLINE}>Đóng</button>
           ) : (
             <>
-              <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy bỏ</button>
+              <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy bỏ</button>
               <button type="button" onClick={handleCreate} disabled={!org.trim() || !requestContent.trim() || !dataType.trim() || !dataOwner.trim()} className={BTN_PRIMARY}>
                 <Check className="w-4 h-4" />{requestData ? 'Cập nhật yêu cầu' : 'Tạo và gửi yêu cầu'}
               </button>

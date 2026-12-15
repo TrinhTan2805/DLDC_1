@@ -365,13 +365,13 @@ export function DataCollectionList() {
             <Download className="w-4 h-4" />
             Import Excel
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg text-base hover:bg-slate-50 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-base transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Download className="w-4 h-4" />
             Kết xuất
           </button>
           <button 
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg text-base hover:bg-red-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-base transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Plus className="w-4 h-4" />
             Thêm dữ liệu mới
@@ -419,21 +419,21 @@ export function DataCollectionList() {
                       <button 
                         title="Xem chi tiết" 
                         onClick={() => { setSelectedItem(item); setShowViewModal(true); }}
-                        className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                        className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
                       <button 
                         title="Chỉnh sửa" 
                         onClick={() => { setSelectedItem(item); setShowEditModal(true); }}
-                        className="p-1.5 text-orange-600 hover:bg-orange-50 rounded transition-colors"
+                        className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                       >
                         <SquarePen className="w-4 h-4" />
                       </button>
                       <button 
                         title="Xóa" 
                         onClick={() => { setSelectedItem(item); setShowDeleteModal(true); }}
-                        className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                        className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

@@ -288,14 +288,14 @@ export function DataProvisionCatalogAPage() {
                     className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
-                <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 text-sm flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg text-sm flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Settings className="w-4 h-4" />
                   Tìm kiếm nâng cao
                 </button>
                 <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 text-sm flex items-center gap-2">
                   Nhập
                 </button>
-                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg text-sm flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   Xuất
                 </button>
               </div>
@@ -333,7 +333,7 @@ export function DataProvisionCatalogAPage() {
                           </span>
                         </td>
                         <td className="px-4 py-3">
-                          <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded" title="Xem chi tiết">
+                          <button className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                             <Edit className="w-4 h-4" />
                           </button>
                         </td>
@@ -360,14 +360,14 @@ export function DataProvisionCatalogAPage() {
                     className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
                 </div>
-                <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 text-sm flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg text-sm flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Settings className="w-4 h-4" />
                   Tìm kiếm nâng cao
                 </button>
                 <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 text-sm flex items-center gap-2">
                   Nhập
                 </button>
-                <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg text-sm flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   Xuất
                 </button>
               </div>

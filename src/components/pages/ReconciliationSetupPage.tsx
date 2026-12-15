@@ -882,7 +882,7 @@ export function ReconciliationSetupPage() {
                                   setSelectedRecord(record);
                                   setShowRecordDetailModal(true);
                                 }}
-                                className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                                 title="Xem chi tiết"
                               >
                                 <Eye className="w-4 h-4" />
@@ -963,7 +963,7 @@ export function ReconciliationSetupPage() {
 
                 <button
                   onClick={() => setShowAPIConfigModal(true)}
-                  className="px-4 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700 transition-colors flex items-center gap-2 text-sm whitespace-nowrap"
+                  className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-sm whitespace-nowrap bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <Plus className="w-4 h-4" />
                   Thêm cấu hình API
@@ -1025,19 +1025,19 @@ export function ReconciliationSetupPage() {
                           <td className="px-6 py-4">
                             <div className="flex items-center justify-center gap-2">
                               <button
-                                className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#475569] hover:bg-[#F1F5F9]"
                                 title="Kiểm tra kết nối"
                               >
                                 <RefreshCw className="w-4 h-4" />
                               </button>
                               <button
-                                className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                                 title="Chỉnh sửa"
                               >
                                 <Edit className="w-4 h-4" />
                               </button>
                               <button
-                                className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                                 title="Xóa"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -1077,7 +1077,7 @@ export function ReconciliationSetupPage() {
                 </div>
 
                 <button
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-sm whitespace-nowrap"
+                  className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-sm whitespace-nowrap bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   <Download className="w-4 h-4" />
                   Xuất log
@@ -1160,7 +1160,7 @@ export function ReconciliationSetupPage() {
                 </div>
 
                 <button
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-sm whitespace-nowrap"
+                  className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-sm whitespace-nowrap bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   <Download className="w-4 h-4" />
                   Xuất báo cáo
@@ -1244,7 +1244,7 @@ export function ReconciliationSetupPage() {
               <button
                 onClick={() => setShowFeedbackDetailModal(false)}
                 title="Đóng"
-                className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5 text-slate-500" />
               </button>
@@ -1339,13 +1339,13 @@ export function ReconciliationSetupPage() {
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowFeedbackDetailModal(false)}
-                className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 title="Đóng chi tiết phản hồi"
               >
                 Đóng
               </button>
               <button
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+                className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 title="Xuất báo cáo phản hồi"
               >
                 <Download className="w-4 h-4" />
@@ -1372,7 +1372,7 @@ export function ReconciliationSetupPage() {
           <div className="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h3 className="text-lg text-slate-900">Chi tiết gói tin đối soát</h3>
-              <button onClick={() => setShowPackageDetailModal(false)} className="p-2 hover:bg-slate-100 rounded-lg" title="Đóng chi tiết gói tin">
+              <button onClick={() => setShowPackageDetailModal(false)} className="p-2 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng chi tiết gói tin">
                 <X className="w-5 h-5 text-slate-500" />
               </button>
             </div>
@@ -1388,7 +1388,7 @@ export function ReconciliationSetupPage() {
               </div>
             </div>
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={() => setShowPackageDetailModal(false)} className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200" title="Đóng">Đóng</button>
+              <button onClick={() => setShowPackageDetailModal(false)} className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]" title="Đóng">Đóng</button>
             </div>
           </div>
         </div>
@@ -1410,8 +1410,8 @@ export function ReconciliationSetupPage() {
               </div>
             </div>
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
-              <button onClick={() => setShowDeletePackageModal(false)} className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200" title="Hủy bỏ">Hủy</button>
-              <button onClick={() => { setPackages(packages.filter(p => p.id !== packageToDelete.id)); setShowDeletePackageModal(false); toast.success('Đã xóa gói tin'); }} className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2" title="Xác nhận xóa gói tin"><Trash2 className="w-4 h-4" />Xóa</button>
+              <button onClick={() => setShowDeletePackageModal(false)} className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]" title="Hủy bỏ">Hủy</button>
+              <button onClick={() => { setPackages(packages.filter(p => p.id !== packageToDelete.id)); setShowDeletePackageModal(false); toast.success('Đã xóa gói tin'); }} className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]" title="Xác nhận xóa gói tin"><Trash2 className="w-4 h-4" />Xóa</button>
             </div>
           </div>
         </div>
@@ -1429,7 +1429,7 @@ export function ReconciliationSetupPage() {
               <button
                 onClick={() => setShowRecordDetailModal(false)}
                 title="Đóng"
-                className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5 text-slate-500" />
               </button>
@@ -1519,12 +1519,12 @@ export function ReconciliationSetupPage() {
             <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowRecordDetailModal(false)}
-                className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
               <button
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+                className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 <Download className="w-4 h-4" />
                 Xuất báo cáo

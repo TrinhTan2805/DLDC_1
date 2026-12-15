@@ -2,7 +2,7 @@ import { ChangeEvent, useState } from 'react';
 import { XCircle, AlertCircle, ChevronRight } from 'lucide-react';
 import { ApprovalRequest } from '../../categoryTypes';
 import { BaseModal } from '../../../../common/BaseModal';
-import { BTN_OUTLINE, BTN_DESTRUCTIVE, LABEL_CLS, REQUIRED_MARK } from '../../../collection/collectionUi';
+import { BTN_OUTLINE, BTN_DESTRUCTIVE, LABEL_CLS, REQUIRED_MARK, BTN_CANCEL } from '../../../collection/collectionUi';
 
 const TEXTAREA_CLS = 'w-full px-3 py-2 border border-[#E2E8F0] rounded-lg text-[13px] text-[#020817] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none';
 
@@ -40,7 +40,7 @@ export function BulkRejectModal({
       maxWidth="max-w-lg"
       footer={
         <>
-          <button onClick={onClose} className={BTN_OUTLINE}>
+          <button onClick={onClose} className={BTN_CANCEL}>
             Hủy
           </button>
           <button

@@ -33,7 +33,7 @@ export function PublishModal({
       >
         <div className="flex items-center justify-between p-5 border-b border-slate-100">
           <h3 className="text-[18px] font-bold text-slate-800">Cấu hình công khai danh mục</h3>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:bg-slate-50 rounded-lg" title="Đóng">
+          <button onClick={onClose} className="p-2 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -58,7 +58,7 @@ export function PublishModal({
           </div>
           <button
  onClick={onConfirm}
- className="w-full py-3 bg-green-600 text-white rounded-xl flex items-center justify-center gap-2 hover:bg-green-700 transition-colors shadow-lg shadow-green-100"
+ className="w-full py-3 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-green-100 bg-[#155DFC] text-white hover:bg-[#1447E6]"
  >
             <Share2 className="w-5 h-5" />
             Xác nhận công khai

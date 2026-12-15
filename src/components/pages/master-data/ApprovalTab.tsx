@@ -3,7 +3,7 @@ import { CheckCircle2, XCircle, Clock, Database, Eye, AlertCircle, Search, Info,
 import { toast } from 'sonner';
 import { BaseModal } from '../../common/BaseModal';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
-import { Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, TOOLTIP_CLS, normalizeSearch } from '../collection/collectionUi';
+import { Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, TOOLTIP_CLS, normalizeSearch, BTN_CANCEL, BTN_SUCCESS } from '../collection/collectionUi';
 
 type ApprovalStatus = 'pending' | 'approved' | 'rejected';
 type DataType = 'standard' | 'reference' | 'transactional';
@@ -730,7 +730,7 @@ export function ApprovalTab() {
             <button
               type="button"
               onClick={() => handleQuickApprove(selectedIds)}
-              className={BTN_PRIMARY}
+              className={BTN_SUCCESS}
             >
               <CheckCircle2 className="w-4 h-4" />
               Phê duyệt nhanh
@@ -1395,7 +1395,7 @@ export function ApprovalTab() {
             <button
               type="button"
               onClick={() => setShowApprovalForm(false)}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy
             </button>

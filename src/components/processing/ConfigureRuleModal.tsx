@@ -398,7 +398,7 @@ export function ConfigureRuleModal({ rule, onClose, onSave }: ConfigureRuleModal
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-600" />
           </button>
@@ -516,7 +516,7 @@ export function ConfigureRuleModal({ rule, onClose, onSave }: ConfigureRuleModal
               </h4>
               <button
                 onClick={addConfig}
-                className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg transition-colors text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Plus className="w-4 h-4" />
                 Thêm cấu hình
@@ -601,7 +601,7 @@ export function ConfigureRuleModal({ rule, onClose, onSave }: ConfigureRuleModal
                       {/* Delete Button */}
                       <button
                         onClick={() => removeConfig(config.id)}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        className="p-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -648,14 +648,14 @@ export function ConfigureRuleModal({ rule, onClose, onSave }: ConfigureRuleModal
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+              className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>
             <button
               onClick={handleSave}
               disabled={configs.length === 0}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Save className="w-4 h-4" />
               Lưu cấu hình ({configs.length} quy tắc)

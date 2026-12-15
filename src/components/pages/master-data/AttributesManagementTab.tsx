@@ -6,8 +6,7 @@ import { BaseModal } from '../../common/BaseModal';
 import { MasterDataWizard, type WizardData, type DldcFieldRow as WizardDldcFieldRow } from './MasterDataWizard';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON,
-  INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-} from '../collection/collectionUi';
+  INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, BTN_CANCEL } from '../collection/collectionUi';
 
 // Lớp dùng chung theo quy chuẩn (compomennt.md 5.2, 5.3, 5.4) — đồng bộ với category/AttributesTab
 const SELECT_CLS = `${INPUT_CLS} pr-8 appearance-none cursor-pointer`;
@@ -983,7 +982,7 @@ export function AttributesManagementTab({ readOnly = false }: { readOnly?: boole
               Thêm thuộc tính
             </button>
           )}
-          <button type="button" onClick={handleOpenAttributeWizard} className={BTN_OUTLINE}>
+          <button type="button" onClick={handleOpenAttributeWizard} className={BTN_PRIMARY}>
             <Plus className="w-4 h-4" />
             Thêm mới thuộc tính
           </button>
@@ -1106,7 +1105,7 @@ export function AttributesManagementTab({ readOnly = false }: { readOnly?: boole
         maxWidth="max-w-2xl"
         footer={
           <>
-            <button type="button" onClick={handleCloseForm} className={BTN_OUTLINE}>
+            <button type="button" onClick={handleCloseForm} className={BTN_CANCEL}>
               Hủy
             </button>
             <button type="button" onClick={handleSubmit} className={BTN_PRIMARY}>
@@ -1372,7 +1371,7 @@ export function AttributesManagementTab({ readOnly = false }: { readOnly?: boole
             </div>
 
             <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-              <button type="button" onClick={handleCloseApprovalModal} className={BTN_OUTLINE}>
+              <button type="button" onClick={handleCloseApprovalModal} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button type="button" onClick={handleConfirmApprove} disabled={!selectedApprover} className={BTN_PRIMARY}>
@@ -1396,7 +1395,7 @@ export function AttributesManagementTab({ readOnly = false }: { readOnly?: boole
         customHeaderIcon={<Database className="w-5 h-5 text-[#155DFC] mr-3 flex-shrink-0" />}
         footer={
           <>
-            <button type="button" onClick={handleCloseDldcModal} className={BTN_OUTLINE}>
+            <button type="button" onClick={handleCloseDldcModal} className={BTN_CANCEL}>
               Hủy bỏ
             </button>
             <button type="button" onClick={handleOpenStructureApproval} className={BTN_PRIMARY}>
@@ -1710,7 +1709,7 @@ export function AttributesManagementTab({ readOnly = false }: { readOnly?: boole
             </div>
 
             <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-              <button type="button" onClick={handleCloseStructureApprovalModal} className={BTN_OUTLINE}>
+              <button type="button" onClick={handleCloseStructureApprovalModal} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button type="button" onClick={handleConfirmDldcStructure} disabled={!selectedApprover} className={BTN_PRIMARY}>
@@ -1733,7 +1732,7 @@ export function AttributesManagementTab({ readOnly = false }: { readOnly?: boole
             <button
               type="button"
               onClick={() => { setShowDeleteConfirm(false); setDeletingAttr(null); }}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy
             </button>

@@ -141,7 +141,7 @@ export function MasterDataManagementPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-slate-900">Danh sách dữ liệu chủ</h3>
-                <button className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                   <Plus className="w-4 h-4" />
                   Thêm dữ liệu mới
                 </button>
@@ -210,13 +210,13 @@ export function MasterDataManagementPage() {
                         <td className="px-4 py-3 text-sm">{getStatusBadge(record.status)}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded" title="Xem">
+                            <button className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem">
                               <Eye className="w-4 h-4" />
                             </button>
-                            <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded" title="Sửa">
+                            <button className="p-1.5 rounded text-[#D97706] hover:bg-[#FFFBEB]" title="Sửa">
                               <Edit className="w-4 h-4" />
                             </button>
-                            <button className="p-1.5 text-red-600 hover:bg-red-50 rounded" title="Xóa">
+                            <button className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
@@ -274,10 +274,10 @@ export function MasterDataManagementPage() {
                     </div>
                   </div>
                   <div className="flex justify-end gap-3">
-                    <button className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
+                    <button className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                       Đặt lại
                     </button>
-                    <button className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center gap-2">
+                    <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#10B981] text-white hover:bg-[#059669]">
                       <Search className="w-4 h-4" />
                       Tìm kiếm
                     </button>
@@ -298,7 +298,7 @@ export function MasterDataManagementPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-slate-900">Báo cáo dữ liệu chủ</h3>
-                <button className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Download className="w-4 h-4" />
                   Xuất báo cáo
                 </button>

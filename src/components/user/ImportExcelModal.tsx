@@ -204,7 +204,7 @@ export function ImportExcelModal({ isOpen, onClose, onImport }: ImportExcelModal
               </div>
             )}
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+          <button onClick={onClose} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -255,7 +255,7 @@ export function ImportExcelModal({ isOpen, onClose, onImport }: ImportExcelModal
                   />
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2 mx-auto"
+                    className="px-6 py-2 rounded-lg flex items-center gap-2 mx-auto bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                   >
                     <Upload className="w-4 h-4" />
                     Chọn file
@@ -318,14 +318,14 @@ export function ImportExcelModal({ isOpen, onClose, onImport }: ImportExcelModal
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => handleEditUser(index)}
-                              className="text-blue-600 hover:text-blue-700"
+                              className="text-[#D97706] hover:bg-[#FFFBEB]"
                               title="Chỉnh sửa"
                             >
                               <SquarePen className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => handleDeleteUser(index)}
-                              className="text-red-600 hover:text-red-700"
+                              className="text-[#DC2626] hover:bg-[#FEF2F2]"
                               title="Xóa"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -372,13 +372,13 @@ export function ImportExcelModal({ isOpen, onClose, onImport }: ImportExcelModal
                     setImportData([]);
                     if (fileInputRef.current) fileInputRef.current.value = '';
                   }}
-                  className="px-6 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+                  className="px-6 py-2 rounded-lg bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                 >
                   Chọn file khác
                 </button>
                 <button
                   onClick={onClose}
-                  className="px-6 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+                  className="px-6 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -399,7 +399,7 @@ export function ImportExcelModal({ isOpen, onClose, onImport }: ImportExcelModal
                   setEditingIndex(null);
                   setEditData(null);
                 }}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -494,7 +494,7 @@ export function ImportExcelModal({ isOpen, onClose, onImport }: ImportExcelModal
               <div className="flex gap-3 mt-6">
                 <button
                   onClick={handleSaveEdit}
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                  className="px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   Lưu thay đổi
                 </button>
@@ -503,7 +503,7 @@ export function ImportExcelModal({ isOpen, onClose, onImport }: ImportExcelModal
                     setEditingIndex(null);
                     setEditData(null);
                   }}
-                  className="px-6 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+                  className="px-6 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>

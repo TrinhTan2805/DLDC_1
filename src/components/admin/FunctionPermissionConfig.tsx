@@ -104,7 +104,7 @@ export function FunctionPermissionConfig() {
             className="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
           />
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm font-medium bg-[#155DFC] text-white hover:bg-[#1447E6]">
           <Save className="w-4 h-4" />
           Lưu cấu hình
         </button>

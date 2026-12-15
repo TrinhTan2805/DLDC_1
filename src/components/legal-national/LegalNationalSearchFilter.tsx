@@ -2,8 +2,7 @@ import { AddGroupButton, FilterGroupRow, isFilterGroup, newFilterGroup } from '.
 import React from 'react';
 import { Filter, Plus, Trash2, CheckCircle, X, RefreshCw } from 'lucide-react';
 import {
-  filterBtnClass, INPUT_CLS, BTN_PRIMARY, BTN_OUTLINE, ROW_ICON_BTN, TOOLTIP_CLS,
-} from '../pages/collection/collectionUi';
+  filterBtnClass, INPUT_CLS, BTN_PRIMARY, BTN_OUTLINE, ROW_ICON_BTN, TOOLTIP_CLS, BTN_DESTRUCTIVE } from '../pages/collection/collectionUi';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
 
 interface LegalNationalSearchFilterProps {
@@ -129,7 +128,7 @@ export function LegalNationalSearchFilter({
                       type="button"
                       aria-label="Xóa điều kiện"
                       onClick={() => setFilterConditions(filterConditions.filter(c => c.id !== condition.id))}
-                      className={`${ROW_ICON_BTN} hover:!text-[#DC2626]`}
+                      className={`${ROW_ICON_BTN} hover:!text-[#DC2626] text-[#DC2626] hover:bg-[#FEF2F2]`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -146,7 +145,7 @@ export function LegalNationalSearchFilter({
                 <CheckCircle className="w-4 h-4" />
                 Áp dụng bộ lọc
               </button>
-              <button type="button" onClick={() => setFilterConditions([])} className={BTN_OUTLINE}>
+              <button type="button" onClick={() => setFilterConditions([])} className={BTN_DESTRUCTIVE}>
                 Xóa tất cả
               </button>
             </div>

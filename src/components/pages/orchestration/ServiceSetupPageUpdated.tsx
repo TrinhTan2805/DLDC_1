@@ -1069,7 +1069,7 @@ export function ServiceSetupPage() {
               className="w-full px-4 py-2 pl-10 border border-slate-200 rounded-lg text-[13px] focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white shadow-sm"
             />
           </div>
-          <button className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          <button className="p-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]">
             <Search className="w-4 h-4" />
           </button>
           <button
@@ -1082,12 +1082,12 @@ export function ServiceSetupPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={handleOpenAddModal}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 text-[13px] font-medium transition-colors"
+            className="px-4 py-2 rounded-lg flex items-center gap-2 text-[13px] font-medium transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Plus className="w-4 h-4" />
             Thêm mới
           </button>
-          <button className="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2 text-[13px] font-medium transition-colors">
+          <button className="px-4 py-2 rounded-lg flex items-center gap-2 text-[13px] font-medium transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Download className="w-4 h-4" />
             Kết xuất
           </button>
@@ -1199,7 +1199,7 @@ export function ServiceSetupPage() {
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-center gap-1">
                         <button
-                          className="p-1.5 text-blue-500 hover:bg-blue-50 rounded-lg transition-all"
+                          className="p-1.5 rounded-lg transition-all text-[#155DFC] hover:bg-[#EFF6FF]"
                           title="Xem chi tiết"
                           aria-label={`Xem chi tiết dịch vụ ${service.name}`}
                           onClick={() => {
@@ -1211,7 +1211,7 @@ export function ServiceSetupPage() {
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-amber-500 hover:bg-amber-50 rounded-lg transition-all"
+                          className="p-1.5 rounded-lg transition-all text-[#D97706] hover:bg-[#FFFBEB]"
                           title="Chỉnh sửa"
                           aria-label={`Chỉnh sửa dịch vụ ${service.name}`}
                           onClick={() => handleOpenEditModal(service)}
@@ -1219,7 +1219,7 @@ export function ServiceSetupPage() {
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-slate-500 hover:bg-slate-100 rounded-lg transition-all"
+                          className="p-1.5 rounded-lg transition-all text-[#475569] hover:bg-[#F1F5F9]"
                           title="Cấu hình"
                           aria-label={`Cấu hình dịch vụ ${service.name}`}
                           onClick={() => {
@@ -1230,7 +1230,7 @@ export function ServiceSetupPage() {
                           <SettingsIcon className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-purple-500 hover:bg-purple-50 rounded-lg transition-all"
+                          className="p-1.5 rounded-lg transition-all text-[#059669] hover:bg-[#ECFDF5]"
                           title="Trình duyệt"
                           aria-label={`Trình duyệt dịch vụ ${service.name}`}
                           onClick={() => {
@@ -1241,7 +1241,7 @@ export function ServiceSetupPage() {
                           <FileCheck className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-green-500 hover:bg-green-50 rounded-lg transition-all"
+                          className="p-1.5 rounded-lg transition-all text-[#059669] hover:bg-[#ECFDF5]"
                           title="Duyệt"
                           aria-label={`Phê duyệt dịch vụ ${service.name}`}
                           onClick={() => {
@@ -1253,7 +1253,7 @@ export function ServiceSetupPage() {
                           <CheckCircle className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-all"
+                          className="p-1.5 rounded-lg transition-all text-[#DC2626] hover:bg-[#FEF2F2]"
                           title="Xóa"
                           aria-label={`Xóa dịch vụ ${service.name}`}
                           onClick={() => {
@@ -1382,7 +1382,7 @@ export function ServiceSetupPage() {
                   className="w-full px-4 py-2 pl-10 border border-slate-200 rounded-lg text-[13px] focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white shadow-sm"
                 />
               </div>
-              <button className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="p-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]">
                 <Search className="w-4 h-4" />
               </button>
               <button
@@ -1626,7 +1626,7 @@ export function ServiceSetupPage() {
                     {service.status === 'approved' ? (
                       <button 
                         onClick={() => handlePublishService(service.id)}
-                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 text-sm font-medium shadow-sm transition-all active:scale-95"
+                        className="px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium shadow-sm transition-all active:scale-95 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                       >
                         <Share className="w-4 h-4" />
                         Công khai dịch vụ
@@ -1643,7 +1643,7 @@ export function ServiceSetupPage() {
                       </button>
                     )}
                     <button 
-                      className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
+                      className="p-2 rounded-lg transition-all text-[#155DFC] hover:bg-[#EFF6FF]"
                       title="Xem chi tiết"
                     >
                       <Eye className="w-4 h-4" />
@@ -1773,7 +1773,7 @@ export function ServiceSetupPage() {
           <div className="flex items-center justify-end">
             <button
               onClick={() => setShowVersionModal(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Plus className="w-4 h-4" />
               <span className="text-sm">Thêm phiên bản</span>
@@ -1819,7 +1819,7 @@ export function ServiceSetupPage() {
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
                           <button 
-                            className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" 
+                            className="p-2 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" 
                             title="Xem chi tiết"
                             aria-label="Xem chi tiết"
                             onClick={() => {
@@ -2091,7 +2091,7 @@ export function ServiceSetupPage() {
                   setSelectedVersion(null);
                 }}
                 aria-label="Đóng"
-                className="text-white/80 hover:text-white hover:bg-white/10 p-2 rounded-lg transition-colors"
+                className="text-white/80 hover:bg-white/10 p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2182,7 +2182,7 @@ export function ServiceSetupPage() {
                   setShowVersionDetailModal(false);
                   setSelectedVersion(null);
                 }}
-                className="px-5 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                className="px-5 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
@@ -2234,7 +2234,7 @@ export function ServiceSetupPage() {
               <button
                 onClick={() => setShowConfigModal(false)}
                 aria-label="Đóng cấu hình"
-                className="text-white/80 hover:text-white hover:bg-white/10 p-2 rounded-lg transition-colors"
+                className="text-white/80 hover:bg-white/10 p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2433,7 +2433,7 @@ export function ServiceSetupPage() {
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowConfigModal(false)}
-                  className="px-4 py-2.5 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -2441,7 +2441,7 @@ export function ServiceSetupPage() {
                   onClick={() => {
                     setShowConfigModal(false);
                   }}
-                  className="px-5 py-2.5 bg-slate-700 text-white rounded-lg hover:bg-slate-800 transition-colors flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <Save className="w-4 h-4" />
                   Lưu cấu hình
@@ -2511,7 +2511,7 @@ export function ServiceSetupPage() {
             <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="px-4 py-2.5 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy bỏ
               </button>
@@ -2519,7 +2519,7 @@ export function ServiceSetupPage() {
                 onClick={() => {
                   setShowDeleteModal(false);
                 }}
-                className="px-5 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
               >
                 <Trash2 className="w-4 h-4" />
                 Xóa dịch vụ
@@ -2547,7 +2547,7 @@ export function ServiceSetupPage() {
               <button
                 onClick={() => setShowSubmitApprovalModal(false)}
                 aria-label="Đóng cửa sổ"
-                className="text-white/80 hover:text-white hover:bg-white/10 p-2 rounded-lg transition-colors"
+                className="text-white/80 hover:bg-white/10 p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2697,7 +2697,7 @@ export function ServiceSetupPage() {
             <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
               <button
                 onClick={() => setShowSubmitApprovalModal(false)}
-                className="px-4 py-2.5 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -2705,7 +2705,7 @@ export function ServiceSetupPage() {
                 onClick={() => {
                   setShowSubmitApprovalModal(false);
                 }}
-                className="px-5 py-2.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center gap-2"
+                className="px-5 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <FileCheck className="w-4 h-4" />
                 Gửi yêu cầu duyệt
@@ -2738,7 +2738,7 @@ export function ServiceSetupPage() {
               Dịch vụ sẽ được <strong className="text-green-600">công khai tự động</strong> lên Cổng dữ liệu dùng chung và nền tảng chia sẻ LGSP/NDXP. Hành động này sẽ thông báo tới các đơn vị liên quan.
             </p>
             <div className="flex gap-2 justify-end">
-              <button type="button" onClick={() => { setShowPublishConfirm(false); setServiceToPublish(null); }} className="px-4 py-2 text-sm text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">Huỷ</button>
+              <button type="button" onClick={() => { setShowPublishConfirm(false); setServiceToPublish(null); }} className="px-4 py-2 text-sm rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">Huỷ</button>
               <button
                 type="button"
                 onClick={() => {

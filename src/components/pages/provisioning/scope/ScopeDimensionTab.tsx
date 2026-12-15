@@ -7,8 +7,7 @@ import { toast } from 'sonner';
 import { ConfirmModal } from '../../../common/ConfirmModal';
 import {
   Badge, RowIconAction, SearchableSelect, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK,
-  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch
-} from '../../collection/collectionUi';
+  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch, BTN_CANCEL } from '../../collection/collectionUi';
 import {
   type ScopeDimension, SCOPE_SOURCE_TYPES, SCOPE_TARGET_DBS, SCOPE_CODE_RE, MAX_DISPLAY_COLUMNS, scopeTablesOf, scopeColumnsOf, scopeValueOptions,
   useScopeDimensions, useServiceScopeMap, setScopeDimensions, servicesUsingDimension
@@ -405,7 +404,7 @@ function ScopeDimensionModal({ initial, isNew, usedBy, existingCodes, onClose, o
         </div>
 
         <div className="px-6 py-4 border-t border-[#E2E8F0] flex justify-end gap-3 bg-[#F8FAFC]">
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy bỏ</button>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy bỏ</button>
           <button type="button" onClick={handleSave} className={BTN_PRIMARY}>
             <Check className="w-4 h-4" />
             {isNew ? 'Thêm mới' : 'Lưu thay đổi'}

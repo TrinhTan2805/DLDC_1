@@ -89,7 +89,7 @@ export function OpenDataStatisticsPage() {
           </select>
           
           <div className="col-span-2 flex justify-end gap-3">
-            <button className="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 flex items-center gap-2">
+            <button className="px-6 py-2 font-medium rounded-lg flex items-center gap-2 bg-[#10B981] text-white hover:bg-[#059669]">
               <Search className="w-4 h-4" /> Tìm kiếm
             </button>
           </div>
@@ -99,13 +99,13 @@ export function OpenDataStatisticsPage() {
       <div className="flex justify-end gap-3 mb-2">
         <button 
           onClick={() => toast.info("Đang tải xuống báo cáo dạng Excel...")}
-          className="px-4 py-2 bg-white border border-blue-600 text-blue-600 rounded flex items-center gap-2 hover:bg-blue-50 text-[13px] font-medium"
+          className="px-4 py-2 rounded flex items-center gap-2 text-[13px] font-medium bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
         >
           <FileText className="w-4 h-4" /> Xuất Excel
         </button>
         <button 
           onClick={() => toast.info("Đang tải xuống báo cáo dạng PDF...")}
-          className="px-4 py-2 bg-red-600 text-white rounded flex items-center gap-2 hover:bg-red-700 text-[13px] font-medium"
+          className="px-4 py-2 rounded flex items-center gap-2 text-[13px] font-medium bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
         >
           <FileIcon className="w-4 h-4" /> Xuất PDF
         </button>
@@ -170,7 +170,7 @@ export function OpenDataStatisticsPage() {
           <option>Thời gian: 1 Năm qua</option>
           <option>Toàn thời gian</option>
         </select>
-        <button className="px-4 py-1.5 bg-blue-600 text-white rounded text-[13px] font-medium ml-auto">Tạo Báo Cáo</button>
+        <button className="px-4 py-1.5 rounded text-[13px] font-medium ml-auto bg-[#155DFC] text-white hover:bg-[#1447E6]">Tạo Báo Cáo</button>
         <button onClick={() => toast.info("Xuất Excel")} className="px-3 py-1.5 bg-slate-100 border border-slate-300 rounded text-[13px] flex gap-1 items-center hover:bg-slate-200 transition-colors"><FileText className="w-4 h-4"/> Excel</button>
         <button onClick={() => toast.info("Xuất PDF")} className="px-3 py-1.5 bg-red-50 text-red-600 border border-red-200 rounded text-[13px] flex gap-1 items-center hover:bg-red-100 transition-colors"><FileIcon className="w-4 h-4"/> PDF</button>
       </div>
@@ -286,7 +286,7 @@ export function OpenDataStatisticsPage() {
               <option>Người dùng HĐ</option>
             </select>
           </div>
-          <button className="px-8 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 flex items-center gap-2 h-[38px] transition-colors">
+          <button className="px-8 py-2 font-medium rounded-md flex items-center gap-2 h-[38px] transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
             <TrendingUp className="w-4 h-4" /> Tạo báo cáo
           </button>
           <button onClick={() => toast.info("Xuất File PDF")} className="w-10 h-[38px] bg-red-600 text-white rounded-md flex items-center justify-center hover:bg-red-700 transition-colors">

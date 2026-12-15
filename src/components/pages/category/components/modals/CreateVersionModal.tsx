@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X, Save, Copy } from 'lucide-react';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, DateInput } from '../../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, DateInput, BTN_CANCEL } from '../../../collection/collectionUi';
 
 const TEXTAREA_CLS = 'w-full px-3 py-2 border border-[#E2E8F0] rounded-lg text-[13px] text-[#020817] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none';
 
@@ -93,7 +93,7 @@ export function CreateVersionModal({ isOpen, onClose, onSave, currentVersion }: 
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3 shrink-0">
           <button
             onClick={onClose}
-            title="Hủy" className={BTN_OUTLINE}
+            title="Hủy" className={BTN_CANCEL}
           >
             Hủy
           </button>

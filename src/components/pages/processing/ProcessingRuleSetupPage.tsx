@@ -598,12 +598,12 @@ export function ProcessingRuleSetupPage() {
           </select>
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 flex items-center gap-2 whitespace-nowrap"
+            className="px-4 py-2 bg-[#155DFC] text-white rounded-lg hover:bg-[#1447E6] flex items-center gap-2 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             Thêm mới
           </button>
-          <button className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2 whitespace-nowrap">
+          <button className="px-4 py-2 bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] flex items-center gap-2 whitespace-nowrap">
             <Download className="w-4 h-4" />
             Xuất dữ liệu
           </button>
@@ -632,19 +632,19 @@ export function ProcessingRuleSetupPage() {
                       setSelectedRule(rule);
                       setShowDetailModal(true);
                     }}
-                    className="px-3 py-1.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2 text-xs whitespace-nowrap"
+                    className="px-3 py-1.5 border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] flex items-center gap-2 text-xs whitespace-nowrap"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     Xem chi tiết
                   </button>
-                  <button className="px-3 py-1.5 border border-purple-300 text-purple-700 rounded-lg hover:bg-purple-50 flex items-center gap-2 text-xs whitespace-nowrap" onClick={() => {
+                  <button className="px-3 py-1.5 border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] flex items-center gap-2 text-xs whitespace-nowrap" onClick={() => {
                     setRuleManagementSource(rule.dataSource);
                     setShowRuleManagementModal(true);
                   }}>
                     <Settings className="w-3.5 h-3.5" />
                     Quản lý quy tắc
                   </button>
-                  <button className="px-3 py-1.5 border border-blue-300 text-blue-700 rounded-lg hover:bg-blue-50 flex items-center gap-2 text-xs whitespace-nowrap" onClick={() => {
+                  <button className="px-3 py-1.5 border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] flex items-center gap-2 text-xs whitespace-nowrap" onClick={() => {
                     setSelectedRule(rule);
                     setShowClassificationModal(true);
                   }}>
@@ -659,8 +659,8 @@ export function ProcessingRuleSetupPage() {
                     }}
                     className={`px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs whitespace-nowrap ${
                       rule.status === 'processing'
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'border border-green-300 text-green-700 hover:bg-green-50'
+                        ? 'bg-[#F1F5F9] text-[#94A3B8] cursor-not-allowed'
+                        : 'bg-[#155DFC] text-white hover:bg-[#1447E6]'
                     } disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed`}
                   >
                     <Play className="w-3.5 h-3.5" />
@@ -672,7 +672,7 @@ export function ProcessingRuleSetupPage() {
                         setErrorListDataSource(rule.dataSource);
                         setShowErrorListModal(true);
                       }}
-                      className="px-3 py-1.5 border border-red-300 text-red-700 rounded-lg hover:bg-red-50 flex items-center gap-2 text-xs whitespace-nowrap"
+                      className="px-3 py-1.5 border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] flex items-center gap-2 text-xs whitespace-nowrap"
                     >
                       <AlertCircle className="w-3.5 h-3.5" />
                       Danh sách lỗi
@@ -683,7 +683,7 @@ export function ProcessingRuleSetupPage() {
                       setHistoryDataSource(rule.dataSource);
                       setShowHistoryModal(true);
                     }}
-                    className="px-3 py-1.5 border border-amber-300 text-amber-700 rounded-lg hover:bg-amber-50 flex items-center gap-2 text-xs whitespace-nowrap"
+                    className="px-3 py-1.5 border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] flex items-center gap-2 text-xs whitespace-nowrap"
                   >
                     <HistoryIcon className="w-3.5 h-3.5" />
                     Lịch sử xử lý
@@ -758,7 +758,7 @@ export function ProcessingRuleSetupPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Thêm dữ liệu xử lý mới</h2>
-              <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowAddModal(false)} className="p-1 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -912,13 +912,13 @@ export function ProcessingRuleSetupPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 text-white bg-[#6C757D] rounded-lg hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 flex items-center gap-2"
+                className="px-4 py-2 bg-[#155DFC] text-white rounded-lg hover:bg-[#1447E6] flex items-center gap-2"
               >
                 <Save className="w-4 h-4" />
                 Lưu
@@ -1193,7 +1193,7 @@ export function ProcessingRuleSetupPage() {
                     setShowRunModal(false);
                     setRunningRule(null);
                   }}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 bg-[#6C757D] text-white rounded-lg hover:bg-[#5A6268] transition-colors"
                 >
                   Hủy
                 </button>

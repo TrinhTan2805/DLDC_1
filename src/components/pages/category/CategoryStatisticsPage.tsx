@@ -30,13 +30,13 @@ export function CategoryStatisticsPage() {
           <p className="text-sm text-slate-600 mt-1">Theo dõi và phân tích số liệu thống kê về các danh mục</p>
         </div>
         <div className="flex items-center gap-2">
-          <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 flex items-center gap-2">
+          <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <RefreshCw className="w-4 h-4" />
             Làm mới dữ liệu
           </button>
           <button
             onClick={handleExportPDF}
-            className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+            className="px-4 py-2 rounded-lg text-[#0891B2] hover:bg-[#ECFEFF]"
             title="Xuất PDF"
           >
             <FileText className="w-4 h-4" />
@@ -68,7 +68,7 @@ export function CategoryStatisticsPage() {
             <option value="2024">Năm 2024</option>
             <option value="2023">Năm 2023</option>
           </select>
-          <button className="ml-auto px-4 py-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 flex items-center gap-2">
+          <button className="ml-auto px-4 py-2 rounded-lg flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Download className="w-4 h-4" />
             Xuất báo cáo
           </button>

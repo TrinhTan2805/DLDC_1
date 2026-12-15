@@ -318,7 +318,7 @@ export function CalculatedFieldModal({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all cursor-pointer"
+            className="p-1.5 rounded-lg transition-all cursor-pointer text-[#64748B] hover:bg-[#F1F5F9]"
             title="Đóng"
           >
             <X className="w-5 h-5" />
@@ -647,14 +647,14 @@ export function CalculatedFieldModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 text-xs font-bold text-slate-500 hover:text-slate-800 border border-slate-200 hover:bg-slate-100 rounded-lg transition-all uppercase tracking-widest cursor-pointer"
+            className="px-5 py-2 text-xs font-bold rounded-lg transition-all uppercase tracking-widest cursor-pointer bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy bỏ
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="px-6 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-md shadow-indigo-100 transition-all flex items-center gap-2 uppercase tracking-widest cursor-pointer"
+            className="px-6 py-2 text-xs font-bold rounded-lg shadow-md shadow-indigo-100 transition-all flex items-center gap-2 uppercase tracking-widest cursor-pointer bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Save className="w-4 h-4" />
             Lưu lại

@@ -3,7 +3,7 @@ import { CheckCircle2, XCircle, ChevronRight, ArrowUpCircle, History, KeyRound }
 import { MasterDataEntity, ApprovalRequest } from '../../categoryTypes';
 import { BaseModal } from '../../../../common/BaseModal';
 import { ReviewResultCard } from './ReviewResultCard';
-import { Badge, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, LABEL_CLS, FIELD_LABEL, FIELD_VALUE, GROUP_TITLE, tabClass } from '../../../collection/collectionUi';
+import { Badge, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, LABEL_CLS, FIELD_LABEL, FIELD_VALUE, GROUP_TITLE, tabClass, BTN_SUCCESS } from '../../../collection/collectionUi';
 
 const TEXTAREA_CLS = 'w-full px-3 py-2 border border-[#E2E8F0] rounded-lg text-[13px] text-[#020817] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none';
 const TH_CLS = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px]';
@@ -108,7 +108,7 @@ export function CategoryVersionChangeModal({
                 <XCircle className="w-4 h-4" />
                 Từ chối
               </button>
-              <button onClick={() => onApprove(note)} className={BTN_PRIMARY}>
+              <button onClick={() => onApprove(note)} className={BTN_SUCCESS}>
                 <CheckCircle2 className="w-4 h-4" />
                 Phê duyệt
               </button>

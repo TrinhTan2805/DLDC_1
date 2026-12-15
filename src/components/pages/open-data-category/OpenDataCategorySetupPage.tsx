@@ -348,7 +348,7 @@ export function OpenDataCategorySetupPage() {
                   <h2 className="text-slate-900">Thiết lập danh mục dữ liệu mở</h2>
                   <p className="text-sm text-slate-600 mt-1">Quản lý cấu hình và thiết lập các danh mục dữ liệu mở</p>
                 </div>
-                <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                   <Plus className="w-4 h-4" />
                   Thêm danh mục mới
                 </button>
@@ -514,13 +514,13 @@ export function OpenDataCategorySetupPage() {
                             <td className="px-4 py-3 text-sm text-slate-700">{category.updatedDate}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
-                                <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                                <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                                   <Eye className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded transition-colors" title="Chỉnh sửa">
+                                <button className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                                   <Edit className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                                <button className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
@@ -681,13 +681,13 @@ export function OpenDataCategorySetupPage() {
                             <td className="px-4 py-3 text-sm">{getApprovalStatusBadge(request.status)}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
-                                <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                                <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                                   <Eye className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded transition-colors" title="Chỉnh sửa">
+                                <button className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                                   <Edit className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                                <button className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
@@ -836,13 +836,13 @@ export function OpenDataCategorySetupPage() {
                             <td className="px-4 py-3 text-sm">{getPublishStatusBadge(category.status)}</td>
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2">
-                                <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                                <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                                   <Eye className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded transition-colors" title="Cài đặt">
+                                <button className="p-1.5 rounded transition-colors text-[#475569] hover:bg-[#F1F5F9]" title="Cài đặt">
                                   <Settings className="w-4 h-4" />
                                 </button>
-                                <button className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors" title="Gỡ công khai">
+                                <button className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Gỡ công khai">
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
@@ -902,10 +902,10 @@ export function OpenDataCategorySetupPage() {
                   </div>
                 </div>
                 <div className="flex justify-end gap-2">
-                  <button className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">
+                  <button className="px-4 py-2 rounded-lg bg-transparent text-[#155DFC] hover:bg-[#F1F5F9]">
                     Xóa bộ lọc
                   </button>
-                  <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700">
+                  <button className="px-4 py-2 rounded-lg bg-[#10B981] text-white hover:bg-[#059669]">
                     Tìm kiếm
                   </button>
                 </div>
@@ -977,13 +977,13 @@ export function OpenDataCategorySetupPage() {
               <div className="bg-white border border-slate-200 rounded-lg p-6">
                 <h3 className="text-sm text-slate-700 mb-4">Xuất báo cáo</h3>
                 <div className="flex items-center gap-3">
-                  <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                  <button className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                     Xuất Excel
                   </button>
-                  <button className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                  <button className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                     Xuất PDF
                   </button>
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                  <button className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                     Xuất CSV
                   </button>
                 </div>
@@ -1019,7 +1019,7 @@ export function OpenDataCategorySetupPage() {
                     </select>
                   </div>
                   <div>
-                    <button className="w-full px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700">
+                    <button className="w-full px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                       Xem thống kê
                     </button>
                   </div>

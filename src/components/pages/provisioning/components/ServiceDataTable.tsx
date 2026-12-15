@@ -192,10 +192,10 @@ export function ServiceDataTable({ service }: { service: ProvisionService }) {
               </div>
             ))}
             <div className="flex items-end gap-2 md:col-start-4">
-              <button className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors shadow-sm">Áp dụng</button>
+              <button className="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-sm bg-[#155DFC] text-white hover:bg-[#1447E6]">Áp dụng</button>
               <button 
                 onClick={() => setShowTableFilter(false)}
-                className="px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
+                className="px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
@@ -231,7 +231,7 @@ export function ServiceDataTable({ service }: { service: ProvisionService }) {
                       setSelectedRecord(row);
                       setShowRecordModal(true);
                     }}
-                    className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                    className="p-1.5 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                     title="Xem chi tiết"
                   >
                     <Eye className="w-5 h-5" />
