@@ -360,7 +360,7 @@ export function SetupCategoryList() {
                     setSelectedCategory(null);
                     setFormData({ code: '', name: '', description: '', dataType: '', managingUnit: '' });
                   }}
-                  className="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-2.5 bg-[#6C757D] text-white hover:bg-[#5A6268] rounded-lg transition-colors"
                 >
                   Hủy
                 </button>

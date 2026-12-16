@@ -161,7 +161,7 @@ export function EditCategoryModal({
             <div className="mt-10 flex justify-end gap-3">
               <button title="Nút bấm"
                 onClick={onClose}
-                className="px-6 py-2.5 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 transition-colors text-[13px]"
+                className={`px-6 py-2.5 border rounded-xl transition-colors text-[13px] ${isViewOnly ? 'border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#F8FAFC]' : 'border-transparent bg-[#6C757D] text-white hover:bg-[#5A6268]'}`}
               >
                 {isViewOnly ? 'Đóng' : 'Hủy'}
               </button>

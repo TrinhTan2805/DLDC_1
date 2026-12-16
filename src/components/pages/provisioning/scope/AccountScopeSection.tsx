@@ -3,7 +3,7 @@
 // mỗi dòng có Chỉnh sửa / Xóa. BR05 giữ nguyên: chiều KHÔNG khai = không có quyền với API lọc theo chiều đó (fail-closed).
 import { useState } from 'react';
 import { Check, Filter, Info, Lock, AlertTriangle, Plus, SquarePen, Trash2 } from 'lucide-react';
-import { Badge, RowIconAction, SearchableSelect, BTN_OUTLINE, BTN_PRIMARY, LABEL_CLS, REQUIRED_MARK } from '../../collection/collectionUi';
+import { Badge, RowIconAction, SearchableSelect, BTN_OUTLINE, BTN_CANCEL, BTN_PRIMARY, LABEL_CLS, REQUIRED_MARK } from '../../collection/collectionUi';
 import { ConfirmModal } from '../../../common/ConfirmModal';
 import {
   type AccountScopeValues, type ScopeDimension, dimensionsForAccount, scopeValueOptions, scopeValueLabel, scopeValueText,
@@ -114,7 +114,7 @@ export function AccountScopeSection({ value, onChange }: { value: AccountScopeVa
               </div>
             </div>
             <div className="flex justify-end gap-2">
-              <button type="button" className={`${BTN_OUTLINE} !h-9`} onClick={() => setEditor(null)}>Hủy</button>
+              <button type="button" className={`${BTN_CANCEL} !h-9`} onClick={() => setEditor(null)}>Hủy</button>
               <button type="button" className={`${BTN_PRIMARY} !h-9`} onClick={saveEditor}>
                 <Check className="w-4 h-4" /> {editor.mode === 'add' ? 'Thêm' : 'Cập nhật'}
               </button>

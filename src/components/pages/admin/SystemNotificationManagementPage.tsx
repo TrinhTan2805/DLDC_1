@@ -10,7 +10,7 @@ import { ConfirmModal } from '../../common/ConfirmModal';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import {
   TruncatedText, RowIconAction, Pagination,
-  BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, BTN_FOCUS, TOOLTIP_CLS,
+  BTN_PRIMARY, BTN_OUTLINE, BTN_CANCEL, BTN_GHOST_ICON, BTN_FOCUS, TOOLTIP_CLS,
   INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS,
   filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, DateInput, VIEW_FIELD_CLS,
   TABLE_WRAP_CLS, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, normalizeSearch, formatDateVN,
@@ -467,7 +467,7 @@ export function SystemNotificationManagementPage() {
           </fieldset>
           </div>
           <div className="shrink-0 px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-            <button type="button" onClick={close} className={BTN_OUTLINE}>
+            <button type="button" onClick={close} className={isView ? BTN_OUTLINE : BTN_CANCEL}>
               {isView ? 'Đóng' : 'Hủy'}
             </button>
             {isView ? null : mode === 'add' ? (

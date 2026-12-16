@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Save, Eye, EyeOff, ShieldCheck, Database, Check, ChevronDown } from 'lucide-react';
 import { Portal } from '../../../common/Portal';
-import { Badge, BTN_GHOST_ICON, BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SECTION_TITLE } from '../../collection/collectionUi';
+import { Badge, BTN_GHOST_ICON, BTN_OUTLINE, BTN_CANCEL, BTN_PRIMARY, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SECTION_TITLE } from '../../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
 // Select có icon ChevronDown tự vẽ thay mũi tên mặc định trình duyệt (mục 5.7) — bọc trong div relative
@@ -237,7 +237,7 @@ export function SharedFieldsConfigModal({
 
           {/* Footer */}
           <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3 flex-shrink-0">
-            <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+            <button type="button" onClick={onClose} className={readOnly ? BTN_OUTLINE : BTN_CANCEL}>
               {readOnly ? 'Đóng' : 'Hủy bỏ'}
             </button>
             {!readOnly && (

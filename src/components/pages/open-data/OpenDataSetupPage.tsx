@@ -3821,7 +3821,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                     setSelectedCategory(null);
                   }
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>

@@ -2094,7 +2094,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                   setShowPublishFromModalModal(false);
                   setSelectedItem(null);
                 }}
-                className={BTN_OUTLINE}
+                className={selectedItem.approvalStatus !== 'approved' ? BTN_OUTLINE : BTN_CANCEL}
               >
                 {selectedItem.approvalStatus !== 'approved' ? 'Đóng' : 'Hủy'}
               </button>

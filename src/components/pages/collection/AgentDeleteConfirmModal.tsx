@@ -1,5 +1,5 @@
 import { X, AlertTriangle } from 'lucide-react';
-import { BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON } from './collectionUi';
+import { BTN_OUTLINE, BTN_CANCEL, BTN_DESTRUCTIVE, BTN_GHOST_ICON } from './collectionUi';
 
 interface AgentDeleteConfirmModalProps {
   isOpen: boolean;
@@ -45,7 +45,7 @@ export function AgentDeleteConfirmModal({
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>
             Hủy
           </button>
           <button

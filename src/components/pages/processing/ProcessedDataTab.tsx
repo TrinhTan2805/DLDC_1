@@ -5,7 +5,7 @@ import * as XLSX from 'xlsx';
 import { mockTableData } from './mockTargetDatabases';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../../ui/dropdown-menu';
 import {
-  Pagination, normalizeSearch, filterBtnClass, INPUT_CLS, BTN_PRIMARY, BTN_OUTLINE, ROW_ICON_BTN, TOOLTIP_CLS,
+  Pagination, normalizeSearch, filterBtnClass, INPUT_CLS, BTN_PRIMARY, BTN_OUTLINE, BTN_CANCEL, ROW_ICON_BTN, TOOLTIP_CLS,
 } from '../collection/collectionUi';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import { AddGroupButton, FilterGroupRow, isFilterGroup, newFilterGroup, type FilterGroupItem } from '../../common/AdvancedFilterGroup';
@@ -468,7 +468,7 @@ export function ProcessedDataTab() {
             </div>
 
             <div className="shrink-0 px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-              <button type="button" onClick={() => setExportFormat(null)} className={BTN_OUTLINE}>Hủy</button>
+              <button type="button" onClick={() => setExportFormat(null)} className={BTN_CANCEL}>Hủy</button>
               <button type="button" disabled={exportFields.size === 0} onClick={() => exportSelected(exportFormat)} className={BTN_PRIMARY}>
                 <Download className="w-4 h-4" />
                 Tải xuống

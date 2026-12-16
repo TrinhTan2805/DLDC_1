@@ -2220,7 +2220,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                   setSelectedCategory(null);
                   setArchiveRequestData({ reason: '', approver: '' });
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>

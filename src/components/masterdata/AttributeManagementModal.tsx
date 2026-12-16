@@ -230,7 +230,7 @@ export function AttributeManagementModal({ onClose, entityName = 'Dữ liệu ch
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-[#059669] hover:bg-[#ECFDF5]"
+                  className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <Save className="w-4 h-4" />
                   {editingAttr ? 'Cập nhật' : 'Thêm mới'}

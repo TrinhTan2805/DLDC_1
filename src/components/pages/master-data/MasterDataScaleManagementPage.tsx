@@ -989,7 +989,7 @@ export function MasterDataScaleManagementPage() {
                                 <button
                                   type="button"
                                   onClick={() => { setSourceFormOpen(false); setSourceForm({ name: ENTITY_SOURCE_OPTIONS[0], kind: 'table', grain: '1:1' }); }}
-                                  className={BTN_OUTLINE}
+                                  className={BTN_CANCEL}
                                 >
                                   Hủy
                                 </button>

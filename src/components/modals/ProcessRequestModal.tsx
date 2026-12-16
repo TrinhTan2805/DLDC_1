@@ -293,7 +293,7 @@ export function ProcessRequestModal({ isOpen, onClose, request, onProcess }: Pro
           <button
             onClick={onClose}
             disabled={processing}
-            className="px-6 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none "
+            className="px-6 py-2.5 bg-[#6C757D] text-white hover:bg-[#5A6268] rounded-lg transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none "
           >
             {processing ? 'Đang xử lý...' : 'Hủy'}
           </button>

@@ -7,7 +7,7 @@ import { Portal } from '../../../../common/Portal';
 import { ReviewResultCard } from './ReviewResultCard';
 import { SOURCE_TREND_LIST } from '../../../../dashboard/kpiReportData';
 import { categoryTypeLabels } from '../../categoryConstants';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, isoToDisplayDate, DateInput, BTN_OUTLINE_BLUE, BTN_SUCCESS } from '../../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_CANCEL, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, isoToDisplayDate, DateInput, BTN_OUTLINE_BLUE, BTN_SUCCESS } from '../../../collection/collectionUi';
 
 // Select dùng chung INPUT_CLS (40px) + icon mũi tên tùy biến
 const SELECT_CLS = `${INPUT_CLS} pr-8 appearance-none cursor-pointer`;
@@ -569,7 +569,7 @@ export function CategoryWizardModal({
           {/* Wizard Footer */}
           <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-between items-center shrink-0">
             <div className="flex gap-3">
-              <button onClick={onClose} className={BTN_OUTLINE}>
+              <button onClick={onClose} className={isViewOnly ? BTN_OUTLINE : BTN_CANCEL}>
                 {isViewOnly ? 'Đóng' : 'Hủy bỏ'}
               </button>
               {step > 1 && (

@@ -4,7 +4,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { ArrowLeftRight, ArrowUpRight, ChevronUp, Database, Eye, Filter, Info, Layers, Plus, SquarePen, Trash2, Play, RefreshCw } from 'lucide-react';
 import { BaseModal } from '../../common/BaseModal';
-import { Badge, RowIconAction, BTN_OUTLINE, BTN_PRIMARY, BTN_DESTRUCTIVE, INPUT_CLS } from '../collection/collectionUi';
+import { Badge, RowIconAction, BTN_OUTLINE, BTN_CANCEL, BTN_PRIMARY, BTN_DESTRUCTIVE, INPUT_CLS } from '../collection/collectionUi';
 
 // Điều kiện lọc (log 265): danh sách điều kiện + nhóm, nối nhau bằng AND / OR — cùng mô hình "Gom Nhóm"
 // của Bộ lọc nâng cao (common/AdvancedFilterGroup). Xét theo thứ tự từ trên xuống; nhóm = cặp ngoặc.
@@ -289,7 +289,7 @@ export function TargetFilterModal({ target, onClose, onSave }: {
       customHeaderIcon={<div className="w-10 h-10 shrink-0 rounded-lg bg-[#EAF3FF] flex items-center justify-center text-blue-600 mr-3"><Filter className="w-5 h-5" /></div>}
       footer={
         <>
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy bỏ</button>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy bỏ</button>
           <button type="button" onClick={save} className={BTN_PRIMARY}>Lưu điều kiện</button>
         </>
       }
@@ -411,7 +411,7 @@ export function RunTargetsModal({ action, targets, onClose, onConfirm }: {
       customHeaderIcon={<div className={`w-10 h-10 shrink-0 rounded-lg flex items-center justify-center mr-3 ${action === 'delete' ? 'bg-[#FEF2F2] text-[#DC2626]' : 'bg-[#EAF3FF] text-blue-600'}`}><Icon className="w-5 h-5" /></div>}
       footer={
         <>
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy bỏ</button>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy bỏ</button>
           <button type="button" disabled={selected.length === 0} onClick={() => onConfirm(selected)} className={action === 'delete' ? BTN_DESTRUCTIVE : BTN_PRIMARY}>
             {RUN_LABEL[action]} ({selected.length})
           </button>
