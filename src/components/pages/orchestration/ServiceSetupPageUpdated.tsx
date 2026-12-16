@@ -2022,7 +2022,7 @@ export function ServiceSetupPage() {
                     status: 'current'
                   });
                 }}
-                className="px-5 py-2.5 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                className="px-5 py-2.5 bg-[#6C757D] text-white hover:bg-[#5A6268] rounded-lg transition-colors"
               >
                 Hủy
               </button>

@@ -610,7 +610,7 @@ export function GrantPermissionModal({
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
           <button
             onClick={handleClose}
-            className="px-5 py-2.5 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+            className="px-5 py-2.5 bg-[#6C757D] text-white hover:bg-[#5A6268] rounded-lg transition-colors"
           >
             Hủy
           </button>
@@ -839,7 +839,7 @@ export function GrantPermissionModal({
                     description: ''
                   });
                 }}
-                className="px-5 py-2.5 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                className="px-5 py-2.5 bg-[#6C757D] text-white hover:bg-[#5A6268] rounded-lg transition-colors"
               >
                 Hủy
               </button>

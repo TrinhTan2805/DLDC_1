@@ -216,7 +216,7 @@ export function MergeRuleModal({ onClose, entityName = 'Dữ liệu chủ' }: Me
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-4 py-2 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="px-4 py-2 bg-[#6C757D] text-white hover:bg-[#5A6268] rounded-lg transition-colors"
                 >
                   Hủy
                 </button>

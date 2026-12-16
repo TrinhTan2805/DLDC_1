@@ -478,11 +478,11 @@ export function StatisticsPage() {
                       <button
                         type="button"
                         onClick={() => setDateRange({ from: '', to: '' })}
-                        className={`${BTN_GHOST_ICON} shrink-0 text-[#64748B] hover:bg-[#F1F5F9]`}
+                        className={`w-6 h-6 shrink-0 inline-flex items-center justify-center rounded-md text-[#64748B] hover:bg-[#F1F5F9] transition-colors ${BTN_FOCUS}`}
                         title="Bỏ lọc thời gian"
                         aria-label="Bỏ lọc thời gian"
                       >
-                        <X className="w-4 h-4" />
+                        <X className="w-3.5 h-3.5" />
                       </button>
                     )}
                   </div>

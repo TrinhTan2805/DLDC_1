@@ -737,7 +737,7 @@ export function AddServiceModal({ isOpen, onClose, onSave }: AddServiceModalProp
                     }
                     setCurrentStep(currentStep + 1);
                   }}
-                  className="px-6 py-2.5 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
+                  className="px-6 py-2.5 bg-[#155DFC] text-white rounded-lg hover:bg-[#1447E6] transition-colors"
                 >
                   Tiếp theo
                 </button>

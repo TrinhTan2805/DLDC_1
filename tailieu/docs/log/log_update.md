@@ -1,5 +1,25 @@
 # Nhật ký cập nhật hệ thống (Changelog)
 
+## Sửa nút theo đối chiếu prototype BA (Ngày thực hiện: 16/12/2026) — 287
+
+**Nguồn:** `F:\BTP\doi-chieu-prototype-ba-2026-12-15.md` mục 1 + bảng luật mục 3; ảnh `tailieu/anh/`.
+- **1.1–1.3 Bảng luật màu icon** (`collectionUi.tsx` `ICON_TONE_RULES`): xếp lại theo mục 3 (Xóa bộ lọc/tìm kiếm/sắp xếp → Khác; Lịch sử, phiên bản, nhật ký, sao chép khớp mọi vị trí và đứng trước Xem; thêm đánh dấu, khôi phục, tiếp nhận, bàn giao → Duyệt; chi tiết, thông tin → Xem; hủy tiến trình, bỏ file → Xóa; tải (trừ tải lại), download → Tải; thêm nhóm `close` `#64748B` cho Đóng). Chuẩn hóa nhãn (chữ thường, oá/uỷ → óa/ủy).
+- **1.4 Hủy công khai → đỏ đặc:** `CategoryPage`, `MasterDataUpdateItemPage`, `MasterDataAPage` (cam → đỏ).
+- **1.5 Xuất báo cáo → viền xám:** `DataProvisionMonitoringPage`.
+- **1.6 Xóa bộ lọc → nút chữ `#155DFC`:** `MasterDataReportsPage` (viền xám → BTN_LINK); 11 nút gạch chân tím / xám / xanh lá / xanh ở `NewCategorySetupPage`, `OpenDataCategorySetupPage`, `MasterDataListPage`, `master-data-list/MasterDataPage`, `APIMethodsList`, `ViewDataRecordsList`.
+- **1.7 Kích thước:** mũi tên cây `FunctionManagementPage` 16 → 24×24 (icon 14); X Bỏ lọc thời gian `StatisticsPage` 28 → 32×32; mũi tên trang `DashboardReportPage` (×4) 26 → 32×32, `ProcessedDataTab` 28 → 32×32.
+- **1.8 Popup:** Hủy → xám đặc `#6C757D` (`GrantPermissionModal` ×2, `AttributeManagementModal`, `MergeRuleModal`, `RelationshipModal`, `ServiceSetupPageUpdated`, `APIAccessControlModal`, `MergeSplitModal`); Cập nhật → `#155DFC` (`OpenDataCategoryPage`, `MasterDataPage`); Tiếp theo → `#155DFC` (`AddServiceModal`, `DataRequestModal`).
+
+**Đợt 2 — theo artifact "Đối chiếu nút bấm prototype" (BA chốt 16/12/2026, mục 11 việc cần sửa):**
+- Việc 1 (Q1c): thanh công cụ Xử lý dữ liệu giữ nút nền màu 42×42 — `GenericProcessingPage` Cập nhật dữ liệu về `#EEF2FF`/`#C7D2FE`/`#4F39F6`, Xóa dữ liệu về `#FEF2F2`/`#FECACA`/`#E7000B` (hoàn lại thay đổi mục A ngày 15/12).
+- Việc 2 (Q2a): thêm nút icon Activity "Giám sát tiến trình xử lý" sau Thêm lịch biểu (`#FAF5FF`/`#E9D4FF`/`#9810FA`, 42×42); bấm mở tab Lịch sử xử lý dữ liệu.
+- Việc 3 (Q3a): "Xem sơ đồ" (`DataProvisionMonitoringPage`) → viền xám như Xem chi tiết.
+- Việc 9: "Xóa bộ lọc" ô cuối lưới bộ lọc `MasterDataReportsPage` giữ viền xám (hoàn lại BTN_LINK).
+- Việc 10: Bỏ lọc thời gian `StatisticsPage` → 24×24, icon 14; mũi tên trang `CollectionDashboard`, `DataProvisionDashboard` 26 → 32×32.
+- Việc 4–8, 11: đã xong ở đợt 1. Popup "Kế hoạch / Chỉ tiêu / Thực tế đạt được" (`StatisticsPage`) không có nút Hủy trong code.
+
+**Chưa sửa:** không còn mục chờ chốt trong tài liệu đối chiếu.
+
 ## Chuẩn màu nút bấm — áp thử cho Thu thập & Xử lý dữ liệu (Ngày thực hiện: 14/12/2026) — 286
 
 **Nội dung (PM yêu cầu – xem trước theo `F:\BTP\chuan-mau-nut-bam.md`, trước khi sửa `compomennt.md`):**

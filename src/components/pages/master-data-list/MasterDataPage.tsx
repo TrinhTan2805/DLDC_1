@@ -179,7 +179,7 @@ export function MasterDataDetailPage({ categoryName, categoryId }: MasterDataDet
                 setSearchTerm('');
                 setStatusFilter('all');
               }}
-              className="text-slate-700 hover:text-slate-900 underline"
+              className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
             >
               Xóa bộ lọc
             </button>

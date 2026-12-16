@@ -82,7 +82,7 @@ export function MergeSplitModal({ isOpen, onClose, sourceFields, onMergeSubmit, 
         <button
           onClick={onClose}
           style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-          className="text-sm text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors"
+          className="text-sm bg-[#6C757D] text-white hover:bg-[#5A6268] transition-colors"
         >
           Hủy
         </button>

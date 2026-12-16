@@ -472,7 +472,7 @@ export function OpenDataCategorySetupPage() {
                         setFilterType('all');
                         setSearchTerm('');
                       }}
-                      className="text-emerald-600 hover:text-emerald-700 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>
@@ -640,7 +640,7 @@ export function OpenDataCategorySetupPage() {
                         setApprovalFilterStatus('all');
                         setApprovalFilterType('all');
                       }}
-                      className="text-emerald-600 hover:text-emerald-700 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>
@@ -795,7 +795,7 @@ export function OpenDataCategorySetupPage() {
                     <span>Đang lọc: {filteredPublishedCategories.length} / {publishedCategories.length} danh mục</span>
                     <button
                       onClick={() => setPublishFilterStatus('all')}
-                      className="text-emerald-600 hover:text-emerald-700 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>

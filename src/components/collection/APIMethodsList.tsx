@@ -372,7 +372,7 @@ export function APIMethodsList({ onAddNew }: APIMethodsListProps) {
                     dateTo: ''
                   });
                 }}
-                className="text-base text-blue-600 hover:text-blue-700"
+                className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
               >
                 Xóa bộ lọc
               </button>

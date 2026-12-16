@@ -982,7 +982,7 @@ export function MasterDataUpdateItemPage({ masterId, masterLabel }: Props) {
                   type="button"
                   onClick={() => selectedRecordIds.length > 0 && handleBulkUnpublish(selectedRecordIds)}
                   disabled={selectedRecordIds.length === 0}
-                  className={`${BTN_OUTLINE} whitespace-nowrap`}
+                  className={`${BTN_DESTRUCTIVE} whitespace-nowrap`}
                 >
                   <Lock className="w-4 h-4" />
                   Hủy công khai

@@ -129,7 +129,7 @@ export const ColumnPanelHeader = ({ onCollapse }: { onCollapse: () => void }) =>
       onClick={onCollapse}
       title="Thu gọn danh sách trường"
       aria-label="Thu gọn danh sách trường"
-      className="w-7 h-7 flex items-center justify-center rounded-md text-[#475569] hover:bg-[#F1F5F9] hover:text-[#020817] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+      className="w-8 h-8 flex items-center justify-center rounded-md text-[#475569] hover:bg-[#F1F5F9] hover:text-[#020817] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
     >
       <ChevronLeft className="w-4 h-4" />
     </button>

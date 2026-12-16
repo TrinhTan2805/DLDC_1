@@ -530,7 +530,7 @@ export function MasterDataAPage() {
                   setShowUnpublishModal(true);
                 }}
                 disabled={selectedRecords.size === 0}
-                className="flex items-center gap-2 px-3 py-1.5 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm disabled:bg-slate-300 disabled:cursor-not-allowed disabled:hover:bg-slate-300"
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#DC2626] text-white rounded-lg hover:bg-[#B91C1C] text-sm disabled:bg-[#F1F5F9] disabled:text-[#94A3B8] disabled:cursor-not-allowed disabled:hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-4 h-4" />
                 Hủy công khai

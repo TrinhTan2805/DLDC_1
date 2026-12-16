@@ -1845,7 +1845,7 @@ export function CategoryPage({ categoryName, categoryId, readOnly = false, initi
                 <button
                   type="button"
                   onClick={() => setShowUnpublishModal(true)}
-                  className={`${BTN_OUTLINE} !text-[#DC2626] hover:!bg-[#FEF2F2]`}
+                  className={BTN_DESTRUCTIVE}
                 >
                   <XCircle className="w-4 h-4" />
                   Hủy công khai

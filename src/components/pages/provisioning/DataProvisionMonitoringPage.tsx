@@ -616,7 +616,7 @@ export function DataProvisionMonitoringPage() {
             <button
               type="button"
               onClick={() => setShowExportModal(true)}
-              className={`${BTN_PRIMARY} shrink-0`}
+              className={`${BTN_OUTLINE} shrink-0`}
             >
               <Download className="w-4 h-4" />
               Xuất báo cáo
@@ -862,7 +862,7 @@ export function DataProvisionMonitoringPage() {
                             <button
                               type="button"
                               onClick={() => setFlowApi(api.id)}
-                              className={`${CHIP_ACTIVE} hover:bg-[#DBEAFE]`}
+                              className={BTN_OUTLINE}
                             >
                               Xem sơ đồ <ChevronRight className="w-4 h-4" />
                             </button>

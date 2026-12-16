@@ -477,7 +477,7 @@ export function MasterDataListPage() {
                         setFilterType('all');
                         setSearchTerm('');
                       }}
-                      className="text-slate-700 hover:text-slate-900 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>
@@ -654,7 +654,7 @@ export function MasterDataListPage() {
                         setApprovalFilterStatus('all');
                         setApprovalFilterType('all');
                       }}
-                      className="text-slate-700 hover:text-slate-900 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>

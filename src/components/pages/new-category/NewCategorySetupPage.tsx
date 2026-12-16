@@ -471,7 +471,7 @@ export function NewCategorySetupPage() {
                         setFilterType('all');
                         setSearchTerm('');
                       }}
-                      className="text-purple-600 hover:text-purple-700 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>
@@ -639,7 +639,7 @@ export function NewCategorySetupPage() {
                         setApprovalFilterStatus('all');
                         setApprovalFilterType('all');
                       }}
-                      className="text-purple-600 hover:text-purple-700 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>
@@ -794,7 +794,7 @@ export function NewCategorySetupPage() {
                     <span>Đang lọc: {filteredPublishedCategories.length} / {publishedCategories.length} danh mục</span>
                     <button
                       onClick={() => setPublishFilterStatus('all')}
-                      className="text-purple-600 hover:text-purple-700 underline"
+                      className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
                     >
                       Xóa bộ lọc
                     </button>

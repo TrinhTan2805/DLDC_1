@@ -262,16 +262,16 @@ export function FunctionManagementPage() {
                 e.stopPropagation();
                 toggleMenuExpansion(item.id);
               }}
-              className={`shrink-0 rounded text-[#475569] hover:text-blue-600 ${BTN_FOCUS}`}
+              className={`w-6 h-6 shrink-0 inline-flex items-center justify-center rounded text-[#475569] hover:bg-[#F1F5F9] ${BTN_FOCUS}`}
             >
               {isExpanded ? (
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="w-3.5 h-3.5" />
               ) : (
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3.5 h-3.5" />
               )}
             </button>
           )}
-          {!hasChildItems && <span className="w-4 shrink-0" />}
+          {!hasChildItems && <span className="w-6 shrink-0" />}
           <span className="min-w-0 flex-1">
             <TruncatedText text={item.name} />
           </span>

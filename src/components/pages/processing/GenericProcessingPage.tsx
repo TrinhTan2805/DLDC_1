@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Search, ChevronDown, ChevronUp, AlertTriangle, AlertCircle, CheckCircle, Send, Download, Eye, Lock, EyeOff, SquarePen, X, Network, Plus, Trash2, ArrowLeftRight, Database, Clock, Check, Play, RefreshCw, ArrowUpRight, Eraser, ListChecks, Shuffle } from 'lucide-react';
+import { Search, ChevronDown, ChevronUp, AlertTriangle, AlertCircle, CheckCircle, Send, Download, Eye, Lock, EyeOff, SquarePen, X, Network, Plus, Trash2, ArrowLeftRight, Database, Clock, Check, Play, RefreshCw, ArrowUpRight, Eraser, ListChecks, Shuffle, Activity } from 'lucide-react';
 
 import { DataMappingModal } from './DataMappingModal';
 import { SelectTargetDatabaseModal } from './SelectTargetDatabaseModal';
@@ -501,7 +501,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 onClick={() => setRunAction('update')}
                 disabled={targets.length === 0}
                 title={targets.length ? 'Cập nhật dữ liệu' : 'Cập nhật dữ liệu – chưa có CSDL đích'}
-                className="p-2.5 bg-white text-[#475569] border border-[#CBD5E1] rounded-md hover:bg-[#F1F5F9] transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+                className="p-2.5 bg-[#EEF2FF] text-[#4F39F6] border border-[#C7D2FE] rounded-md hover:bg-[#E0E7FF] transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <RefreshCw className="w-5 h-5" />
               </button>
@@ -509,7 +509,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 onClick={() => setRunAction('delete')}
                 disabled={targets.length === 0}
                 title={targets.length ? 'Xóa dữ liệu' : 'Xóa dữ liệu – chưa có CSDL đích'}
-                className="p-2.5 bg-white text-[#DC2626] border border-[#CBD5E1] rounded-md hover:bg-[#FEF2F2] transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+                className="p-2.5 bg-[#FEF2F2] text-[#E7000B] border border-[#FECACA] rounded-md hover:bg-[#FEE2E2] transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Trash2 className="w-5 h-5" />
               </button>
@@ -519,6 +519,16 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 className="p-2.5 bg-amber-50 text-amber-600 border border-amber-200 rounded-md hover:bg-amber-100 transition-all shadow-sm active:scale-95"
               >
                 <Clock className="w-5 h-5" />
+              </button>
+              {/* BA chốt Q2a 16/12/2026: nút Giám sát tiến trình xử lý — mở tab Lịch sử xử lý dữ liệu */}
+              <button
+                type="button"
+                onClick={() => setActiveTab('history')}
+                title="Giám sát tiến trình xử lý"
+                aria-label="Giám sát tiến trình xử lý"
+                className="p-2.5 bg-[#FAF5FF] text-[#9810FA] border border-[#E9D4FF] rounded-md hover:bg-[#F3E8FF] transition-all shadow-sm active:scale-95"
+              >
+                <Activity className="w-5 h-5" />
               </button>
 
               <div className="w-px h-6 bg-slate-200 mx-2" />

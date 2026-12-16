@@ -200,7 +200,7 @@ export function APIAccessControlModal({ isOpen, service, onClose, onSave }: APIA
                     setShowAddForm(false);
                     setNewRule({ organization: '', permissions: [], rateLimit: 1000, expiryDate: '' });
                   }}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268] transition-colors"
                 >
                   Hủy
                 </button>

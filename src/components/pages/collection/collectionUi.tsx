@@ -97,21 +97,25 @@ export const ICON_TONE = {
   approve: 'text-[#059669] hover:bg-[#ECFDF5] data-[state=open]:bg-[#ECFDF5]',   // IG  Duyệt · Gửi · Kích hoạt · Mở khóa · Chạy · Lưu
   danger: 'text-[#DC2626] hover:bg-[#FEF2F2] data-[state=open]:bg-[#FEF2F2]',    // IE  Xóa · Từ chối · Khóa · Dừng · Ngừng
   other: 'text-[#475569] hover:bg-[#F1F5F9] data-[state=open]:bg-[#F1F5F9]',     // I   Làm mới · Cấu hình · Phân quyền · ⋮ · Mở rộng
+  close: 'text-[#64748B] hover:bg-[#F1F5F9] data-[state=open]:bg-[#F1F5F9]',     // IX  Đóng
 } as const;
 export type IconTone = keyof typeof ICON_TONE;
 const ICON_TONE_RULES: [IconTone, RegExp][] = [
-  ['approve', /^(mở khóa|mở khoá|kích hoạt|hoạt động|bật)/iu],
-  ['danger', /^(xóa|xoá|gỡ|từ chối|hủy công khai|huỷ công khai|khóa|khoá|tạm dừng|dừng|ngừng|tạm ngưng|ngưng|thu hồi|tắt)/iu],
-  ['map', /^(mapping|ánh xạ)/iu],
-  ['view', /^(xem|so sánh)/iu],
-  ['edit', /^(chỉnh sửa|sửa|rà soát|đổi tên|hiệu chỉnh)/iu],
-  ['history', /^(lịch sử|nhật ký)/iu],
-  ['download', /^(tải xuống|tải về|tải file|xuất|kết xuất|sao chép)/iu],
-  ['approve', /^(phê duyệt|duyệt|gửi|trình duyệt|công khai|chạy|thực thi|đồng bộ|lưu)/iu],
+  ['other', /^(xóa tìm kiếm|xóa bộ lọc|xóa sắp xếp)/u],
+  ['danger', /^(xóa|gỡ|từ chối|hủy công khai|hủy tiến trình|khóa|ngừng|ngưng|dừng|tạm dừng|tạm ngưng|thu hồi|tắt|bỏ file)/u],
+  ['history', /(lịch sử|phiên bản|nhật ký)/u],
+  ['download', /(sao chép|copy)/u],
+  ['download', /^(tải xuống|tải về|tải file|tải(?! lại)|xuất|kết xuất|download)/u],
+  ['edit', /^(chỉnh sửa|sửa|hiệu chỉnh|rà soát|đổi tên)/u],
+  ['approve', /^(phê duyệt|duyệt|gửi|trình duyệt|công khai|hoạt động|kích hoạt|mở khóa|bật|chạy|thực thi|đồng bộ|đánh dấu|khôi phục|bàn giao|tiếp nhận|lưu)/u],
+  ['map', /^(mapping|ánh xạ)/u],
+  ['view', /^(xem|chi tiết|so sánh|thông tin)/u],
+  ['close', /^(đóng|close)/u],
 ];
-/** Nhóm màu icon theo tooltip/nhãn; không khớp → nhóm Khác (xám #475569) */
+/** Nhóm màu icon theo tooltip/nhãn (luật đầu tiên khớp thắng); không khớp → nhóm Khác (xám #475569) */
 export const iconTone = (label?: string): IconTone => {
-  const t = (label || '').trim();
+  const t = (label || '').trim().normalize('NFC').toLowerCase()
+    .replace(/oá/g, 'óa').replace(/oà/g, 'òa').replace(/uỷ/g, 'ủy').replace(/uý/g, 'úy');
   for (const [tone, re] of ICON_TONE_RULES) if (re.test(t)) return tone;
   return 'other';
 };
