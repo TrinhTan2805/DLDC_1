@@ -20,6 +20,8 @@
 
 **Đợt 3 — rà lại việc 11 trên toàn hệ thống (nút Hủy / Cập nhật / Tiếp theo màu cũ):** 18 nút Hủy / Hủy bỏ còn viền xám hoặc nền xám nhạt → xám đặc `#6C757D` (BTN_CANCEL): `CategoryPage`, `AgentDeleteConfirmModal`, `SourceSystemDeleteConfirmModal`, `SourceSystemModal`, `MasterDataScaleManagementPage`, `OpenDataSetupPage`, `ProcessedDataTab`, `TargetDatabaseModal`, `ProcessingTargets` ×2, `AccountScopeSection`, `SetupCategoryList`, `ProcessRequestModal`; nút đổi nhãn Đóng/Hủy (Đóng giữ viền xám, Hủy xám đặc): `SystemNotificationManagementPage`, `CategoryWizardModal`, `EditCategoryModal`, `OpenDataCategoryPage`, `SharedFieldsConfigModal`. Nút Cập nhật / Thêm mới chữ xanh lá `AttributeManagementModal` → xanh chính `#155DFC`. Quét lại: không còn nút Hủy / Cập nhật / Tiếp theo màu cũ.
 
+**Đợt 4 (17/12/2026) — việc 12:** icon hình lớp (Layers) "Xem dữ liệu tại Cập nhật dữ liệu chủ" ở Báo cáo tìm kiếm dữ liệu chủ → nhóm Ánh xạ `#0D9488` (rê chuột `#F0FDFA`). `RowIconAction` thêm tham số `tone` để chỉ định nhóm màu theo hình icon.
+
 **Chưa sửa:** không còn mục chờ chốt trong tài liệu đối chiếu.
 
 ## Chuẩn màu nút bấm — áp thử cho Thu thập & Xử lý dữ liệu (Ngày thực hiện: 14/12/2026) — 286

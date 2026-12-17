@@ -126,17 +126,17 @@ export const ROW_ICON_BTN_DELETE = rowIconCls(undefined, 'danger');
 export const MENU_ITEM = 'min-h-8 px-3 py-1.5 gap-2 text-[13px] cursor-pointer focus:bg-[#F1F5F9] data-[disabled]:opacity-100 data-[disabled]:text-[#94A3B8] data-[disabled]:cursor-default';
 
 // Nút bị vô hiệu giữ nguyên vị trí, tooltip ghi lý do (bọc span vì nút disabled không nhận sự kiện hover)
-export const RowIconAction = ({ label, onClick, children, disabledReason }: { label: string; onClick: () => void; children: ReactNode; disabledReason?: string }) => (
+export const RowIconAction = ({ label, onClick, children, disabledReason, tone }: { label: string; onClick: () => void; children: ReactNode; disabledReason?: string; tone?: IconTone }) => (
   <Tooltip>
     <TooltipTrigger asChild>
       {disabledReason ? (
         <span tabIndex={0} className="inline-flex rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-          <button type="button" aria-label={label} className={`${rowIconCls(label)} pointer-events-none`} disabled>
+          <button type="button" aria-label={label} className={`${rowIconCls(label, tone)} pointer-events-none`} disabled>
             {children}
           </button>
         </span>
       ) : (
-        <button type="button" aria-label={label} className={rowIconCls(label)} onClick={onClick}>
+        <button type="button" aria-label={label} className={rowIconCls(label, tone)} onClick={onClick}>
           {children}
         </button>
       )}
