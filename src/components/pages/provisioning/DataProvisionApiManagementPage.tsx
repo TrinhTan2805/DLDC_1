@@ -1,11 +1,11 @@
-import React, { useState, useEffect, type ReactNode } from 'react';
+import React, { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { DELETED_SERVICE_CODES_KEY } from './DataProvisionServiceSetupPage';
 import {
   Server, GitCompare, Shield, History, Search, Filter, Plus,
   Trash2, Edit, Key, Clock, Calendar, CheckCircle2, XCircle, AlertTriangle, FileJson, Power, FileText, Users, KeyRound, RefreshCw, Lock, Unlock, Copy,
-  ChevronDown, X, Eye, MoreVertical, SlidersHorizontal, Ban
+  ChevronDown, ChevronRight, X, Eye, MoreVertical, SlidersHorizontal, Ban, Database, Info
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '../../ui/dropdown-menu';
@@ -13,7 +13,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import { ConfirmModal } from '../../common/ConfirmModal';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON,
-  ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch
+  ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, isoToDisplayDate
 } from '../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
@@ -96,6 +96,92 @@ const formatDateTime = (dateStr: string) => {
   return dateStr;
 };
 
+// ── Tab Phân quyền truy cập: mức truy cập + CSDL của API (log 286) ──
+// Công khai = không phân quyền, mọi API key hợp lệ đều gọi được; chỉ API Hạn chế mới cấp quyền cho đơn vị.
+type AccessLevel = 'Công khai' | 'Hạn chế';
+const API_ACCESS_META: Record<string, { accessLevel: AccessLevel; csdl: string }> = {
+  'SVC-HOTICH-001': { accessLevel: 'Hạn chế', csdl: 'CSDL Hộ tịch điện tử' },
+  'SVC-THADS-002': { accessLevel: 'Hạn chế', csdl: 'CSDL Thi hành án dân sự' },
+  'SVC-BPBD-003': { accessLevel: 'Hạn chế', csdl: 'CSDL Biện pháp bảo đảm' },
+};
+const OTHER_CSDL = 'Khác / Chưa xác định CSDL';
+// Số API hiển thị mỗi lô trong 1 nhóm CSDL (danh sách có thể tới hàng nghìn API)
+const GROUP_PAGE_SIZE = 20;
+const accessLevelOf = (api: any): AccessLevel => api?.accessLevel || API_ACCESS_META[api?.code]?.accessLevel || 'Hạn chế';
+const csdlOf = (api: any): string => api?.csdl || API_ACCESS_META[api?.code]?.csdl || (api?.dataType ? `CSDL ${api.dataType}` : OTHER_CSDL);
+const splitUnits = (v?: string) => (v || '').split(',').map(u => u.trim()).filter(Boolean);
+
+// Dữ liệu mẫu bổ sung để thử lọc / nhóm theo CSDL (thêm 1 lần, không ghi đè dữ liệu đã có)
+const API_SEED_KEY = 'provision_apis_seed_v2';
+const EXTRA_SEED_APIS = [
+  { id: 's4', code: 'SVC-HOTICH-004', name: 'API tra cứu trích lục khai sinh', endpoint: '/api/v1/hotich/khaisinh', method: 'GET', version: 'v1.0', status: 'Hoạt động', desc: 'Tra cứu trích lục khai sinh theo số định danh', dataType: 'Hộ tịch điện tử', csdl: 'CSDL Hộ tịch điện tử', accessLevel: 'Hạn chế', consumerUnit: '', receiverPoint: 'Nguyễn Văn A - 0987654321', time: '2026-11-02 09:00:00' },
+  { id: 's5', code: 'SVC-HOTICH-005', name: 'API thống kê đăng ký hộ tịch theo tỉnh', endpoint: '/api/v1/hotich/thongke', method: 'GET', version: 'v1.1', status: 'Hoạt động', desc: 'Số liệu thống kê tổng hợp, không chứa dữ liệu cá nhân', dataType: 'Hộ tịch điện tử', csdl: 'CSDL Hộ tịch điện tử', accessLevel: 'Công khai', consumerUnit: '', receiverPoint: 'Nguyễn Văn A - 0987654321', time: '2026-11-03 10:00:00' },
+  { id: 's6', code: 'SVC-THADS-006', name: 'API tra cứu danh sách người phải thi hành án', endpoint: '/api/v1/thads/nguoiphaithihanh', method: 'GET', version: 'v1.0', status: 'Hoạt động', desc: 'Tra cứu người phải thi hành án chưa có điều kiện thi hành', dataType: 'Thi hành án dân sự', csdl: 'CSDL Thi hành án dân sự', accessLevel: 'Hạn chế', consumerUnit: '', receiverPoint: 'Trần Thị B - 0912345678', time: '2026-11-05 08:30:00' },
+  { id: 's7', code: 'SVC-BPBD-007', name: 'API thống kê giao dịch bảo đảm theo loại tài sản', endpoint: '/api/v1/bpbd/thongke', method: 'GET', version: 'v1.0', status: 'Hoạt động', desc: 'Thống kê số lượng đăng ký biện pháp bảo đảm', dataType: 'Biện pháp bảo đảm', csdl: 'CSDL Biện pháp bảo đảm', accessLevel: 'Công khai', consumerUnit: '', receiverPoint: 'Phạm Văn C - 0901234567', time: '2026-11-06 14:00:00' },
+  { id: 's8', code: 'SVC-LLTP-008', name: 'API tra cứu phiếu lý lịch tư pháp', endpoint: '/api/v1/lltp/phieu', method: 'GET', version: 'v2.0', status: 'Hoạt động', desc: 'Tra cứu tình trạng cấp phiếu lý lịch tư pháp', dataType: 'Lý lịch tư pháp', csdl: 'CSDL Lý lịch tư pháp', accessLevel: 'Hạn chế', consumerUnit: 'Công an tỉnh Bắc Ninh', receiverPoint: 'Lê Văn D - 0934567890', time: '2026-11-08 09:15:00' },
+  { id: 's9', code: 'SVC-LLTP-009', name: 'API xác minh tình trạng án tích', endpoint: '/api/v1/lltp/antich', method: 'POST', version: 'v1.0', status: 'Hoạt động', desc: 'Xác minh án tích phục vụ tuyển dụng', dataType: 'Lý lịch tư pháp', csdl: 'CSDL Lý lịch tư pháp', accessLevel: 'Hạn chế', consumerUnit: '', receiverPoint: 'Lê Văn D - 0934567890', time: '2026-11-09 10:20:00' },
+  { id: 's10', code: 'SVC-CC-010', name: 'API danh mục tổ chức hành nghề công chứng', endpoint: '/api/v1/congchung/tochuc', method: 'GET', version: 'v1.0', status: 'Hoạt động', desc: 'Danh mục tổ chức hành nghề công chứng toàn quốc', dataType: 'Công chứng', csdl: 'CSDL Công chứng', accessLevel: 'Công khai', consumerUnit: '', receiverPoint: 'Phương Bùi - 0978123456', time: '2026-10-26 14:14:35' },
+  { id: 's11', code: 'SVC-CC-011', name: 'API tra cứu giao dịch công chứng', endpoint: '/api/v1/congchung/giaodich', method: 'GET', version: 'v1.0', status: 'Hoạt động', desc: 'Tra cứu giao dịch đã công chứng', dataType: 'Công chứng', csdl: 'CSDL Công chứng', accessLevel: 'Hạn chế', consumerUnit: '', receiverPoint: 'Phương Bùi - 0978123456', time: '2026-10-26 14:14:41' },
+  { id: 's12', code: 'SVC-CC-012', name: 'API danh sách công chứng viên', endpoint: '/api/v1/congchung/congchungvien', method: 'GET', version: 'v1.0', status: 'Hoạt động', desc: 'Danh sách công chứng viên đang hành nghề', dataType: 'Công chứng', csdl: 'CSDL Công chứng', accessLevel: 'Công khai', consumerUnit: '', receiverPoint: 'Phương Bùi - 0978123456', time: '2026-10-26 14:14:49' },
+];
+
+// Bộ API mẫu số lượng lớn (~3.000) để xem màn Phân quyền truy cập khi có hàng nghìn API (PM 14/12/2026)
+const BULK_SEED_KEY = 'provision_apis_bulk_seed_v1';
+const BULK_CSDL: { csdl: string; dataType: string; prefix: string; path: string; objects: string[] }[] = [
+  { csdl: 'CSDL Hộ tịch điện tử', dataType: 'Hộ tịch điện tử', prefix: 'HOTICH', path: 'hotich', objects: ['khai sinh', 'khai tử', 'kết hôn', 'ly hôn', 'nhận cha mẹ con', 'thay đổi hộ tịch', 'xác nhận tình trạng hôn nhân', 'giám hộ', 'nuôi con nuôi', 'cải chính hộ tịch'] },
+  { csdl: 'CSDL Lý lịch tư pháp', dataType: 'Lý lịch tư pháp', prefix: 'LLTP', path: 'lltp', objects: ['phiếu lý lịch tư pháp số 1', 'phiếu lý lịch tư pháp số 2', 'án tích', 'xóa án tích', 'cấm đảm nhiệm chức vụ', 'thông tin bản án', 'yêu cầu cấp phiếu', 'tình trạng hồ sơ'] },
+  { csdl: 'CSDL Công chứng', dataType: 'Công chứng', prefix: 'CC', path: 'congchung', objects: ['hợp đồng công chứng', 'giao dịch công chứng', 'công chứng viên', 'tổ chức hành nghề công chứng', 'văn bản ngăn chặn', 'chứng thực bản sao', 'chứng thực chữ ký'] },
+  { csdl: 'CSDL Thi hành án dân sự', dataType: 'Thi hành án dân sự', prefix: 'THADS', path: 'thads', objects: ['quyết định thi hành án', 'người phải thi hành án', 'tài sản kê biên', 'kết quả thi hành án', 'việc chưa có điều kiện thi hành', 'tiền thu hồi', 'bán đấu giá tài sản'] },
+  { csdl: 'CSDL Biện pháp bảo đảm', dataType: 'Biện pháp bảo đảm', prefix: 'BPBD', path: 'bpbd', objects: ['đăng ký thế chấp', 'tài sản bảo đảm', 'xóa đăng ký', 'thay đổi nội dung đăng ký', 'văn bản thông báo xử lý tài sản', 'bên bảo đảm'] },
+  { csdl: 'CSDL Quốc tịch', dataType: 'Quốc tịch', prefix: 'QT', path: 'quoctich', objects: ['hồ sơ nhập quốc tịch', 'hồ sơ thôi quốc tịch', 'trở lại quốc tịch', 'xác nhận có quốc tịch', 'xác nhận là người gốc Việt'] },
+  { csdl: 'CSDL Văn bản quy phạm pháp luật', dataType: 'Văn bản pháp luật', prefix: 'VBPL', path: 'vbpl', objects: ['văn bản quy phạm pháp luật', 'văn bản hợp nhất', 'văn bản hết hiệu lực', 'điều khoản sửa đổi', 'cơ quan ban hành', 'lĩnh vực văn bản'] },
+  { csdl: 'CSDL Trợ giúp pháp lý', dataType: 'Trợ giúp pháp lý', prefix: 'TGPL', path: 'tgpl', objects: ['vụ việc trợ giúp pháp lý', 'người được trợ giúp', 'trợ giúp viên', 'tổ chức tham gia trợ giúp', 'kết quả trợ giúp'] },
+  { csdl: 'CSDL Luật sư', dataType: 'Luật sư', prefix: 'LS', path: 'luatsu', objects: ['chứng chỉ hành nghề luật sư', 'tổ chức hành nghề luật sư', 'luật sư nước ngoài', 'đoàn luật sư', 'thẻ luật sư'] },
+  { csdl: 'CSDL Đấu giá tài sản', dataType: 'Đấu giá tài sản', prefix: 'DGTS', path: 'daugia', objects: ['thông báo đấu giá', 'kết quả đấu giá', 'đấu giá viên', 'tổ chức đấu giá', 'tài sản đấu giá'] },
+];
+const BULK_ACTIONS: { verb: string; slug: string; method: string; level: AccessLevel }[] = [
+  { verb: 'API tra cứu', slug: 'search', method: 'GET', level: 'Hạn chế' },
+  { verb: 'API xem chi tiết', slug: 'detail', method: 'GET', level: 'Hạn chế' },
+  { verb: 'API đồng bộ', slug: 'sync', method: 'POST', level: 'Hạn chế' },
+  { verb: 'API xác thực', slug: 'verify', method: 'POST', level: 'Hạn chế' },
+  { verb: 'API thống kê', slug: 'stats', method: 'GET', level: 'Công khai' },
+  { verb: 'API danh mục', slug: 'catalog', method: 'GET', level: 'Công khai' },
+];
+const BULK_SCOPES = ['toàn quốc', 'theo tỉnh', 'theo năm', 'theo đơn vị', 'theo số định danh', 'theo khoảng thời gian', 'theo trạng thái', 'theo mã hồ sơ', 'lịch sử thay đổi', 'phiên bản mở rộng', 'cho cổng dịch vụ công', 'cho ứng dụng di động'];
+const BULK_UNITS = ['Công an tỉnh Bắc Ninh', 'Sở Tư pháp tỉnh Bắc Ninh', 'Sở Tài chính tỉnh Bắc Ninh', 'Bộ Kế hoạch và Đầu tư', 'Tòa án nhân dân tỉnh Bắc Ninh', 'Viện kiểm sát nhân dân tỉnh Bắc Ninh', 'Sở Nội vụ tỉnh Bắc Ninh', 'Bảo hiểm xã hội tỉnh Bắc Ninh'];
+const buildBulkSeedApis = () => {
+  const out: any[] = [];
+  let n = 0;
+  BULK_CSDL.forEach(c => {
+    c.objects.forEach(obj => {
+      BULK_ACTIONS.forEach(a => {
+        BULK_SCOPES.forEach(scope => {
+          n += 1;
+          // Hạn chế: khoảng 1/3 chưa có đơn vị tiếp nhận → "Chưa phân quyền"
+          const unit = a.level === 'Hạn chế' && n % 3 !== 0 ? BULK_UNITS[n % BULK_UNITS.length] : '';
+          out.push({
+            id: `bulk-${n}`,
+            code: `SVC-${c.prefix}-${String(1000 + n)}`,
+            name: `${a.verb} ${obj} ${scope}`,
+            endpoint: `/api/v1/${c.path}/${a.slug}/${n}`,
+            method: a.method,
+            version: `v${1 + (n % 3)}.${n % 4}`,
+            status: 'Hoạt động',
+            desc: `${a.verb.replace('API ', '')} dữ liệu ${obj} (${scope})`,
+            dataType: c.dataType,
+            csdl: c.csdl,
+            accessLevel: a.level,
+            consumerUnit: unit,
+            receiverPoint: 'Nguyễn Văn A - 0987654321',
+            time: `2026-${String(1 + (n % 12)).padStart(2, '0')}-${String(1 + (n % 28)).padStart(2, '0')} 08:00:00`,
+          });
+        });
+      });
+    });
+  });
+  return out;
+};
+
 export function DataProvisionApiManagementPage() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -133,6 +219,12 @@ export function DataProvisionApiManagementPage() {
 
   const [searchTerm, setSearchTerm] = useState('');
   const [apiSearchTerm, setApiSearchTerm] = useState('');
+  // Tab Phân quyền: lọc theo mức truy cập + tình trạng phân quyền, nhóm theo CSDL (log 286)
+  const [accessLevelFilter, setAccessLevelFilter] = useState<AccessLevel | 'all'>('Hạn chế');
+  const [grantFilter, setGrantFilter] = useState<'all' | 'none' | 'granted'>('all');
+  const [groupLimits, setGroupLimits] = useState<Record<string, number>>({});
+  const [toggledGroups, setToggledGroups] = useState<Record<string, boolean>>({});
+  const [autoOpenSelected, setAutoOpenSelected] = useState(true);
 
   // Advanced Filter state
   const [showFilters, setShowFilters] = useState(false);
@@ -195,6 +287,8 @@ export function DataProvisionApiManagementPage() {
   const [deleteConfirmApi, setDeleteConfirmApi] = useState<{ id: string; name: string } | null>(null);
   // Xác nhận thu hồi quyền / xóa tài khoản (thay window.confirm bằng ConfirmModal dùng chung)
   const [revokePermissionId, setRevokePermissionId] = useState<string | null>(null);
+  // Sửa quyền: chỉ sửa thời hạn hiệu lực, đơn vị khóa (theo site dev — log 286)
+  const [editPermission, setEditPermission] = useState<any | null>(null);
   const [deleteAccountId, setDeleteAccountId] = useState<string | null>(null);
 
   // Thông báo thành công (sonner)
@@ -214,6 +308,21 @@ export function DataProvisionApiManagementPage() {
     // Dịch vụ đã xóa ở Thiết lập điều phối thì không còn ở màn này (log 285)
     const deletedCodes: string[] = (() => { try { return JSON.parse(localStorage.getItem(DELETED_SERVICE_CODES_KEY) || '[]'); } catch { return []; } })();
     if (data && Array.isArray(data)) data = data.filter((a: any) => !deletedCodes.includes(a.code));
+    // Bổ sung API mẫu cho tab Phân quyền truy cập (1 lần)
+    if (!localStorage.getItem(API_SEED_KEY)) {
+      localStorage.setItem(API_SEED_KEY, '1');
+      const base: any[] = data && Array.isArray(data) ? data : defaultData;
+      data = [...base, ...EXTRA_SEED_APIS.filter(s => !deletedCodes.includes(s.code) && !base.some((a: any) => a.code === s.code))];
+      localStorage.setItem('provision_apis', JSON.stringify(data));
+    }
+    // Bổ sung bộ API mẫu số lượng lớn (1 lần) — xem màn khi có hàng nghìn API
+    if (!localStorage.getItem(BULK_SEED_KEY)) {
+      localStorage.setItem(BULK_SEED_KEY, '1');
+      const base: any[] = data && Array.isArray(data) ? data : [...defaultData, ...EXTRA_SEED_APIS];
+      const codes = new Set(base.map((a: any) => a.code));
+      data = [...base, ...buildBulkSeedApis().filter(s => !deletedCodes.includes(s.code) && !codes.has(s.code))];
+      localStorage.setItem('provision_apis', JSON.stringify(data));
+    }
     if (data && Array.isArray(data)) {
       const hasMulti = data.some(item => item.consumerUnit && item.consumerUnit.includes(','));
       if (!hasMulti) {
@@ -232,7 +341,7 @@ export function DataProvisionApiManagementPage() {
   useEffect(() => {
     if (!selectedApiForAccess) return;
     const apiObj = apis.find(api => api.name === selectedApiForAccess);
-    if (!apiObj || !apiObj.consumerUnit) return;
+    if (!apiObj || !apiObj.consumerUnit || accessLevelOf(apiObj) === 'Công khai') return;
 
     const defaultUnits = apiObj.consumerUnit.split(',').map((u: string) => u.trim()).filter(Boolean);
 
@@ -414,6 +523,12 @@ export function DataProvisionApiManagementPage() {
     });
   };
 
+  const handleUpdatePermission = (data: { validFrom: string; validTo: string }) => {
+    if (!editPermission) return;
+    setPermissions(permissions.map(p => p.id === editPermission.id ? { ...p, ...data } : p));
+    triggerToast(`Cập nhật quyền truy cập của ${editPermission.organization} thành công!`);
+  };
+
   const handleDeletePermission = (id: string) => {
     setRevokePermissionId(id);
   };
@@ -487,6 +602,56 @@ export function DataProvisionApiManagementPage() {
   const scopeDims = useScopeDimensions();
   const scopeFieldMap = useServiceScopeMap();
   const selectedApiObj = apis.find(a => a.name === selectedApiForAccess);
+
+  // Số đơn vị được cấp quyền của 1 API (quyền đã lưu ∪ đơn vị tiếp nhận khai báo ở API)
+  // Tính sẵn 1 lần: tên API → tập đơn vị đã cấp quyền (tránh O(số API × số quyền) khi có hàng nghìn API)
+  const grantedOrgsByApi = useMemo(() => {
+    const m = new Map<string, Set<string>>();
+    permissions.forEach(p => {
+      if (!m.has(p.apiName)) m.set(p.apiName, new Set());
+      m.get(p.apiName)!.add(p.organization);
+    });
+    return m;
+  }, [permissions]);
+  const grantCountOf = (api: any) => {
+    if (accessLevelOf(api) === 'Công khai') return 0;
+    const orgs = new Set<string>(grantedOrgsByApi.get(api.name) || []);
+    splitUnits(api.consumerUnit).forEach(u => orgs.add(u));
+    return orgs.size;
+  };
+  const isUngranted = (api: any) => accessLevelOf(api) === 'Hạn chế' && grantCountOf(api) === 0;
+  const apiSearchNorm = normalizeSearch(apiSearchTerm);
+  const searchedAccessApis = apis.filter(api => apiSearchNorm === '' || [api.name, api.code, csdlOf(api)].some(v => normalizeSearch(v || '').includes(apiSearchNorm)));
+  const accessLevelCount = (lv: AccessLevel | 'all') => searchedAccessApis.filter(a => lv === 'all' || accessLevelOf(a) === lv).length;
+  const restrictedApis = searchedAccessApis.filter(a => accessLevelOf(a) === 'Hạn chế');
+  const ungrantedCount = restrictedApis.filter(isUngranted).length;
+  // Lọc Chưa / Đã phân quyền áp dụng cho tab Hạn chế và Tất cả; API Công khai (không cần phân quyền) tính là Đã phân quyền (PM 16/12/2026)
+  const grantFilterOn = accessLevelFilter !== 'Công khai';
+  const filterNoneOn = grantFilterOn && grantFilter === 'none';
+  const grantedCount = (accessLevelFilter === 'all' ? searchedAccessApis.length : restrictedApis.length) - ungrantedCount;
+  const visibleAccessApis = searchedAccessApis.filter(api => {
+    if (accessLevelFilter !== 'all' && accessLevelOf(api) !== accessLevelFilter) return false;
+    if (grantFilterOn && grantFilter === 'none') return isUngranted(api);
+    if (grantFilterOn && grantFilter === 'granted') return !isUngranted(api);
+    return true;
+  });
+  const accessGroups = Object.entries(
+    visibleAccessApis.reduce<Record<string, any[]>>((acc, api) => { (acc[csdlOf(api)] = acc[csdlOf(api)] || []).push(api); return acc; }, {})
+  ).sort(([a], [b]) => (a === OTHER_CSDL ? 1 : b === OTHER_CSDL ? -1 : a.localeCompare(b, 'vi')));
+  // Mặc định thu/mở nhóm CSDL (PM 14/12/2026):
+  //  - Lần đầu vào: mở nhóm chứa API đang chọn
+  //  - Bấm tab Hạn chế / Công khai / Tất cả hoặc lọc Chưa / Đã phân quyền: thu hết (tiêu đề nhóm đã có số lượng)
+  //  - Đang tìm kiếm: mở các nhóm có kết quả
+  //  - Người dùng bấm thu/mở 1 nhóm thì luôn theo thao tác đó
+  const isGroupOpen = (csdl: string) => toggledGroups[csdl] ?? (apiSearchNorm !== '' || (autoOpenSelected && csdl === csdlOf(selectedApiObj)));
+  // Đổi từ khóa / bộ lọc → bỏ trạng thái thu/mở cũ để áp lại mặc định
+  useEffect(() => { setToggledGroups({}); }, [apiSearchNorm, accessLevelFilter, grantFilter]);
+  // Số API hiển thị trong 1 nhóm: mặc định GROUP_PAGE_SIZE, luôn đủ để thấy API đang chọn
+  const groupLimitOf = (csdl: string, groupApis: any[]) => {
+    const selIdx = groupApis.findIndex(a => a.name === selectedApiForAccess);
+    return Math.max(groupLimits[csdl] ?? GROUP_PAGE_SIZE, selIdx + 1);
+  };
+  const selectedIsPublic = accessLevelOf(selectedApiObj) === 'Công khai';
   const selectedScopeFields = scopeFieldsOf(scopeFieldMap, selectedApiObj?.code, selectedApiForAccess);
   const renderAppliedScope = (perm: any) => {
     if (selectedScopeFields.length === 0) return <Badge label="Không lọc" variant="slate" />;
@@ -913,125 +1078,227 @@ export function DataProvisionApiManagementPage() {
 
             {/* TAB 3: PHÂN QUYỀN TRUY CẬP */}
             {activeTab === 'phan_quyen' && (
-              <div className="space-y-4">
+              <div className="grid lg:grid-cols-[360px_minmax(0,1fr)] gap-4 items-start">
 
-                {/* Khối 1: Danh sách dịch vụ API — bố cục dọc, rộng hết chiều ngang (PM 07/10/2026) */}
-                <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
-                  <div className="px-4 py-3 border-b border-[#E2E8F0]">
+                {/* Cột trái: Danh sách dịch vụ API dạng tab dọc — lọc mức truy cập / chưa phân quyền, nhóm theo CSDL (log 286) */}
+                <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden lg:sticky lg:top-4">
+                  <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
                     <h4 className="text-[14px] font-medium text-[#020817]">Danh sách dịch vụ API</h4>
+                    <span className="text-[12px] text-[#64748B]">{visibleAccessApis.length} API</span>
                   </div>
 
-                  {/* Search API Input — lọc ngay khi gõ (không có nút áp dụng) */}
-                  <div className="p-2 border-b border-[#E2E8F0]">
+                  <div className="p-3 space-y-2 border-b border-[#E2E8F0]">
+                    {/* Tìm kiếm — lọc ngay khi gõ (tên, mã API, tên CSDL) */}
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8] pointer-events-none" />
                       <input
                         type="text"
                         aria-label="Tìm kiếm dịch vụ API"
-                        placeholder="Tìm kiếm dịch vụ API..."
+                        placeholder="Tìm theo tên, mã API hoặc CSDL..."
                         className={`${INPUT_CLS} pl-9`}
                         value={apiSearchTerm}
                         onChange={(e) => setApiSearchTerm(e.target.value)}
                       />
                     </div>
+
+                    {/* Mức truy cập */}
+                    <div role="tablist" aria-label="Lọc theo mức truy cập" className="flex p-1 bg-[#F1F5F9] rounded-lg">
+                      {([['Hạn chế', 'Hạn chế'], ['Công khai', 'Công khai'], ['all', 'Tất cả']] as const).map(([key, label]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          role="tab"
+                          aria-selected={accessLevelFilter === key}
+                          onClick={() => { setAccessLevelFilter(key); setAutoOpenSelected(false); setToggledGroups({}); }}
+                          className={`flex-1 h-8 rounded-md text-[13px] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${accessLevelFilter === key ? 'bg-white text-[#155DFC] font-medium shadow-sm' : 'text-[#475569] hover:text-[#020817]'}`}
+                        >
+                          {label} <span className="text-[12px] text-[#64748B] font-normal">{accessLevelCount(key)}</span>
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Tình trạng phân quyền — chỉ áp dụng cho API Hạn chế */}
+                    {grantFilterOn && (
+                      <div className="flex flex-nowrap gap-1.5" aria-label="Lọc theo tình trạng phân quyền">
+                        {([['none', 'Chưa phân quyền', ungrantedCount], ['granted', 'Đã phân quyền', grantedCount]] as const).map(([key, label, count]) => (
+                          <button
+                            key={key}
+                            type="button"
+                            aria-pressed={grantFilter === key}
+                            title={grantFilter === key ? 'Bấm lần nữa để bỏ lọc' : undefined}
+                            onClick={() => { setGrantFilter(grantFilter === key ? 'all' : key); setAutoOpenSelected(false); setToggledGroups({}); }}
+                            className={`h-7 px-2.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border text-[12px] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${grantFilter === key ? 'bg-[#EAF3FF] border-[#BFDBFE] text-[#155DFC] font-medium' : 'bg-white border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC]'}`}
+                          >
+                            {key === 'none' && <span className="w-2 h-2 rounded-full bg-[#F59E0B]" aria-hidden="true" />}
+                            {label}
+                            <span className={key === 'none' && count > 0 ? 'text-[#D97706] font-medium' : 'text-[#64748B]'}>{count}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="p-2 space-y-1 custom-scrollbar max-h-[180px] overflow-y-scroll">
-                    {apis
-                      .filter(api => normalizeSearch(api.name).includes(normalizeSearch(apiSearchTerm)))
-                      .map(api => (
-                      <button
-                        key={api.id}
-                        type="button"
-                        onClick={() => setSelectedApiForAccess(api.name)}
-                        title={api.name}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-[13px] transition-colors flex items-center justify-between gap-2 cursor-pointer ${selectedApiForAccess === api.name
-                          ? 'bg-[#EAF3FF] text-[#155DFC] font-medium border-l-4 border-blue-600'
-                          : 'text-[#334155] hover:bg-[#F8FAFC]'
-                          }`}
-                      >
-                        <span className="truncate">{api.name}</span>
-                        <span className="text-[12px] text-[#64748B] shrink-0">{api.version}</span>
-                      </button>
-                    ))}
+                  <div className="p-2 custom-scrollbar overflow-y-auto max-h-[calc(100vh-340px)] min-h-[320px]">
+                    {accessGroups.length === 0 ? (
+                      <p className="py-10 text-center text-[13px] text-[#64748B]">Không có dịch vụ API phù hợp.</p>
+                    ) : accessGroups.map(([csdl, groupApis]) => {
+                      const open = isGroupOpen(csdl);
+                      const groupUngranted = groupApis.filter(isUngranted).length;
+                      return (
+                        <div key={csdl} className="mb-1">
+                          <button
+                            type="button"
+                            aria-expanded={open}
+                            onClick={() => setToggledGroups(prev => ({ ...prev, [csdl]: !open }))}
+                            className="w-full h-9 px-2 flex items-center gap-1.5 rounded-lg text-left hover:bg-[#F8FAFC] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                          >
+                            {open ? <ChevronDown className="w-4 h-4 text-[#64748B] shrink-0" /> : <ChevronRight className="w-4 h-4 text-[#64748B] shrink-0" />}
+                            <Database className="w-4 h-4 text-[#64748B] shrink-0" />
+                            <span className="flex-1 min-w-0"><TruncatedText text={csdl} className="text-[13px] font-semibold text-[#020817]" /></span>
+                            {/* Số lượng nhóm (PM 16/12/2026):
+                                - Không lọc: "● N" (cam, cùng ký hiệu chip Chưa phân quyền) + tổng API (xám), tooltip "N/Tổng API chưa phân quyền"
+                                - Lọc Chưa phân quyền: chỉ "● N" màu cam; lọc Đã phân quyền: chỉ 1 số xám */}
+                            {groupUngranted > 0 && !(grantFilterOn && grantFilter === 'granted') && (
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#D97706] shrink-0 tabular-nums" aria-label={`${groupUngranted} API chưa phân quyền`}>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
+                                    {groupUngranted}
+                                  </span>
+                                </TooltipTrigger>
+                                <TooltipContent side="top" sideOffset={4} className={TOOLTIP_CLS}>{filterNoneOn ? `${groupUngranted} API chưa phân quyền` : `${groupUngranted}/${groupApis.length} API chưa phân quyền`}</TooltipContent>
+                              </Tooltip>
+                            )}
+                            {!filterNoneOn && <span className="min-w-[28px] text-right text-[12px] text-[#64748B] shrink-0 tabular-nums">{groupApis.length}</span>}
+                          </button>
+                          {open && (
+                            <div className="mt-0.5 space-y-0.5 pl-3">
+                              {groupApis.slice(0, groupLimitOf(csdl, groupApis)).map(api => {
+                                const selected = selectedApiForAccess === api.name;
+                                const isPublic = accessLevelOf(api) === 'Công khai';
+                                const count = grantCountOf(api);
+                                return (
+                                  <button
+                                    key={api.id}
+                                    type="button"
+                                    onClick={() => setSelectedApiForAccess(api.name)}
+                                    className={`w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${selected ? 'bg-[#EAF3FF] border-l-4 border-blue-600' : 'border-l-4 border-transparent hover:bg-[#F8FAFC]'}`}
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="flex-1 min-w-0 flex items-center gap-1.5">
+                                        {/* Chưa phân quyền: chấm cam nhỏ trước tên (cùng ký hiệu với chip lọc), chữ giữ màu thường (PM 14/12/2026) */}
+                                        {!isPublic && count === 0 && (
+                                          <Tooltip>
+                                            <TooltipTrigger asChild>
+                                              <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] shrink-0" aria-label="Chưa phân quyền" />
+                                            </TooltipTrigger>
+                                            <TooltipContent side="top" sideOffset={4} className={TOOLTIP_CLS}>Chưa phân quyền</TooltipContent>
+                                          </Tooltip>
+                                        )}
+                                        <span className="flex-1 min-w-0"><TruncatedText text={api.name} className={`text-[13px] ${selected ? 'text-[#155DFC] font-medium' : 'text-[#020817]'}`} /></span>
+                                      </span>
+                                      {/* Phiên bản đã hiện ở tiêu đề panel phải — không lặp lại trong danh sách (PM 14/12/2026) */}
+                                    </div>
+                                    <div className={`mt-0.5 flex items-center justify-between gap-2 text-[12px] ${!isPublic && count === 0 ? 'pl-3' : ''}`}>
+                                      <span className="truncate text-[#64748B]">{api.code}</span>
+                                      {/* Không hiện nhãn Công khai trong dòng — tab đã phân loại; danh sách chủ yếu để nhận biết API chưa phân quyền (PM 14/12/2026) */}
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                              {/* Nhóm nhiều API: hiển thị theo lô GROUP_PAGE_SIZE, bấm để xem thêm (tránh render hàng nghìn dòng) */}
+                              {groupApis.length > groupLimitOf(csdl, groupApis) && (
+                                <button
+                                  type="button"
+                                  onClick={() => setGroupLimits(prev => ({ ...prev, [csdl]: groupLimitOf(csdl, groupApis) + GROUP_PAGE_SIZE }))}
+                                  className="w-full h-8 px-3 text-left text-[12px] text-[#155DFC] hover:underline cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
+                                >
+                                  Xem thêm {Math.min(GROUP_PAGE_SIZE, groupApis.length - groupLimitOf(csdl, groupApis))} API (còn {groupApis.length - groupLimitOf(csdl, groupApis)})
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Khối 2: Đơn vị được cấp quyền của API đang chọn */}
+                {/* Cột phải: Đơn vị được cấp quyền của API đang chọn */}
                 <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
                   <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between gap-4">
                     <div className="min-w-0">
                       <span className="text-[13px] text-[#155DFC] font-medium block">API đang quản lý phân quyền</span>
-                      <span className="text-[16px] font-medium text-[#020817] mt-1 block truncate">{selectedApiForAccess}</span>
+                      <div className="mt-1 flex items-center gap-2 min-w-0">
+                        <span className="text-[16px] font-medium text-[#020817] truncate">{selectedApiForAccess}</span>
+                        {selectedApiObj && <span className="text-[12px] text-[#64748B] shrink-0">{selectedApiObj.version}</span>}
+                        {selectedApiObj && <Badge label={accessLevelOf(selectedApiObj)} variant={selectedIsPublic ? 'green' : 'orange'} />}
+                      </div>
+                      {selectedApiObj && <span className="text-[12px] text-[#64748B] mt-0.5 block truncate">{selectedApiObj.code} · {csdlOf(selectedApiObj)}</span>}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setShowAccessModal(true)}
-                      className={`${BTN_PRIMARY} whitespace-nowrap shrink-0`}
-                    >
-                      <Plus className="w-4 h-4" />
-                      Cấp quyền mới
-                    </button>
+                    {!selectedIsPublic && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAccessModal(true)}
+                        className={`${BTN_PRIMARY} whitespace-nowrap shrink-0`}
+                      >
+                        <Plus className="w-4 h-4" />
+                        Cấp quyền mới
+                      </button>
+                    )}
                   </div>
 
-                  <div className="p-4 space-y-3">
-                  {/* Trường phân vùng của API đang chọn — cấu hình ở Thiết lập điều phối › Thiết kế cấu trúc gói tin (log 261) */}
-                  <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                    <span className="font-semibold text-[#020817]">Lọc theo phạm vi:</span>
-                    {selectedScopeFields.length === 0
-                      ? <Badge label="Không lọc theo phạm vi" variant="slate" />
-                      : selectedScopeFields.map(f => (
-                          <Badge key={f.dimension} label={`${scopeDims.find(d => d.code === f.dimension)?.name ?? f.dimension} → ${f.column}`} variant="indigo" icon={<Filter className="w-3.5 h-3.5 shrink-0" />} />
-                        ))}
-                    <span className="text-[12px] text-[#64748B]">(cấu hình ở Thiết lập điều phối dữ liệu › Thiết kế cấu trúc gói tin)</span>
-                  </div>
+                  {selectedIsPublic ? (
+                    <div className="p-4">
+                      <div className="flex items-start gap-3 p-4 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] text-[13px] text-[#1E3A8A]">
+                        <Info className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+                        <div className="space-y-1">
+                          <p className="font-medium">API công khai – không cần cấp quyền</p>
+                          <p>Mọi tài khoản có API key hợp lệ đều gọi được API này. Muốn giới hạn đơn vị được khai thác, chuyển API sang mức <b>Hạn chế</b> tại Thiết lập điều phối dữ liệu.</p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                  <div className="p-4">
+                  {/* Cột bảng theo site dev: STT · Đơn vị · Phạm vi dữ liệu · Hiệu lực từ · Hiệu lực đến · Thao tác (log 286) */}
                   <div className={TABLE_WRAP}>
                     <div className="overflow-x-auto">
                       <table className={TABLE_CLS}>
                         <thead className="bg-[#F8FAFC]">
                           <tr className="h-[42px]">
-                            <th className={TH}>Đơn vị được cấp quyền</th>
-                            <th className={TH}>Tài khoản (Username)</th>
-                            <th className={TH}>IP Whitelist</th>
-                            <th className={TH}>Thời hạn hiệu lực</th>
-                            <th className={TH}>Phạm vi áp dụng</th>
-                            <th className={TH_ACTION}>Thu hồi</th>
+                            <th className={`${TH.replace('text-left', 'text-center')} w-[60px]`}>STT</th>
+                            <th className={`${TH.replace('text-left', 'text-center').replace('whitespace-nowrap', 'whitespace-normal')} min-w-[100px]`}>Đơn vị được cấp quyền</th>
+                            <th className={`${TH.replace('text-left', 'text-center')}`}>Phạm vi dữ liệu</th>
+                            <th className={`${TH.replace('text-left', 'text-center').replace('whitespace-nowrap', 'whitespace-normal')} w-[110px]`}>Thời hạn hiệu lực từ</th>
+                            <th className={`${TH.replace('text-left', 'text-center').replace('whitespace-nowrap', 'whitespace-normal')} w-[110px]`}>Thời hạn hiệu lực đến</th>
+                            <th className={TH_ACTION}>Thao tác</th>
                           </tr>
                         </thead>
                         <tbody>
                           {paginatedPermissions.length === 0 ? (
                             <tr>
                               <td colSpan={6} className={EMPTY_TD}>
-                                Chưa có đơn vị nào được cấp quyền khai thác API này.
+                                Không có dữ liệu
                               </td>
                             </tr>
                           ) : (
-                            paginatedPermissions.map(perm => (
+                            paginatedPermissions.map((perm, idx) => (
                               <tr key={perm.id} className={TR}>
-                                <td className={`${TD} max-w-[280px]`}>
-                                  <TruncatedText text={perm.organization} />
-                                </td>
-                                <td className={`${TD} whitespace-nowrap`}>
-                                  {(() => {
-                                    const acc = accounts.find(a => a.organization === perm.organization && a.apiName === perm.apiName);
-                                    return acc ? acc.username : '-';
-                                  })()}
-                                </td>
-                                <td className={`${TD} whitespace-nowrap`}>{perm.ipWhitelist}</td>
-                                <td className={`${TD} whitespace-nowrap`}>
-                                  <div className="flex items-center gap-1.5">
-                                    <Calendar className="w-4 h-4 text-[#94A3B8] shrink-0" />
-                                    <span>{perm.validFrom} ~ {perm.validTo}</span>
-                                  </div>
-                                </td>
-                                <td className={TD}>{renderAppliedScope(perm)}</td>
+                                <td className={`${TD} text-center`}>{(currentPage - 1) * itemsPerPage + idx + 1}</td>
+                                <td className={`${TD} min-w-[100px]`}>{perm.organization}</td>
+                                {/* Nhãn phạm vi được xuống dòng để bảng không tràn khi cột danh sách API rộng 360px */}
+                                <td className={`${TD} text-center min-w-[180px] [&_span]:whitespace-normal`}>{renderAppliedScope(perm)}</td>
+                                <td className={`${TD} text-center whitespace-nowrap`}>{isoToDisplayDate(perm.validFrom) || '-'}</td>
+                                <td className={`${TD} text-center whitespace-nowrap`}>{isoToDisplayDate(perm.validTo) || '-'}</td>
                                 <td className={TD_ACTION}>
-                                  <RowIconAction
-                                    label="Thu hồi quyền truy cập"
-                                    onClick={() => handleDeletePermission(perm.id)}
-                                  >
-                                    <Trash2 className="w-4 h-4" />
-                                  </RowIconAction>
+                                  <div className="inline-flex items-center gap-1">
+                                    <RowIconAction label="Sửa" onClick={() => setEditPermission(perm)}>
+                                      <Edit className="w-4 h-4" />
+                                    </RowIconAction>
+                                    <RowIconAction label="Thu hồi quyền truy cập" onClick={() => handleDeletePermission(perm.id)}>
+                                      <Trash2 className="w-4 h-4" />
+                                    </RowIconAction>
+                                  </div>
                                 </td>
                               </tr>
                             ))
@@ -1042,6 +1309,7 @@ export function DataProvisionApiManagementPage() {
                     {renderPagination(filteredPermissions.length)}
                   </div>
                   </div>
+                  )}
                 </div>
 
               </div>
@@ -1173,17 +1441,23 @@ export function DataProvisionApiManagementPage() {
 
       {/* Access Permission Modal */}
       <ProvisionAccessControlModal
+        isOpen={!!editPermission}
+        onClose={() => setEditPermission(null)}
+        apiName={selectedApiForAccess}
+        editPermission={editPermission}
+        onUpdate={handleUpdatePermission}
+      />
+
+      <ProvisionAccessControlModal
         isOpen={showAccessModal}
         onClose={() => setShowAccessModal(false)}
         apiName={selectedApiForAccess}
         onSave={handleSavePermission}
         availableOrganizations={Array.from(new Set(accounts.map(a => a.organization)))}
         preConfiguredOrganizations={(() => {
+          // Đơn vị đã có quyền (khai báo ở API + đã cấp trong bảng) → tích sẵn, khóa, tránh cấp trùng (PM 16/12/2026)
           const apiObj = apis.find(api => api.name === selectedApiForAccess);
-          if (apiObj && apiObj.consumerUnit) {
-            return apiObj.consumerUnit.split(',').map((u: string) => u.trim()).filter(Boolean);
-          }
-          return [];
+          return Array.from(new Set([...splitUnits(apiObj?.consumerUnit), ...(grantedOrgsByApi.get(selectedApiForAccess) || [])]));
         })()}
       />
 

@@ -1,5 +1,32 @@
 # Nhật ký cập nhật hệ thống (Changelog)
 
+## Phân quyền truy cập: danh sách API dạng tab dọc, lọc chưa phân quyền, nhóm theo CSDL (Ngày thực hiện: 14/12/2026) — 286
+
+**Nội dung (PM yêu cầu, sau khi khảo sát site test `cung-cap-du-lieu/doi-soat`):**
+- Quy tắc: API **Công khai** không phân quyền (mọi API key hợp lệ đều gọi được); chỉ API **Hạn chế** mới cấp quyền cho đơn vị.
+- Bố cục 2 cột: trái là **Danh sách dịch vụ API** dạng tab dọc (cuộn theo chiều cao màn hình, cố định khi cuộn trang); phải là phân quyền của API đang chọn.
+- Danh sách API: tìm theo tên / mã / CSDL; lọc mức truy cập **Hạn chế** (mặc định) / **Công khai** / **Tất cả** kèm số lượng; với Hạn chế có 2 chip lọc **Chưa phân quyền** / **Đã phân quyền** trên cùng 1 hàng (không có chip "Tất cả" vì số tổng đã hiện trên tab; bấm lại chip đang chọn để bỏ lọc).
+- **Nhóm theo CSDL**, thu gọn / mở được; tiêu đề nhóm hiện số API và số API hạn chế chưa phân quyền (nhãn cam). Mặc định mở nhóm chứa API đang chọn; khi tìm kiếm hoặc lọc tình trạng phân quyền thì mở hết nhóm.
+- Mỗi dòng API: tên, mã API (không hiện phiên bản — đã có ở tiêu đề panel phải); API Hạn chế chưa phân quyền có **chấm tròn cam nhỏ trước tên** (cùng ký hiệu với chip "Chưa phân quyền"), tên API màu chữ chính #020817, mã API màu chữ phụ #64748B (theo màu chung prototype); không hiện chữ, không hiện số đơn vị.
+- Danh sách lớn (hàng nghìn API): mỗi nhóm CSDL hiển thị 20 API, nút **Xem thêm 20 API (còn N)** để tải tiếp; API đang chọn luôn hiển thị. Số đơn vị đã cấp quyền được tính sẵn một lần (Map theo tên API) thay vì duyệt lại danh sách quyền cho từng API. Đã thử với 3.000 API: tìm kiếm khoảng 70 ms.
+- Cột phải: tiêu đề hiện tên, phiên bản, nhãn mức truy cập, mã + CSDL. API Công khai: ẩn nút **Cấp quyền mới** và bảng, hiện thông báo *API công khai – không cần cấp quyền*.
+- Bảng phân quyền làm theo site dev: cột **STT · Đơn vị được cấp quyền · Phạm vi dữ liệu · Thời hạn hiệu lực từ · Thời hạn hiệu lực đến · Thao tác (Sửa, Thu hồi)**; bỏ cột Tài khoản, IP Whitelist và dòng *Lọc theo phạm vi*; ngày hiển thị dd/mm/yyyy, trống hiện "-". Thêm **Sửa** quyền: popup *Cập nhật quyền truy cập API* — đơn vị khóa, chỉ sửa Hiệu lực từ / đến ngày (kiểm tra đến ngày ≥ từ ngày).
+- Dữ liệu mẫu: thêm 9 API (Hộ tịch, THADS, BPBD, Lý lịch tư pháp, Công chứng; có Công khai và Hạn chế chưa phân quyền), nạp 1 lần qua khóa `provision_apis_seed_v2`.
+- Dữ liệu mẫu số lượng lớn: sinh tự động **4.620 API** trên 10 CSDL (Hộ tịch, Lý lịch tư pháp, Công chứng, THADS, BPBD, Quốc tịch, VBQPPL, Trợ giúp pháp lý, Luật sư, Đấu giá tài sản) — Hạn chế 3.080 (1.028 chưa phân quyền) / Công khai 1.540; nạp 1 lần qua khóa `provision_apis_bulk_seed_v1` (xóa khóa này và `provision_apis` trong localStorage để nạp lại).
+- Cột danh sách API rộng **360px** (trước 320px) để tab Hạn chế / Công khai / Tất cả và chip lọc không bị cắt chữ khi số lớn; bảng bên phải: cột Phạm vi dữ liệu tối thiểu 180px, nhãn phạm vi được xuống dòng, cột Đơn vị tối thiểu 100px — không tràn ở màn 1440px.
+- Bỏ nhãn *Công khai* trong từng dòng API (tab đã phân loại; danh sách chủ yếu để nhận biết API chưa phân quyền). Sửa lỗi: khi đang lọc *Chưa phân quyền* / đang tìm kiếm, bấm tiêu đề nhóm CSDL không thu lại được — nay thao tác thu/mở của người dùng luôn được ưu tiên; đổi từ khóa hoặc bộ lọc thì áp lại mặc định (mở hết khi đang lọc/tìm).
+- Mặc định thu/mở nhóm CSDL: lần đầu vào mở nhóm chứa API đang chọn; bấm tab *Hạn chế / Công khai / Tất cả* (kể cả bấm lại tab đang chọn) hoặc lọc *Chưa / Đã phân quyền* → **thu hết** (tiêu đề nhóm đã có số lượng để chọn); nhập tìm kiếm → **mở các nhóm có kết quả**; xóa từ khóa → thu lại.
+- Tên CSDL / tên API dài: cắt 1 dòng kèm "…", rê chuột hiện tooltip đầy đủ — dùng component chung `TruncatedText` (tooltip `TOOLTIP_CLS` nền #475569, chữ trắng 12px; chỉ hiện khi chữ thực sự bị cắt), bỏ `title` mặc định của trình duyệt. Chấm cam "Chưa phân quyền" cũng dùng tooltip chung.
+- Tab **Tất cả** cũng có 2 chip lọc *Chưa phân quyền* / *Đã phân quyền* như tab Hạn chế; **API Công khai được tính là Đã phân quyền** (không cần cấp quyền). Ví dụ dữ liệu mẫu: Tất cả → Chưa phân quyền 1.028 / Đã phân quyền 3.592 (= 2.052 Hạn chế đã phân quyền + 1.540 Công khai). Tab Công khai không có chip lọc.
+- Số lượng ở tiêu đề nhóm CSDL: không lọc → **"● N" màu cam** (cùng ký hiệu chip Chưa phân quyền, bỏ khung viền) + **tổng API** màu xám bên phải, rê chuột hiện tooltip chung "N/Tổng API chưa phân quyền"; lọc Chưa phân quyền → **chỉ "● N" màu cam**; lọc Đã phân quyền → **chỉ 1 số xám** — tránh 2 số trùng nhau khi lọc Chưa phân quyền.
+- **Popup Cấp quyền truy cập API** làm lại theo site test: khung *API được chọn cấp quyền* (icon khiên tròn); *Đơn vị / Tổ chức thụ hưởng\** kèm *Chọn tất cả | Bỏ chọn tất cả*, ô *Tìm kiếm nhanh đơn vị...* riêng, danh sách checkbox mỗi dòng có nhãn **Hợp lệ**; *Hiệu lực từ ngày\** / *Hiệu lực đến ngày* (để trống mặc định, kiểm tra đến ngày ≥ từ ngày); nút *Hủy bỏ* / *Cấp quyền truy cập*. **Bỏ** ô Tài khoản (Username) và IP Whitelist. Đơn vị đã có quyền với API (khai báo ở API hoặc đã cấp trong bảng) hiện tích sẵn + khóa để tránh cấp trùng.
+
+**Các file bị ảnh hưởng:**
+- `src/components/pages/provisioning/DataProvisionApiManagementPage.tsx`
+- `src/components/pages/provisioning/modals/ProvisionAccessControlModal.tsx`
+
+---
+
 ## Ràng buộc Xóa theo việc sử dụng + Ngừng hoạt động / Thu hồi công bố (Ngày thực hiện: 11/12/2026) — 285
 
 **Nội dung (PM yêu cầu – sau khảo sát site dev: bản ghi đã duyệt không xóa / không gỡ được):**
