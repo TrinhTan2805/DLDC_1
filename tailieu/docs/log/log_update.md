@@ -1,5 +1,46 @@
 # Nhật ký cập nhật hệ thống (Changelog)
 
+## Thiết lập điều phối: Giới hạn khai thác — lịch khai thác (theo lập lịch Thiết lập thu thập) + khung giờ cho phép (Ngày thực hiện: 21/12/2026) — 289
+
+**Yêu cầu (PM):** (1) Thiết lập khung giờ cho phép khai thác, VD 01:00–07:00; (2) một số API chỉ cho khai thác 1 tháng 1 lần. PM chốt: *Tần suất cung cấp* **giữ nguyên theo giây**; giới hạn khai thác = chọn lịch Hằng ngày / Hằng tuần (chọn thứ) / Hằng tháng (chọn ngày) + khung giờ, **tham khảo phần lập lịch ở Thiết lập thu thập**; Hằng tháng **bỏ** lựa chọn "[Đầu tiên…Cuối cùng] [thứ]". Áp dụng chung cho API.
+
+- **Tab "Cấu hình API & Giao thức"** (popup Thêm mới / Chỉnh sửa dịch vụ): ô *Tuần suất cung cấp (giây)* giữ nguyên. Thêm khối **"Giới hạn khai thác"** bên dưới, bố cục nhãn trái – điều khiển phải, có đường phân cách như `DataCollectionConfigSection`:
+  - **Lịch khai thác** — *Lặp lại*: Hằng ngày / Hằng tuần / Hằng tháng; *Lặp lại trong*: số N + "ngày" / "tuần vào" / "tháng vào". Hằng tuần: checkbox Thứ hai … Chủ Nhật. Hằng tháng: "ngày [1–31]" nằm cùng hàng ("1 tháng vào ngày 1"); chọn ngày > 28 hiện gợi ý "Tháng không có ngày D thì khai thác vào ngày cuối tháng".
+  - **Thời gian** — *Khung giờ*: Cả ngày / Theo khung giờ; nhiều khung (+ Thêm khung giờ, xóa khung); ô giờ gõ trực tiếp **HH:mm 24 giờ** kèm icon đồng hồ (như ô "Thực hiện lúc" của Thiết lập thu thập); khung qua nửa đêm hiện "(sang hôm sau)"; giờ máy chủ GMT+7, gọi ngoài lịch / khung giờ bị từ chối và ghi log.
+  - **Tóm lược** — *Mô tả* tự sinh, VD "Mỗi 1 tháng vào ngày 1, trong khung giờ 01:00–07:00"; "Mỗi 2 tuần vào Thứ hai, Thứ 7, trong khung giờ 23:00–01:30 (hôm sau)".
+  - Ô *Lặp lại trong* và ô *ngày* chỉ cho gõ chữ số (chặn chữ, dấu âm, số thập phân); kiểm tra ngay khi nhập: ngày để trống / 0 / > 31 hoặc lặp lại = 0 → viền đỏ + thông báo đỏ dưới hàng ("Ngày khai thác trong tháng phải từ 1 đến 31.").
+  - Kiểm tra khi bấm *Tiếp tục* / *Lưu*: Lặp lại trong là số nguyên > 0; Hằng tuần chọn ≥ 1 thứ; ngày trong tháng 1–31; khung giờ đủ, đúng HH:mm và từ ≠ đến — lỗi hiện đỏ dưới khối. Lưu vào `accessLimit` của dịch vụ.
+- **Phân quyền truy cập** (Quản lý API cung cấp & đối soát): tiêu đề API có giới hạn hiện **Lịch khai thác: … · Khung giờ: …** (đọc từ dịch vụ cùng mã ở Thiết lập điều phối; mẫu SVC-HOTICH-001 = Mỗi 1 tháng vào ngày 1, 01:00–07:00). Bỏ phương án trước (tần suất theo ngày, thời gian phiên, nút Đặt lại lượt khai thác).
+
+**File sửa:** `provisioning/accessLimit.tsx` (mới: kiểu dữ liệu, mô tả, kiểm tra, `AccessLimitSection`), `provisioning/modals/ProvisionServiceModal.tsx`, `provisioning/DataProvisionApiManagementPage.tsx`.
+
+**Kiểm tra:** tsc không lỗi; trình duyệt: Hằng tháng ngày 31 → hiện gợi ý cuối tháng; Hằng tuần chưa chọn thứ → báo lỗi; chọn Thứ hai + Thứ 7, mỗi 2 tuần, khung 23:00–01:30 → "(sang hôm sau)" và mô tả đúng; giờ 25:99 → báo lỗi HH:mm; Lặp lại trong = 0 → báo lỗi; Phân quyền SVC-HOTICH-001 hiện "Lịch khai thác: Mỗi 1 tháng vào ngày 1 · Khung giờ: 01:00–07:00".
+
+## Phân quyền truy cập: danh sách API dạng tab dọc, lọc chưa phân quyền, nhóm theo CSDL (Ngày thực hiện: 14–21/12/2026) — 288
+
+**Nội dung (PM yêu cầu, sau khi khảo sát site test `cung-cap-du-lieu/doi-soat`):**
+- Quy tắc: API **Công khai** không phân quyền (mọi API key hợp lệ đều gọi được); chỉ API **Hạn chế** mới cấp quyền cho đơn vị.
+- Bố cục 2 cột: trái là **Danh sách dịch vụ API** dạng tab dọc (cuộn theo chiều cao màn hình, cố định khi cuộn trang); phải là phân quyền của API đang chọn.
+- Danh sách API: tìm theo tên / mã / CSDL; lọc mức truy cập **Hạn chế** (mặc định) / **Công khai** / **Tất cả** kèm số lượng; với Hạn chế có 2 chip lọc **Chưa phân quyền** / **Đã phân quyền** trên cùng 1 hàng (không có chip "Tất cả" vì số tổng đã hiện trên tab; bấm lại chip đang chọn để bỏ lọc).
+- **Nhóm theo CSDL**, thu gọn / mở được; tiêu đề nhóm hiện số API và số API hạn chế chưa phân quyền (nhãn cam). Mặc định mở nhóm chứa API đang chọn; khi tìm kiếm hoặc lọc tình trạng phân quyền thì mở hết nhóm.
+- Mỗi dòng API: tên, mã API (không hiện phiên bản — đã có ở tiêu đề panel phải); API Hạn chế chưa phân quyền có **chấm tròn cam nhỏ trước tên** (cùng ký hiệu với chip "Chưa phân quyền"), tên API màu chữ chính #020817, mã API màu chữ phụ #64748B (theo màu chung prototype); không hiện chữ, không hiện số đơn vị.
+- Danh sách lớn (hàng nghìn API): mỗi nhóm CSDL hiển thị 20 API, nút **Xem thêm 20 API (còn N)** để tải tiếp; API đang chọn luôn hiển thị. Số đơn vị đã cấp quyền được tính sẵn một lần (Map theo tên API) thay vì duyệt lại danh sách quyền cho từng API. Đã thử với 3.000 API: tìm kiếm khoảng 70 ms.
+- Cột phải: tiêu đề hiện tên, phiên bản, nhãn mức truy cập, mã + CSDL. API Công khai: ẩn nút **Cấp quyền mới** và bảng, hiện thông báo *API công khai – không cần cấp quyền*.
+- Bảng phân quyền làm theo site dev: cột **STT · Đơn vị được cấp quyền · Phạm vi dữ liệu · Thời hạn hiệu lực từ · Thời hạn hiệu lực đến · Thao tác (Sửa, Thu hồi)**; bỏ cột Tài khoản, IP Whitelist và dòng *Lọc theo phạm vi*; ngày hiển thị dd/mm/yyyy, trống hiện "-". Thêm **Sửa** quyền: popup *Cập nhật quyền truy cập API* — đơn vị khóa, chỉ sửa Hiệu lực từ / đến ngày (kiểm tra đến ngày ≥ từ ngày).
+- Dữ liệu mẫu: thêm 9 API (Hộ tịch, THADS, BPBD, Lý lịch tư pháp, Công chứng; có Công khai và Hạn chế chưa phân quyền), nạp 1 lần qua khóa `provision_apis_seed_v2`.
+- Dữ liệu mẫu số lượng lớn: sinh tự động **4.620 API** trên 10 CSDL (Hộ tịch, Lý lịch tư pháp, Công chứng, THADS, BPBD, Quốc tịch, VBQPPL, Trợ giúp pháp lý, Luật sư, Đấu giá tài sản) — Hạn chế 3.080 (1.028 chưa phân quyền) / Công khai 1.540; nạp 1 lần qua khóa `provision_apis_bulk_seed_v1` (xóa khóa này và `provision_apis` trong localStorage để nạp lại).
+- Cột danh sách API rộng **360px** (trước 320px) để tab Hạn chế / Công khai / Tất cả và chip lọc không bị cắt chữ khi số lớn; bảng bên phải: cột Phạm vi dữ liệu tối thiểu 180px, nhãn phạm vi được xuống dòng, cột Đơn vị tối thiểu 100px — không tràn ở màn 1440px.
+- Bỏ nhãn *Công khai* trong từng dòng API (tab đã phân loại; danh sách chủ yếu để nhận biết API chưa phân quyền). Sửa lỗi: khi đang lọc *Chưa phân quyền* / đang tìm kiếm, bấm tiêu đề nhóm CSDL không thu lại được — nay thao tác thu/mở của người dùng luôn được ưu tiên; đổi từ khóa hoặc bộ lọc thì áp lại mặc định (mở hết khi đang lọc/tìm).
+- Mặc định thu/mở nhóm CSDL: lần đầu vào mở nhóm chứa API đang chọn; bấm tab *Hạn chế / Công khai / Tất cả* (kể cả bấm lại tab đang chọn) hoặc lọc *Chưa / Đã phân quyền* → **thu hết** (tiêu đề nhóm đã có số lượng để chọn); nhập tìm kiếm → **mở các nhóm có kết quả**; xóa từ khóa → thu lại.
+- Tên CSDL / tên API dài: cắt 1 dòng kèm "…", rê chuột hiện tooltip đầy đủ — dùng component chung `TruncatedText` (tooltip `TOOLTIP_CLS` nền #475569, chữ trắng 12px; chỉ hiện khi chữ thực sự bị cắt), bỏ `title` mặc định của trình duyệt. Chấm cam "Chưa phân quyền" cũng dùng tooltip chung.
+- Tab **Tất cả** cũng có 2 chip lọc *Chưa phân quyền* / *Đã phân quyền* như tab Hạn chế; **API Công khai được tính là Đã phân quyền** (không cần cấp quyền). Ví dụ dữ liệu mẫu: Tất cả → Chưa phân quyền 1.028 / Đã phân quyền 3.592 (= 2.052 Hạn chế đã phân quyền + 1.540 Công khai). Tab Công khai không có chip lọc.
+- Số lượng ở tiêu đề nhóm CSDL: không lọc → **"● N" màu cam** (cùng ký hiệu chip Chưa phân quyền, bỏ khung viền) + **tổng API** màu xám bên phải, rê chuột hiện tooltip chung "N/Tổng API chưa phân quyền"; lọc Chưa phân quyền → **chỉ "● N" màu cam**; lọc Đã phân quyền → **chỉ 1 số xám** — tránh 2 số trùng nhau khi lọc Chưa phân quyền.
+- **Popup Cấp quyền truy cập API** làm lại theo site test: khung *API được chọn cấp quyền* (icon khiên tròn); *Đơn vị / Tổ chức thụ hưởng\** kèm *Chọn tất cả | Bỏ chọn tất cả*, ô *Tìm kiếm nhanh đơn vị...* riêng, danh sách checkbox mỗi dòng có nhãn **Hợp lệ**; *Hiệu lực từ ngày\** / *Hiệu lực đến ngày* (để trống mặc định, kiểm tra đến ngày ≥ từ ngày); nút *Hủy bỏ* / *Cấp quyền truy cập*. **Bỏ** ô Tài khoản (Username) và IP Whitelist. Đơn vị đã có quyền với API (khai báo ở API hoặc đã cấp trong bảng) hiện tích sẵn + khóa để tránh cấp trùng.
+
+**Các file bị ảnh hưởng:**
+- `src/components/pages/provisioning/DataProvisionApiManagementPage.tsx`
+- `src/components/pages/provisioning/modals/ProvisionAccessControlModal.tsx`
+
 ## Sửa nút theo đối chiếu prototype BA (Ngày thực hiện: 16/12/2026) — 287
 
 **Nguồn:** `F:\BTP\doi-chieu-prototype-ba-2026-12-15.md` mục 1 + bảng luật mục 3; ảnh `tailieu/anh/`.

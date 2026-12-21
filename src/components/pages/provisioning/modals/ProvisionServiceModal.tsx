@@ -4,6 +4,7 @@ import { X, Check, FileText, Plug, LayoutTemplate, ShieldCheck, Plus, Trash2, Co
 import {
   Badge, RowIconAction, SearchableSelect, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, FIELD_LABEL, REQUIRED_MARK, SECTION_TITLE, BTN_CANCEL, BTN_OUTLINE_BLUE } from '../../collection/collectionUi';
 import { LifecycleNotice, type LifecycleLog } from '../../../common/LifecycleGuard';
+import { type AccessLimit, loadAccessLimit, validateAccessLimit, AccessLimitSection } from '../accessLimit';
 import { ScopeFieldSection, isScopeFieldsComplete } from '../scope/ScopeFieldSection';
 import { type ScopeField, getServiceScopeMap, scopeFieldsOf, setServiceScopeFields } from '../scope/scopeData';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
@@ -211,6 +212,16 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
     return '';
   });
 
+  // Giới hạn khai thác: khung giờ cho phép + lịch khai thác hằng ngày / tuần / tháng (log 289)
+  const [accessLimit, setAccessLimit] = useState<AccessLimit>(() => loadAccessLimit(service));
+  const [accessLimitError, setAccessLimitError] = useState<string | null>(null);
+  const checkAccessLimit = () => {
+    const err = validateAccessLimit(accessLimit);
+    setAccessLimitError(err);
+    if (err) setActiveTab('protocol');
+    return !err;
+  };
+
   useEffect(() => {
     if (isOpen) {
       setServiceName(service?.name || '');
@@ -224,6 +235,8 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
         if (service?.freq && !isNaN(Number(service.freq))) return String(service.freq);
         return '';
       });
+      setAccessLimit(loadAccessLimit(service));
+      setAccessLimitError(null);
       setContextPath(service?.contextPath || '');
       
       if (service?.consumerUnit) {
@@ -377,6 +390,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!checkAccessLimit()) return;
     if (!scopeFieldsValid()) return;
     const updatedData = {
       ...service,
@@ -384,6 +398,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
       code: serviceCode,
       type: dataType,
       freq: frequency || 'Thời gian thực',
+      accessLimit,
       protocol: protocol === 'soap' ? 'SOAP (XML)' : 'REST API (JSON)',
       method: apiMethod,
       contextPath,
@@ -414,6 +429,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
       code: serviceCode || `DV_DRAFT_${Math.floor(Math.random() * 1000)}`,
       type: dataType || 'Chưa xác định',
       freq: frequency || 'Chưa cấu hình',
+      accessLimit,
       protocol: protocol === 'soap' ? 'SOAP (XML)' : 'REST API (JSON)',
       method: apiMethod,
       contextPath,
@@ -809,6 +825,12 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
                   </div>
 
                 </div>
+              </section>
+
+              <section>
+                <h3 className={SECTION_TITLE}><span className="w-1 h-4 bg-blue-600 rounded-full shrink-0" aria-hidden="true" />Giới hạn khai thác</h3>
+                <AccessLimitSection value={accessLimit} onChange={(v) => { setAccessLimit(v); setAccessLimitError(null); }} />
+                {accessLimitError && <p role="alert" className="mt-3 text-[13px] text-[#DC2626]">{accessLimitError}</p>}
               </section>
             </div>
           )}
@@ -1291,6 +1313,7 @@ export function ProvisionServiceModal({ isOpen, onClose, onSave, onSaveDraft, on
                     type="button"
                     title="Tiếp tục" aria-label="Tiếp tục"
                     onClick={() => {
+                      if (activeTab === 'protocol' && !checkAccessLimit()) return;
                       const currentIndex = tabs.findIndex(t => t.id === activeTab);
                       if (currentIndex < tabs.length - 1) setActiveTab(tabs[currentIndex + 1].id);
                     }}
