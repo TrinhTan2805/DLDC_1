@@ -1,5 +1,21 @@
 # Nhật ký cập nhật hệ thống (Changelog)
 
+## Thiết lập điều phối: Giới hạn khai thác — lịch khai thác (theo lập lịch Thiết lập thu thập) + khung giờ cho phép (Ngày thực hiện: 21/12/2026) — 289
+
+**Yêu cầu (PM):** (1) Thiết lập khung giờ cho phép khai thác, VD 01:00–07:00; (2) một số API chỉ cho khai thác 1 tháng 1 lần. PM chốt: *Tần suất cung cấp* **giữ nguyên theo giây**; giới hạn khai thác = chọn lịch Hằng ngày / Hằng tuần (chọn thứ) / Hằng tháng (chọn ngày) + khung giờ, **tham khảo phần lập lịch ở Thiết lập thu thập**; Hằng tháng **bỏ** lựa chọn "[Đầu tiên…Cuối cùng] [thứ]". Áp dụng chung cho API.
+
+- **Tab "Cấu hình API & Giao thức"** (popup Thêm mới / Chỉnh sửa dịch vụ): ô *Tuần suất cung cấp (giây)* giữ nguyên. Thêm khối **"Giới hạn khai thác"** bên dưới, bố cục nhãn trái – điều khiển phải, có đường phân cách như `DataCollectionConfigSection`:
+  - **Lịch khai thác** — *Lặp lại*: Hằng ngày / Hằng tuần / Hằng tháng; *Lặp lại trong*: số N + "ngày" / "tuần vào" / "tháng vào". Hằng tuần: checkbox Thứ hai … Chủ Nhật. Hằng tháng: "ngày [1–31]" nằm cùng hàng ("1 tháng vào ngày 1"); chọn ngày > 28 hiện gợi ý "Tháng không có ngày D thì khai thác vào ngày cuối tháng".
+  - **Thời gian** — *Khung giờ*: Cả ngày / Theo khung giờ; nhiều khung (+ Thêm khung giờ, xóa khung); ô giờ gõ trực tiếp **HH:mm 24 giờ** kèm icon đồng hồ (như ô "Thực hiện lúc" của Thiết lập thu thập); khung qua nửa đêm hiện "(sang hôm sau)"; giờ máy chủ GMT+7, gọi ngoài lịch / khung giờ bị từ chối và ghi log.
+  - **Tóm lược** — *Mô tả* tự sinh, VD "Mỗi 1 tháng vào ngày 1, trong khung giờ 01:00–07:00"; "Mỗi 2 tuần vào Thứ hai, Thứ 7, trong khung giờ 23:00–01:30 (hôm sau)".
+  - Ô *Lặp lại trong* và ô *ngày* chỉ cho gõ chữ số (chặn chữ, dấu âm, số thập phân); kiểm tra ngay khi nhập: ngày để trống / 0 / > 31 hoặc lặp lại = 0 → viền đỏ + thông báo đỏ dưới hàng ("Ngày khai thác trong tháng phải từ 1 đến 31.").
+  - Kiểm tra khi bấm *Tiếp tục* / *Lưu*: Lặp lại trong là số nguyên > 0; Hằng tuần chọn ≥ 1 thứ; ngày trong tháng 1–31; khung giờ đủ, đúng HH:mm và từ ≠ đến — lỗi hiện đỏ dưới khối. Lưu vào `accessLimit` của dịch vụ.
+- **Phân quyền truy cập** (Quản lý API cung cấp & đối soát): tiêu đề API có giới hạn hiện **Lịch khai thác: … · Khung giờ: …** (đọc từ dịch vụ cùng mã ở Thiết lập điều phối; mẫu SVC-HOTICH-001 = Mỗi 1 tháng vào ngày 1, 01:00–07:00). Bỏ phương án trước (tần suất theo ngày, thời gian phiên, nút Đặt lại lượt khai thác).
+
+**File sửa:** `provisioning/accessLimit.tsx` (mới: kiểu dữ liệu, mô tả, kiểm tra, `AccessLimitSection`), `provisioning/modals/ProvisionServiceModal.tsx`, `provisioning/DataProvisionApiManagementPage.tsx`.
+
+**Kiểm tra:** tsc không lỗi; trình duyệt: Hằng tháng ngày 31 → hiện gợi ý cuối tháng; Hằng tuần chưa chọn thứ → báo lỗi; chọn Thứ hai + Thứ 7, mỗi 2 tuần, khung 23:00–01:30 → "(sang hôm sau)" và mô tả đúng; giờ 25:99 → báo lỗi HH:mm; Lặp lại trong = 0 → báo lỗi; Phân quyền SVC-HOTICH-001 hiện "Lịch khai thác: Mỗi 1 tháng vào ngày 1 · Khung giờ: 01:00–07:00".
+
 ## Phân quyền truy cập: danh sách API dạng tab dọc, lọc chưa phân quyền, nhóm theo CSDL (Ngày thực hiện: 14–21/12/2026) — 288
 
 **Nội dung (PM yêu cầu, sau khi khảo sát site test `cung-cap-du-lieu/doi-soat`):**

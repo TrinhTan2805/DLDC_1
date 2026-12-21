@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { DELETED_SERVICE_CODES_KEY } from './DataProvisionServiceSetupPage';
+import { DELETED_SERVICE_CODES_KEY, loadProvisionServices } from './DataProvisionServiceSetupPage';
+import { type AccessLimit, DEFAULT_ACCESS_LIMIT, loadAccessLimit, hasAccessLimit, describeCycle, describeWindows } from './accessLimit';
 import {
   Server, GitCompare, Shield, History, Search, Filter, Plus,
   Trash2, Edit, Key, Clock, Calendar, CheckCircle2, XCircle, AlertTriangle, FileJson, Power, FileText, Users, KeyRound, RefreshCw, Lock, Unlock, Copy,
@@ -105,6 +106,10 @@ const API_ACCESS_META: Record<string, { accessLevel: AccessLevel; csdl: string }
   'SVC-BPBD-003': { accessLevel: 'Hạn chế', csdl: 'CSDL Biện pháp bảo đảm' },
 };
 const OTHER_CSDL = 'Khác / Chưa xác định CSDL';
+// Giới hạn khai thác mẫu (log 289) — dùng khi dịch vụ ở Thiết lập điều phối chưa lưu cấu hình giới hạn
+const DEMO_ACCESS_LIMITS: Record<string, AccessLimit> = {
+  'SVC-HOTICH-001': { ...DEFAULT_ACCESS_LIMIT, mode: 'window', windows: [{ from: '01:00', to: '07:00' }], cycle: 'monthly', interval: '1', monthDate: '1' },
+};
 // Số API hiển thị mỗi lô trong 1 nhóm CSDL (danh sách có thể tới hàng nghìn API)
 const GROUP_PAGE_SIZE = 20;
 const accessLevelOf = (api: any): AccessLevel => api?.accessLevel || API_ACCESS_META[api?.code]?.accessLevel || 'Hạn chế';
@@ -652,6 +657,15 @@ export function DataProvisionApiManagementPage() {
     return Math.max(groupLimits[csdl] ?? GROUP_PAGE_SIZE, selIdx + 1);
   };
   const selectedIsPublic = accessLevelOf(selectedApiObj) === 'Công khai';
+  // Giới hạn khai thác của API đang chọn: lấy từ dịch vụ ở Thiết lập điều phối (theo mã), nếu chưa có dùng mẫu
+  const selectedAccessLimit: AccessLimit | null = (() => {
+    const code = selectedApiObj?.code;
+    if (!code) return null;
+    const svc = loadProvisionServices().find((s: any) => s.code === code);
+    if (svc?.accessLimit) return loadAccessLimit(svc);
+    return DEMO_ACCESS_LIMITS[code] || null;
+  })();
+  const selectedHasLimit = hasAccessLimit(selectedAccessLimit);
   const selectedScopeFields = scopeFieldsOf(scopeFieldMap, selectedApiObj?.code, selectedApiForAccess);
   const renderAppliedScope = (perm: any) => {
     if (selectedScopeFields.length === 0) return <Badge label="Không lọc" variant="slate" />;
@@ -1235,6 +1249,14 @@ export function DataProvisionApiManagementPage() {
                         {selectedApiObj && <Badge label={accessLevelOf(selectedApiObj)} variant={selectedIsPublic ? 'green' : 'orange'} />}
                       </div>
                       {selectedApiObj && <span className="text-[12px] text-[#64748B] mt-0.5 block truncate">{selectedApiObj.code} · {csdlOf(selectedApiObj)}</span>}
+                      {/* Giới hạn khai thác (cấu hình ở Thiết lập điều phối — log 289) */}
+                      {selectedHasLimit && selectedAccessLimit && (
+                        <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#475569]">
+                          <Clock className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />
+                          <span>Lịch khai thác: <b className="font-medium text-[#020817]">{describeCycle(selectedAccessLimit)}</b></span>
+                          <span>Khung giờ: <b className="font-medium text-[#020817]">{describeWindows(selectedAccessLimit)}</b></span>
+                        </span>
+                      )}
                     </div>
                     {!selectedIsPublic && (
                       <button
