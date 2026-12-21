@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Info, AlertTriangle, X } from 'lucide-react';
 import { Portal } from './Portal';
 import { ConfirmModal } from './ConfirmModal';
-import { INPUT_CLS, LABEL_CLS, REQUIRED_MARK, BTN_OUTLINE, BTN_PRIMARY, BTN_DESTRUCTIVE, BTN_GHOST_ICON } from '../pages/collection/collectionUi';
+import { INPUT_CLS, LABEL_CLS, REQUIRED_MARK, BTN_OUTLINE, BTN_PRIMARY, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_CANCEL, confirmBtnClass } from '../pages/collection/collectionUi';
 
 // Quy tắc xóa / ngừng / thu hồi dùng chung (log 285):
 // - Xóa: chỉ khi bản ghi CHƯA được sử dụng; đang được dùng → popup "Không thể xóa" liệt kê nơi đang dùng.
@@ -140,8 +140,8 @@ export function ReasonConfirmModal({ isOpen, onClose, onConfirm, title, subtitle
             </div>
           </div>
           <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-            <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy</button>
-            <button type="button" onClick={submit} className={type === 'warning' ? BTN_DESTRUCTIVE : BTN_PRIMARY}>{confirmText}</button>
+            <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy</button>
+            <button type="button" onClick={submit} className={confirmBtnClass(confirmText)}>{confirmText}</button>
           </div>
         </div>
       </div>

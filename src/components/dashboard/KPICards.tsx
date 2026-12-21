@@ -253,7 +253,7 @@ export function KPICards({ timeRange = '30days', sourceUnit = 'all' }: KPICardsP
               <button
                 title="Đóng"
                 onClick={() => setSelectedKPI(null)}
-                className="text-slate-400 hover:text-slate-600 transition-colors"
+                className="transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -357,7 +357,7 @@ export function KPICards({ timeRange = '30days', sourceUnit = 'all' }: KPICardsP
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200 bg-slate-50">
               <button
                 onClick={() => setSelectedKPI(null)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

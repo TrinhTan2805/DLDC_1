@@ -206,7 +206,7 @@ export function InternalDataPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 text-base shadow-sm font-medium">
+          <button className="px-4 py-2 bg-[#155DFC] text-white rounded-lg hover:bg-[#1447E6] transition-colors flex items-center gap-2 text-base shadow-sm font-medium">
             <Plus className="w-4 h-4" />
             Thêm mới
           </button>
@@ -217,7 +217,7 @@ export function InternalDataPage() {
       <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm flex flex-col flex-1 min-h-0">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
           <h3 className="text-base text-slate-900 font-bold uppercase tracking-tight">Danh sách nguồn dữ liệu ({filteredSources.length})</h3>
-          <button className="p-2 text-slate-400 hover:text-green-600 transition-colors" title="Làm mới">
+          <button className="p-2 rounded-lg text-[#475569] hover:text-[#155DFC] hover:bg-[#F1F5F9] transition-colors" title="Làm mới">
             <RefreshCw className="w-4 h-4" />
           </button>
         </div>
@@ -259,12 +259,12 @@ export function InternalDataPage() {
                               setSelectedSource(source);
                               setIsDocModalOpen(true);
                             }}
-                            className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all" 
+                            className="w-8 h-8 inline-flex items-center justify-center text-[#155DFC] hover:bg-[#EFF6FF] rounded-lg transition-colors" 
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4 h-4" />
                           </button>
-                          <button className="p-1.5 text-slate-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all" title="Đồng bộ ngay">
+                          <button className="w-8 h-8 inline-flex items-center justify-center text-[#059669] hover:bg-[#ECFDF5] rounded-lg transition-colors" title="Đồng bộ ngay">
                             <Download className="w-4 h-4" />
                           </button>
                         </div>

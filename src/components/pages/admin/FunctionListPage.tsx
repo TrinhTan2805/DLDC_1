@@ -163,7 +163,7 @@ export function FunctionListPage() {
               {filterUserGroup && (
                 <button
                   onClick={() => setFilterUserGroup('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -177,7 +177,7 @@ export function FunctionListPage() {
             <button
               onClick={handleSync}
               disabled={isSyncing}
-              className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none "
+              className="w-full px-4 py-2 rounded-lg disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none text-[#475569] hover:bg-[#F1F5F9]"
             >
               <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
               {isSyncing ? 'Đang đồng bộ...' : 'Đồng bộ chức năng'}

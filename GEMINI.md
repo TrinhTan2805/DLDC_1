@@ -77,11 +77,10 @@ F:\BTP\DLDC_1\tailieu\docs\compomennt.md
 |---|---|
 | **Font chữ** | Inter, system-ui, sans-serif |
 | **Cỡ chữ** | Nội dung: 13px · Label form: 13px · Menu: 12px · H1 (tiêu đề trang): 20px/700 `#2A0F0F` · Tiêu đề modal: 16px · H2: 14px |
-| **Màu chính** | Primary: `#2563eb` · Destructive: `#dc2626` · Border: `#e2e8f0` |
+| **Màu chính** | Primary: `#155DFC` · Destructive: `#DC2626` · Border: `#E2E8F0` |
 | **Bo góc** | Nút/Input: `rounded-lg` (8px) · Card: `rounded-lg` (8px) · Modal: `rounded-2xl` |
-| **Button Primary** | `bg-blue-600 text-white hover:bg-blue-700 px-4 py-2 rounded-lg font-medium text-[13px]` |
-| **Button Secondary** | `bg-white text-[#020817] border border-[#e2e8f0] hover:bg-slate-50 rounded-[6px]` |
-| **Button Destructive** | `bg-red-600 text-white hover:bg-red-700 rounded-lg` |
+| **Màu nút** | **Theo nhãn nút** (compomennt.md mục 5.1.1, artifact chốt 15/12/2026) — mỗi nhãn một màu: Lưu/Xác nhận/Thêm mới `BTN_PRIMARY` · Hủy/Hủy bỏ `BTN_CANCEL` (#6C757D) · Xóa/Từ chối/Khóa `BTN_DESTRUCTIVE` · Phê duyệt/Kích hoạt/Tìm kiếm `BTN_SUCCESS` (#10B981) · Đóng/Kết xuất/Chỉnh sửa `BTN_OUTLINE` · Lưu nháp/Thêm trường/Kiểm tra `BTN_OUTLINE_BLUE` · + Điều kiện `BTN_LINK` |
+| **Nút icon** | 32×32, icon 16px, màu theo 8 nhóm hành động (compomennt.md mục 5.3.2) — dùng `RowIconAction` / `rowIconCls(nhãn)`; nút X `#64748B` |
 | **Input** | `border border-slate-200 rounded-lg px-3 py-2 text-[13px] focus:ring-2 focus:ring-blue-500` |
 | **Modal header** | `px-6 py-4 border-b border-slate-200 flex items-center justify-between` |
 | **Modal footer** | `px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end gap-3` |

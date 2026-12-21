@@ -215,7 +215,7 @@ export function DataProcessingStatus() {
     <div className="space-y-6">
       {/* Action Buttons */}
       <div className="flex items-center justify-end">
-        <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
           <RefreshCw className="w-4 h-4" />
           Làm mới
         </button>
@@ -300,11 +300,11 @@ export function DataProcessingStatus() {
             className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           />
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
           <Filter className="w-4 h-4 text-slate-600" />
           Lọc
         </button>
-        <button className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
           <Download className="w-4 h-4 text-slate-600" />
           Xuất báo cáo
         </button>
@@ -413,7 +413,7 @@ export function DataProcessingStatus() {
                     <td className="px-4 py-3">
                       <button
                         onClick={() => setSelectedRecord(record)}
-                        className="p-2 hover:bg-blue-50 rounded-lg transition-colors group"
+                        className="p-2 rounded-lg transition-colors group text-[#155DFC] hover:bg-[#EFF6FF]"
                       >
                         <Eye className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
                       </button>
@@ -457,7 +457,7 @@ export function DataProcessingStatus() {
               </div>
               <button
                 onClick={() => setSelectedRecord(null)}
-                className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+                className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-5 h-5 text-slate-600" />
               </button>
@@ -571,7 +571,7 @@ export function DataProcessingStatus() {
                           {selectedRecord.errorRecords.toLocaleString()} bản ghi gặp lỗi trong quá trình xử lý
                         </p>
                       </div>
-                      <button className="px-3 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors text-sm">
+                      <button className="px-3 py-2 rounded-lg transition-colors text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                         Xem chi tiết
                       </button>
                     </div>
@@ -590,7 +590,7 @@ export function DataProcessingStatus() {
             <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
               <div className="flex gap-3">
                 {selectedRecord.status === 'error' && (
-                  <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                  <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                     <Play className="w-4 h-4" />
                     Chạy lại
                   </button>
@@ -598,7 +598,7 @@ export function DataProcessingStatus() {
               </div>
               <button
                 onClick={() => setSelectedRecord(null)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

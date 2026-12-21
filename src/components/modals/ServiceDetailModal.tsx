@@ -31,7 +31,7 @@ export function ServiceDetailModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -206,7 +206,7 @@ export function ServiceDetailModal({
                     if (onApprove) onApprove(service.id);
                     onClose();
                   }}
-                  className="px-6 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#10B981] text-white hover:bg-[#059669]"
                 >
                   <CheckCircle className="w-4 h-4" />
                   Phê duyệt
@@ -216,7 +216,7 @@ export function ServiceDetailModal({
                     if (onReject) onReject(service.id);
                     onClose();
                   }}
-                  className="px-6 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                 >
                   <XCircle className="w-4 h-4" />
                   Từ chối
@@ -230,7 +230,7 @@ export function ServiceDetailModal({
                     if (onPublish) onPublish(service.id);
                     onClose();
                   }}
-                  className="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="px-6 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   Công khai dịch vụ
                 </button>
@@ -247,7 +247,7 @@ export function ServiceDetailModal({
             )}
             <button
               onClick={onClose}
-              className="px-6 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-6 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               Đóng
             </button>

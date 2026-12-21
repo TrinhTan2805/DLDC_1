@@ -626,7 +626,7 @@ export function CategoryManagementPage() {
             </div>
             <button
               onClick={() => setShowAddModal(true)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Plus className="w-5 h-5" />
               Tạo danh mục mới
@@ -675,7 +675,7 @@ export function CategoryManagementPage() {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => setViewingCategory(category)}
-                            className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4 h-4" />
@@ -684,21 +684,21 @@ export function CategoryManagementPage() {
                             <>
                               <button
                                 onClick={() => handleEdit(category)}
-                                className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                                 title="Sửa"
                               >
                                 <SquarePen className="w-4 h-4" />
                               </button>
                               <button
                                 onClick={() => handleDelete(category.id)}
-                                className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                                 title="Xóa"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
                               <button
                                 onClick={() => handleSendApproval(category.id)}
-                                className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                                 title="Gửi phê duyệt"
                               >
                                 <Send className="w-4 h-4" />
@@ -777,21 +777,21 @@ export function CategoryManagementPage() {
                 <div className="flex items-center gap-3 pt-4 border-t border-slate-200">
                   <button
                     onClick={() => handleApprove(category.id)}
-                    className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]"
                   >
                     <CheckCircle className="w-4 h-4" />
                     Phê duyệt
                   </button>
                   <button
                     onClick={() => handleReject(category.id)}
-                    className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                   >
                     <XCircle className="w-4 h-4" />
                     Từ chối
                   </button>
                   <button
                     onClick={() => setViewingCategory(category)}
-                    className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     <Eye className="w-4 h-4" />
                     Xem chi tiết
@@ -926,7 +926,7 @@ export function CategoryManagementPage() {
                       </button>
                       <button
                         onClick={() => setViewingCategory(category)}
-                        className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                       >
                         <Eye className="w-4 h-4" />
                         Xem chi tiết
@@ -936,14 +936,14 @@ export function CategoryManagementPage() {
                     <>
                       <button
                         onClick={() => handleViewCategoryData(category)}
-                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                       >
                         <Database className="w-4 h-4" />
                         Xem dữ liệu
                       </button>
                       <button
                         onClick={() => setViewingCategory(category)}
-                        className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                       >
                         <Eye className="w-4 h-4" />
                         Xem chi tiết
@@ -1044,7 +1044,7 @@ export function CategoryManagementPage() {
             </div>
             <button
               onClick={handleExportReport}
-              className="flex items-center gap-2 px-4 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               <Download className="w-5 h-5" />
               Xuất báo cáo
@@ -1091,14 +1091,14 @@ export function CategoryManagementPage() {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => handleViewCategoryData(category)}
-                            className="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem danh mục"
                           >
                             <Database className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => setViewingCategory(category)}
-                            className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4 h-4" />
@@ -1106,7 +1106,7 @@ export function CategoryManagementPage() {
                           {category.status === 'draft' && (
                             <button
                               onClick={() => handleSendApproval(category.id)}
-                              className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                               title="Gửi phê duyệt"
                             >
                               <Send className="w-4 h-4" />
@@ -1115,7 +1115,7 @@ export function CategoryManagementPage() {
                           {category.status === 'pending' && (
                             <button
                               onClick={() => handleApprove(category.id)}
-                              className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                               title="Phê duyệt"
                             >
                               <CheckCircle className="w-4 h-4" />
@@ -1245,7 +1245,7 @@ export function CategoryManagementPage() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -1333,7 +1333,7 @@ export function CategoryManagementPage() {
                 <button
                   type="button"
                   onClick={() => setViewingCategory(null)}
-                  className="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   Đóng
                 </button>
@@ -1351,7 +1351,7 @@ export function CategoryManagementPage() {
               <h3 className="text-slate-700">Tìm kiếm nâng cao cao Biên báo</h3>
               <button title="Hành động" aria-label="Hành động"
                 onClick={resetAdvancedSearch}
-                className="text-slate-400 hover:text-slate-600 transition-colors"
+                className="transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -1472,21 +1472,21 @@ export function CategoryManagementPage() {
               <button
                 type="button"
                 onClick={handleAdvancedSearch}
-                className="px-6 py-2 bg-white border border-slate-300 text-slate-700 rounded hover:bg-slate-50 transition-colors text-sm"
+                className="px-6 py-2 rounded transition-colors text-sm bg-[#10B981] text-white hover:bg-[#059669]"
               >
                 Tìm kiếm
               </button>
               <button
                 type="button"
                 onClick={resetAdvancedSearch}
-                className="px-6 py-2 bg-white border border-slate-300 text-slate-700 rounded hover:bg-slate-50 transition-colors text-sm"
+                className="px-6 py-2 rounded transition-colors text-sm bg-[#DC2626] text-white hover:bg-[#B91C1C]"
               >
                 Xóa điều kiện
               </button>
               <button
                 type="button"
                 onClick={() => setShowAdvancedSearch(false)}
-                className="px-6 py-2 bg-white border border-slate-300 text-slate-700 rounded hover:bg-slate-50 transition-colors text-sm"
+                className="px-6 py-2 rounded transition-colors text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
@@ -1585,14 +1585,14 @@ export function CategoryManagementPage() {
                 <button
                   type="button"
                   onClick={handleConfirmSendApproval}
-                  className="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   Gửi yêu cầu phê duyệt
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowApprovalModal(false)}
-                  className="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -1728,14 +1728,14 @@ export function CategoryManagementPage() {
                 <button
                   type="button"
                   onClick={handleConfirmPublish}
-                  className="flex-1 px-4 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   Xác nhận công bố
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowPublishModal(false)}
-                  className="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -1762,7 +1762,7 @@ export function CategoryManagementPage() {
                 </div>
                 <button
                   onClick={() => setShowCategoryDataModal(false)}
-                  className="text-slate-400 hover:text-slate-600 transition-colors"
+                  className="transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                 >
                   <XCircle className="w-6 h-6" />
                 </button>
@@ -1774,7 +1774,7 @@ export function CategoryManagementPage() {
                 <div className="text-sm text-slate-600">
                   Tổng số: <span className="text-slate-900">{getCategoryData(selectedCategoryData.code).length}</span> bản ghi
                 </div>
-                <button className="flex items-center gap-2 px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors text-sm">
+                <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Download className="w-4 h-4" />
                   Xuất dữ liệu
                 </button>
@@ -1814,7 +1814,7 @@ export function CategoryManagementPage() {
               <div className="mt-6 flex justify-end">
                 <button
                   onClick={() => setShowCategoryDataModal(false)}
-                  className="px-6 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="px-6 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   Đóng
                 </button>

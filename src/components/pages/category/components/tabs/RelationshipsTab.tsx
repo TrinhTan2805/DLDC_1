@@ -7,7 +7,7 @@ import { ConfirmModal } from '../../../../common/ConfirmModal';
 import { BaseModal } from '../../../../common/BaseModal';
 import { approvers } from '../../categoryConstants';
 import { ApprovalRequestModal } from '../modals/ApprovalRequestModal';
-import { Badge, TruncatedText, RowIconAction, BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch } from '../../../collection/collectionUi';
+import { Badge, TruncatedText, RowIconAction, BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch, BTN_CANCEL } from '../../../collection/collectionUi';
 
 interface RelationshipsTabProps {
   entities: MasterDataEntity[];
@@ -533,7 +533,7 @@ export function RelationshipsTab({
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy bỏ
             </button>

@@ -595,11 +595,11 @@ export function DataCoordinationPage() {
                   <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
                     {service.status === 'pending' && (
                       <>
-                        <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2">
+                        <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#10B981] text-white hover:bg-[#059669]">
                           <Check className="w-4 h-4" />
                           Phê duyệt
                         </button>
-                        <button className="px-4 py-2 border border-red-300 text-red-700 rounded-lg hover:bg-red-50 transition-colors flex items-center gap-2">
+                        <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]">
                           <X className="w-4 h-4" />
                           Từ chối
                         </button>
@@ -617,7 +617,7 @@ export function DataCoordinationPage() {
                         setSelectedServiceForEdit(service);
                         setShowEditServiceModal(true);
                       }}
-                      className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                     >
                       <Edit className="w-4 h-4" />
                       Sửa
@@ -761,7 +761,7 @@ export function DataCoordinationPage() {
                               setSelectedServiceForConfig(service);
                               setShowConfigModal(true);
                             }}
-                            className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#475569] hover:bg-[#F1F5F9]"
                           >
                             <Settings className="w-4 h-4" />
                           </button>
@@ -782,7 +782,7 @@ export function DataCoordinationPage() {
           <div className="flex items-center justify-between">
             <button
               onClick={() => setShowRequestModal(true)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Plus className="w-5 h-5" />
               Tạo yêu cầu mới
@@ -906,7 +906,7 @@ export function DataCoordinationPage() {
                         <PlayCircle className="w-4 h-4" />
                         Bắt ầu xử lý
                       </button>
-                      <button className="px-4 py-2 border border-red-300 text-red-700 rounded-lg hover:bg-red-50 transition-colors flex items-center gap-2">
+                      <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]">
                         <X className="w-4 h-4" />
                         Từ chối
                       </button>
@@ -1105,7 +1105,7 @@ export function DataCoordinationPage() {
                             {log.status >= 400 && log.errorDetail && (
                               <button
                                 onClick={() => setExpandedErrorLog(expandedErrorLog === idx ? null : idx)}
-                                className="text-slate-400 hover:text-slate-600 transition-colors"
+                                className="transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                                 title="Xem chi tiết lỗi"
                               >
                                 {expandedErrorLog === idx ? (
@@ -1227,7 +1227,7 @@ export function DataCoordinationPage() {
                                   onClick={() => {
                                     navigator.clipboard.writeText(service.code);
                                   }}
-                                  className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                                  className="p-1.5 rounded transition-colors text-[#0891B2] hover:bg-[#ECFEFF]"
                                   title="Copy mã dịch vụ"
                                 >
                                   <Copy className="w-4 h-4" />
@@ -1237,7 +1237,7 @@ export function DataCoordinationPage() {
                                     setSelectedServiceForDoc(service);
                                     setShowAPIDocModal(true);
                                   }}
-                                  className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                                  className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                                   title="Xem tài liệu API"
                                 >
                                   <ExternalLink className="w-4 h-4" />

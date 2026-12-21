@@ -46,7 +46,7 @@ export function ParentChildSearchFilter({
         {onRefresh && (
           <button 
             onClick={onRefresh}
-            className="p-2 border border-[#e2e8f0] bg-white rounded-lg text-slate-700 hover:bg-slate-50 transition-all shadow-sm flex items-center justify-center" 
+            className="p-2 rounded-lg transition-all shadow-sm flex items-center justify-center text-[#475569] hover:bg-[#F1F5F9] border border-[#CBD5E1]" 
             title="Tải lại"
           >
             <RefreshCw className="w-5 h-5" />
@@ -56,7 +56,7 @@ export function ParentChildSearchFilter({
         {!isInline && (
           <button 
             onClick={onExport}
-            className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors flex items-center gap-2 text-[13px] shadow-sm font-medium"
+            className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-[13px] shadow-sm font-medium bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             <Download className="w-5 h-5" />
             Kết xuất
@@ -155,7 +155,7 @@ export function ParentChildSearchFilter({
                 <button 
                   type="button"
                   onClick={() => setFilterConditions(filterConditions.filter(c => c.id !== condition.id))}
-                  className="p-2 text-slate-400 hover:text-red-500 transition-colors"
+                  className="p-2 transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -172,7 +172,7 @@ export function ParentChildSearchFilter({
             <div className="mt-6 pt-4 border-t border-slate-200 flex items-center gap-3 relative z-10">
               <button 
                 type="button"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium text-[13px] hover:bg-blue-700 flex items-center gap-2 shadow-sm transition-all"
+                className="px-4 py-2 rounded-lg font-medium text-[13px] flex items-center gap-2 shadow-sm transition-all bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <CheckCircle className="w-4 h-4" />
                 Áp dụng bộ lọc
@@ -180,7 +180,7 @@ export function ParentChildSearchFilter({
               <button 
                 type="button"
                 onClick={() => setFilterConditions([])} 
-                className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg font-medium text-[13px] hover:bg-slate-50 transition-all shadow-sm"
+                className="px-4 py-2 rounded-lg font-medium text-[13px] transition-all shadow-sm bg-[#DC2626] text-white hover:bg-[#B91C1C]"
               >
                 Xóa tất cả
               </button>

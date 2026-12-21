@@ -40,7 +40,7 @@ export function AddDataCollectionModal({ isOpen, onClose, onSave }: AddDataColle
       <button
         type="button"
         onClick={onClose}
-        className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium text-base flex items-center gap-2"
+        className="px-4 py-2 rounded-lg transition-colors font-medium text-base flex items-center gap-2 bg-[#6C757D] text-white hover:bg-[#5A6268]"
       >
         <X className="w-4 h-4" />
         Hủy bỏ

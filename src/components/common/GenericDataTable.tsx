@@ -130,7 +130,7 @@ export function GenericDataTable({
             {/* Advanced Search */}
             <button
               onClick={() => setShowAdvancedSearch(true)}
-              className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 transition-all font-medium text-sm shadow-sm"
+              className="flex items-center gap-2 px-4 py-2.5 bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-all font-medium text-sm shadow-sm"
             >
               <Filter className="w-4 h-4" />
               Lọc nâng cao
@@ -151,7 +151,7 @@ export function GenericDataTable({
           {/* Export */}
           <button
             onClick={handleExport}
-            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-all font-medium text-sm shadow-md active:scale-95"
+            className="flex items-center gap-2 px-4 py-2.5 bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-all font-medium text-sm active:scale-95"
           >
             <Download className="w-4 h-4" />
             Kết xuất

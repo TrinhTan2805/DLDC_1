@@ -27,7 +27,7 @@ export function PacketDesignModal({ isOpen, onClose, service }: PacketDesignModa
             <h3 className="text-lg font-semibold text-slate-800">Thiết kế cấu trúc gói tin</h3>
             <p className="text-sm text-slate-500 mt-1">{service.name}</p>
           </div>
-          <button title="Đóng" aria-label="Đóng" onClick={onClose} className="text-slate-400 hover:text-slate-600">
+          <button title="Đóng" aria-label="Đóng" onClick={onClose} className="text-[#64748B] hover:bg-[#F1F5F9]">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -91,7 +91,7 @@ export function PacketDesignModal({ isOpen, onClose, service }: PacketDesignModa
                       </td>
                       <td className="px-4 py-3"><input placeholder="..." title="Nhập liệu" aria-label="Trường nhập liệu" type="text" className="w-full px-2 py-1 border border-slate-200 rounded" defaultValue={field.description} /></td>
                       <td className="px-4 py-3 text-center">
-                        <button title="Nút bấm" aria-label="Nút bấm" className="text-slate-400 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
+                        <button title="Nút bấm" aria-label="Nút bấm" className="text-[#DC2626] hover:bg-[#FEF2F2]"><Trash2 className="w-4 h-4" /></button>
                       </td>
                     </tr>
                   ))}
@@ -126,13 +126,13 @@ export function PacketDesignModal({ isOpen, onClose, service }: PacketDesignModa
         <div className="px-6 py-4 border-t border-slate-200 flex justify-end space-x-3 bg-white">
           <button title="Hủy bỏ" aria-label="Hủy bỏ" 
             onClick={onClose}
-            className="px-4 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
+            className="px-4 py-2 rounded-lg font-medium bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy bỏ
           </button>
           <button title="Lưu cấu hình" aria-label="Lưu cấu hình" 
             onClick={onClose}
-            className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg flex items-center font-medium"
+            className="px-4 py-2 rounded-lg flex items-center font-medium bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Save className="w-4 h-4 mr-2" />
             Lưu cấu hình

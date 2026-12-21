@@ -81,7 +81,7 @@ export function ChangeBackgroundModal({ isOpen, onClose }: ChangeBackgroundModal
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5" />
           </button>
@@ -188,13 +188,13 @@ export function ChangeBackgroundModal({ isOpen, onClose }: ChangeBackgroundModal
           <div className="flex gap-3">
             <button
               onClick={handleSave}
-              className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="flex-1 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               Áp dụng thay đổi
             </button>
             <button
               onClick={onClose}
-              className="flex-1 px-4 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+              className="flex-1 px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
             >
               Hủy
             </button>

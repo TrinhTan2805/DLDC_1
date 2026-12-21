@@ -104,7 +104,7 @@ export function DataClassificationModal({ config, onClose }: DataClassificationM
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-600" />
           </button>
@@ -195,7 +195,7 @@ export function DataClassificationModal({ config, onClose }: DataClassificationM
                 {!isEditMode && (
                   <button
                     onClick={() => setIsEditMode(true)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-purple-700 bg-purple-50 border border-purple-200 rounded hover:bg-purple-100 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     <SquarePen className="w-3.5 h-3.5" />
                     Chỉnh sửa
@@ -274,13 +274,13 @@ export function DataClassificationModal({ config, onClose }: DataClassificationM
             <>
               <button
                 onClick={() => setIsEditMode(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={handleSaveChanges}
-                className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Save className="w-4 h-4" />
                 Lưu thay đổi
@@ -290,13 +290,13 @@ export function DataClassificationModal({ config, onClose }: DataClassificationM
             <>
               <button
                 onClick={onClose}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
               <button
                 onClick={onClose}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Xuất báo cáo
               </button>

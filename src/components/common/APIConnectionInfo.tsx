@@ -158,28 +158,28 @@ export function APIConnectionInfo({
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => onTest?.(connection.id)}
-                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-[#475569] hover:bg-[#F1F5F9] hover:text-[#155DFC] rounded-lg transition-colors"
                         title="Test kết nối"
                       >
                         <RefreshCw className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleView(connection)}
-                        className="p-2 text-slate-600 hover:bg-slate-50 rounded-lg transition-colors"
+                        className="w-8 h-8 inline-flex items-center justify-center text-[#155DFC] hover:bg-[#EFF6FF] rounded-lg transition-colors"
                         title="Xem chi tiết"
                       >
                         <Eye className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleEdit(connection)}
-                        className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                        className="w-8 h-8 inline-flex items-center justify-center text-[#D97706] hover:bg-[#FFFBEB] rounded-lg transition-colors"
                         title="Sửa"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDelete(connection.id)}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        className="p-2 text-[#DC2626] hover:bg-[#F1F5F9] rounded-lg transition-colors"
                         title="Xóa"
                       >
                         <Trash2 className="w-4 h-4" />

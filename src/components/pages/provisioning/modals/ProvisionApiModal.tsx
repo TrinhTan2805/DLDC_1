@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, User, Building2, Phone, Mail, Link, FileText, Eye, Download, Upload } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge, BTN_GHOST_ICON, BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, SECTION_TITLE } from '../../collection/collectionUi';
+import { Badge, BTN_GHOST_ICON, BTN_OUTLINE, BTN_PRIMARY, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, SECTION_TITLE, BTN_CANCEL } from '../../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
 
@@ -498,7 +498,7 @@ export function ProvisionApiModal({ isOpen, onClose, apiData, onSave, mode = 'ed
             </button>
           ) : (
             <>
-              <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+              <button type="button" onClick={onClose} className={BTN_CANCEL}>
                 Hủy bỏ
               </button>
               <button type="button" onClick={handleSubmit} className={BTN_PRIMARY}>

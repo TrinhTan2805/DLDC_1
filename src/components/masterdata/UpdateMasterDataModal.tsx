@@ -179,7 +179,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -272,7 +272,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
               <div className="flex items-center justify-between">
                 <h3 className="text-slate-900">Danh sách bản ghi dữ liệu chủ</h3>
                 <div className="flex gap-2">
-                  <button className="px-3 py-2 text-sm border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2">
+                  <button className="px-3 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                     <RefreshCw className="w-4 h-4" />
                     Làm mới
                   </button>
@@ -340,7 +340,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                           <div className="flex items-center justify-end gap-2">
                             <button
                               onClick={() => setViewingRecord(record)}
-                              className="p-1.5 text-slate-600 hover:bg-slate-100 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem chi tiết"
                             >
                               <Eye className="w-4 h-4" />
@@ -348,7 +348,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                             {record.changes && record.changes.length > 0 && (
                               <button
                                 onClick={() => setShowChangeDetail(record)}
-                                className="p-1.5 text-purple-600 hover:bg-purple-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                                 title="Xem lịch sử thay đổi"
                               >
                                 <HistoryIcon className="w-4 h-4" />
@@ -357,7 +357,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                             {record.status === 'updated' && (
                               <button
                                 onClick={() => handleSelectRecord(record.id)}
-                                className="p-1.5 text-green-600 hover:bg-green-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]"
                                 title="Phê duyệt"
                               >
                                 <CheckCircle className="w-4 h-4" />
@@ -366,7 +366,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                             {record.status === 'approved' && (
                               <button
                                 onClick={() => handleRevokeApproval(record.id)}
-                                className="p-1.5 text-orange-600 hover:bg-orange-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                                 title="Hủy phê duyệt"
                               >
                                 <XCircle className="w-4 h-4" />
@@ -420,7 +420,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                       </button>
                       <button
                         onClick={() => setShowChangeDetail(record)}
-                        className="px-3 py-2 text-sm border border-purple-300 text-purple-700 rounded-lg hover:bg-purple-50 transition-colors"
+                        className="px-3 py-2 text-sm rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                       >
                         Xem chi tiết
                       </button>
@@ -487,14 +487,14 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                               handleSelectRecord(record.id);
                               setCurrentStep('approval');
                             }}
-                            className="px-3 py-2 text-sm bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                            className="px-3 py-2 text-sm rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                           >
                             <Send className="w-4 h-4" />
                             Gửi phê duyệt
                           </button>
                           <button
                             onClick={() => handleRejectRecord(record.id)}
-                            className="px-3 py-2 text-sm border border-red-300 text-red-700 rounded-lg hover:bg-red-50 transition-colors"
+                            className="px-3 py-2 text-sm rounded-lg transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                           >
                             Từ chối
                           </button>
@@ -515,7 +515,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                 {selectedRecords.length > 0 && (
                   <button
                     onClick={handleApproveRecords}
-                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2"
+                    className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#10B981] text-white hover:bg-[#059669]"
                   >
                     <CheckCircle className="w-5 h-5" />
                     Phê duyệt {selectedRecords.length} bản ghi
@@ -553,7 +553,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
                         <div className="flex gap-2">
                           <button
                             onClick={() => setShowChangeDetail(record)}
-                            className="px-3 py-1.5 text-xs border border-slate-300 text-slate-700 rounded hover:bg-slate-50 transition-colors"
+                            className="px-3 py-1.5 text-xs rounded transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                           >
                             Xem chi tiết thay đổi
                           </button>
@@ -576,7 +576,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
           </div>
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors"
+            className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             Đóng
           </button>
@@ -613,7 +613,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
             <div className="border-t border-slate-200 px-6 py-4 flex justify-end">
               <button
                 onClick={() => setViewingRecord(null)}
-                className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
@@ -661,7 +661,7 @@ export function UpdateMasterDataModal({ onClose, entityName, entityId }: UpdateM
             <div className="border-t border-slate-200 px-6 py-4 flex justify-end">
               <button
                 onClick={() => setShowChangeDetail(null)}
-                className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

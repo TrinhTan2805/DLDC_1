@@ -10,7 +10,7 @@ import { ConfirmModal } from '../../common/ConfirmModal';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import {
   TruncatedText, RowIconAction, Pagination,
-  BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, BTN_FOCUS, TOOLTIP_CLS,
+  BTN_PRIMARY, BTN_OUTLINE, BTN_CANCEL, BTN_GHOST_ICON, BTN_FOCUS, TOOLTIP_CLS,
   INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS,
   filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, DateInput, VIEW_FIELD_CLS,
   TABLE_WRAP_CLS, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, normalizeSearch, formatDateVN,
@@ -84,7 +84,7 @@ const SelectedChips = ({ items, onRemove }: { items: { value: string; label: str
         <span key={it.value} className={`inline-flex items-center gap-1 h-6 pl-2 ${onRemove ? 'pr-1' : 'pr-2'} rounded-full bg-[#EAF3FF] text-[12px] text-blue-700`}>
           {it.label}
           {onRemove && (
-            <button type="button" onClick={() => onRemove(it.value)} aria-label={`Bỏ chọn ${it.label}`} className={`rounded-full p-0.5 hover:bg-blue-100 ${BTN_FOCUS}`}>
+            <button type="button" onClick={() => onRemove(it.value)} aria-label={`Bỏ chọn ${it.label}`} className={`rounded-full p-0.5 ${BTN_FOCUS} text-[#64748B] hover:bg-[#F1F5F9]`}>
               <X className="w-3 h-3" />
             </button>
           )}
@@ -467,7 +467,7 @@ export function SystemNotificationManagementPage() {
           </fieldset>
           </div>
           <div className="shrink-0 px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-            <button type="button" onClick={close} className={BTN_OUTLINE}>
+            <button type="button" onClick={close} className={isView ? BTN_OUTLINE : BTN_CANCEL}>
               {isView ? 'Đóng' : 'Hủy'}
             </button>
             {isView ? null : mode === 'add' ? (

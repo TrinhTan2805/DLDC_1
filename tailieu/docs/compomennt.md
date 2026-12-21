@@ -69,7 +69,8 @@ Màn hình mới **chỉ dùng các màu trong bảng dưới**, không dùng m�
 | **Đường kẻ hàng bảng** | `#E0E0E0` | <img src="https://placehold.co/24x24/e0e0e0/e0e0e0.png" alt="Row border" style="border-radius:4px" /> | `[#E0E0E0]` | Viền dưới mỗi hàng bảng |
 | **Nhãn bộ lọc** | `#0E0D0D` | <img src="https://placehold.co/24x24/0e0d0d/0e0d0d.png" alt="Filter label" style="border-radius:4px" /> | `[#0E0D0D]` | Nhãn trên ô lọc (mục 5.19) |
 | **Phân trang** | `#555555` · `#F0F0F0` · `#E6F4FF` · `#0091FF` | <img src="https://placehold.co/24x24/e6f4ff/0091ff.png" alt="Pagination" style="border-radius:4px; border: 1px solid #e2e8f0" /> | `[#…]` | Chữ khối phân trang · nền nút trang / ô chọn số dòng · nền + chữ trang hiện tại (mục 5.14) |
-| **Nút icon nhấn mạnh** | `#10B981` | <img src="https://placehold.co/24x24/10b981/10b981.png" alt="Emerald" style="border-radius:4px" /> | `[#10B981]` | Nút icon nền xanh lá |
+| **Xanh lá nút (Success)** | `#10B981` (hover `#059669`) | <img src="https://placehold.co/24x24/10b981/10b981.png" alt="Emerald" style="border-radius:4px" /> | `[#10B981]` | Nút Tìm kiếm, Phê duyệt, Hoạt động / Kích hoạt / Mở khóa (mục 5.1.1) |
+| **Xám nút Hủy** | `#6C757D` (hover `#5A6268`) | <img src="https://placehold.co/24x24/6c757d/6c757d.png" alt="Cancel" style="border-radius:4px" /> | `[#6C757D]` | Nút Hủy / Hủy bỏ (mục 5.1.1) |
 
 ### 2.2. Màu trạng thái
 
@@ -85,34 +86,24 @@ Màn hình mới **chỉ dùng các màu trong bảng dưới**, không dùng m�
 
 ## 3. Hệ thống Icon Chung (Lucide Icons)
 
-Sử dụng thư viện **Lucide React** cho toàn bộ icon.
+Sử dụng thư viện **Lucide React** cho toàn bộ icon. **Hình icon chuẩn** *(artifact Chuẩn màu nút bấm, 15/12/2026)*: Xem `Eye` · Sửa `SquarePen` · Xóa `Trash2` (thùng rác có 2 vạch) · Lịch sử `History` · Tải xuống `Download` · Sao chép `Copy` · Đóng `X`. **Không dùng** thùng rác không vạch (`Trash`), bút chì `Pencil` / `Pen` / `Edit2` cho các thao tác này.
 
-| Hành động | Biểu tượng | Tên Icon (Lucide) | Màu sắc gợi ý | Ghi chú |
-| :--- | :---: | :--- | :--- | :--- |
-| **Dữ liệu / Lớp** | <img src="icons/layers-155dfc.svg" width="20"/> | `Layers` | `Blue` | Quản lý nguồn dữ liệu / Lớp bản đồ |
-| **Làm mới / Test** | <img src="icons/refresh-cw-64748b.svg" width="20"/> | `RefreshCw` | `Slate` | Đồng bộ dữ liệu hoặc Test kết nối |
-| **Thêm nhanh** | <img src="icons/plus-155dfc.svg" width="20"/> | `Plus` | `Primary` | Thêm bản ghi hoặc thành phần mới |
-| **Kích hoạt / Cấp quyền** | <img src="icons/power-f97316.svg" width="20"/> | `Power` | `Orange` | Bật/Tắt trạng thái hoặc Cấu hình |
-| **Xóa sạch / Reset** | <img src="icons/eraser-64748b.svg" width="20"/> | `Eraser` | `Slate` | Xóa trắng dữ liệu nhập hoặc Reset |
-| **Xem chi tiết** | <img src="icons/eye-64748b.svg" width="20"/> | `Eye` | `Slate` | Xem thông tin chi tiết (Read-only) |
-| **Xóa bỏ** | <img src="icons/trash-2-dc2626.svg" width="20"/> | `Trash2` | `Red` | Xóa vĩnh viễn bản ghi |
+**Màu icon của nút chỉ có icon** (cột Thao tác, thanh công cụ, form) đi theo **nhóm hành động**, xác định từ **tooltip / nhãn** của nút — xem bảng 8 nhóm ở mục 5.3.2. Icon nằm **trong nút có chữ** lấy màu chữ của nút đó (mục 5.1.1).
 
-### Các hành động bổ sung (Cần thiết cho dự án)
-
-Qua kiểm tra dự án, các hành động sau cũng xuất hiện thường xuyên và cần thống nhất:
-
-| Hành động | Biểu tượng | Tên Icon (Lucide) | Màu sắc gợi ý | Ghi chú |
-| :--- | :---: | :--- | :--- | :--- |
-| **Chỉnh sửa** | <img src="icons/square-pen-475569.svg" width="20"/> | `SquarePen` (alias `Edit`) | `Slate` | Thay đổi nội dung đã có. Không dùng `Edit2` / `Pencil` (cây bút) |
-| **Trình duyệt** | <img src="icons/send-4f46e5.svg" width="20"/> | `Send` | `Indigo` | Mở giao diện trình duyệt dữ liệu |
-| **Duyệt** | <img src="icons/check-circle-16a34a.svg" width="20"/> | `CheckCircle` | `Success` | Phê duyệt hồ sơ / dữ liệu |
-| **Từ chối duyệt** | <img src="icons/ban-dc2626.svg" width="20"/> | `Ban` | `Destructive` | Từ chối phê duyệt hồ sơ |
-| **Kết xuất** | <img src="icons/download-334155.svg" width="20"/> | `Download` | `Slate` (chữ nút viền `#334155`) | Nút viền "Kết xuất" trên thanh công cụ (mục 4.4) — trích xuất danh sách ra file |
-| **Tìm kiếm / Lọc** | <img src="icons/search-64748b.svg" width="20"/> | `Search` | `Slate` | Tìm kiếm cơ bản |
-| **Tìm kiếm nâng cao** | <img src="icons/filter-64748b.svg" width="20"/> | `Filter` | `Slate` | Lọc dữ liệu theo nhiều tiêu chí |
-| **Tải về** | <img src="icons/download-155dfc.svg" width="20"/> | `Download` | `Primary` | Tải tài liệu đính kèm |
-| **Lưu lại** | <img src="icons/save-155dfc.svg" width="20"/> | `Save` | `Primary` | Lưu các thay đổi trong form |
-
+| Hành động | Tên Icon (Lucide) | Nhóm màu (mục 5.3.2) | Ghi chú |
+| :--- | :--- | :--- | :--- |
+| **Xem chi tiết** | `Eye` | Xem `#155DFC` | Xem thông tin chi tiết (read-only) |
+| **Mapping / Ánh xạ** | `Layers` | Ánh xạ `#0D9488` | Xem luồng nguồn → đích |
+| **Chỉnh sửa** | `SquarePen` | Sửa `#D97706` | Không dùng `Edit2` / `Pencil` |
+| **Lịch sử / Nhật ký** | `History` | Lịch sử `#7C3AED` | |
+| **Tải xuống / Xuất / Sao chép** | `Download` · `Copy` | Tải / Sao chép `#0891B2` | |
+| **Phê duyệt / Gửi / Trình duyệt** | `CheckCircle` · `Send` | Duyệt / Kích hoạt `#059669` | |
+| **Kích hoạt / Mở khóa / Chạy** | `Power` · `Unlock` · `Play` | Duyệt / Kích hoạt `#059669` | Nút bật/tắt đang **tắt** |
+| **Xóa / Từ chối / Khóa / Dừng** | `Trash2` · `Ban` · `Lock` · `Pause` | Xóa / Dừng `#DC2626` | Nút bật/tắt đang **chạy** |
+| **Làm mới / Cấu hình / Phân quyền / `⋯` / Mở rộng** | `RefreshCw` · `Settings` · `MoreVertical` · `ChevronDown` | Khác `#475569` | |
+| **Đóng (X) · hiện/ẩn · trợ giúp** | `X` · `Eye`/`EyeOff` · `HelpCircle` | Tiện ích `#64748B` (hover nền `#F1F5F9`) | Nút X góc hộp thoại (G12, G24) |
+| **Thêm nhanh** | `Plus` | theo màu nút chứa nó | Nút "Thêm mới" xanh đặc; "Thêm trường / dòng" viền xanh |
+| **Tìm kiếm / Lọc** | `Search` · `Filter` | Tìm kiếm: icon trắng trên nền `#10B981`; Bộ lọc: `#475569` | Mục 5.19 |
 
 ---
 
@@ -177,45 +168,99 @@ Quy định để tránh lỗi đè component khi hệ thống phức tạp (VD:
 Dưới đây là danh sách các component đã được xây dựng và cần tuân thủ thống nhất:
 
 ### 5.1. Nút bấm (Button)
-Mọi nút: chữ **13px / Medium (500)**, bo góc **8px**, kế thừa font Inter. Nút chữ cao **40px**, padding 8×16; nút icon **40×40** (trong bảng **32×32**, icon 16px).
+Mọi nút: chữ **13px / Medium (500)**, bo góc **8px**, kế thừa font Inter. Nút chữ cao **40px**, padding 8×16. Nút icon: **vừa 32×32 / icon 16px** (mặc định — cột Thao tác, nút X hộp thoại, mọi nút icon khác), **nhỏ 24×24 / bo 6px / icon 14px** (nút gỡ trong chip / dòng file / ô nhập, mũi tên cây), **lớn 40×40 / icon 18px** (nút icon có viền đứng cạnh ô nhập cao 40px: Bộ lọc, Sao chép key, Làm mới key…).
 
-| Loại | Áp dụng | Bình thường | Hover | Đang chọn / đang mở | **Bị vô hiệu** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Primary** | Thêm mới, Lưu / Xác nhận | Nền `#155DFC`, chữ trắng | Nền `#1447E6` | — | Nền `#F1F5F9`, chữ `#94A3B8` |
-| **Outline** | Kết xuất, Tham số API, Giám sát, Hủy | Nền trắng, viền `#CBD5E1`, chữ `#334155` | Nền `#F8FAFC`, viền `#94A3B8`, chữ `#020817` | — (phân trang xem mục 5.14) | Nền `#F1F5F9`, viền `#E2E8F0`, chữ `#94A3B8` |
-| **Ghost** | Bỏ qua, thao tác phụ | Trong suốt, chữ `#020817` | Nền `#F1F5F9` | — | Chữ `#94A3B8` |
-| **Destructive** | Xóa (modal xác nhận) | Nền `#DC2626`, chữ trắng | Nền `#B91C1C` | — | Nền `#F1F5F9`, chữ `#94A3B8` |
-| **Icon nhấn mạnh** | Tìm kiếm | Nền `#10B981`, icon trắng | Nền `#059669` | — | Nền `#F1F5F9`, icon `#94A3B8` |
-| **Icon outline** | Bộ lọc nâng cao, nút icon nền trắng khác | Nền trắng, viền `#CBD5E1` ¹, icon `#475569` | Nền `#F8FAFC`, icon `#020817` | Nền `#EAF3FF`, viền `#BFDBFE`, icon `#155DFC` | Nền `#F1F5F9`, viền `#E2E8F0`, icon `#94A3B8` |
-| **Icon trong bảng** (không viền, 32×32) | Xem chi tiết, Mapping, `⋯` | Trong suốt, icon `#475569` | Nền `#F1F5F9`, icon `#155DFC` | Menu `⋯` đang mở: nền `#EAF3FF`, icon `#155DFC` | Icon `#CBD5E1`, không hover, tooltip ghi lý do |
-| **Chuông thông báo** | Header | Trong suốt, tròn, icon `#475569` | Nền `#F1F5F9` | — | — |
+> **Nguồn chuẩn màu:** artifact *Nhóm nút bấm KDL* (chốt 15/12/2026). **Nguyên tắc: mỗi nhãn nút chỉ một màu** — màu đi theo **chữ trên nút**, không theo màn hay ngữ cảnh. Khi chuẩn hóa **chỉ sửa màu, không sửa chữ** của nút.
+
+**Bảng kiểu màu (mã kiểu dùng ở mục 5.1.1):**
+
+| Mã | Kiểu | Bình thường | Hover | Token dùng chung (`collectionUi.tsx`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **P** | Primary – xanh đặc | Nền `#155DFC`, chữ trắng | Nền `#1447E6` | `BTN_PRIMARY` |
+| **SR** | Xanh lá đặc | Nền `#10B981`, chữ trắng | Nền `#059669` | `BTN_SUCCESS`, `SEARCH_BTN_CLS` |
+| **E** | Đỏ đặc | Nền `#DC2626`, chữ trắng | Nền `#B91C1C` | `BTN_DESTRUCTIVE` |
+| **GR** | Xám đặc (Hủy) | Nền `#6C757D`, chữ trắng | Nền `#5A6268` | `BTN_CANCEL` |
+| **N** | Viền xám | Nền trắng, viền `#CBD5E1`, chữ `#334155` | Nền `#F8FAFC`, viền `#94A3B8` | `BTN_OUTLINE` |
+| **O** | Viền xanh | Nền trắng, viền + chữ `#155DFC` | Viền + chữ `#1447E6` | `BTN_OUTLINE_BLUE` |
+| **T** | Chữ xanh (không viền) | Trong suốt, chữ `#155DFC` | Nền `#F1F5F9` | `BTN_LINK` |
+| **Icon** | Nút chỉ có icon | Trong suốt, màu icon theo **8 nhóm** (mục 5.3.2) | Nền nhạt **cùng tông**, icon giữ màu | `rowIconCls(nhãn)`, `RowIconAction`, `ActionIconButton` |
+| **IX** | Icon tiện ích (X đóng, hiện/ẩn, trợ giúp) | Trong suốt, icon `#64748B` | Nền `#F1F5F9` | `BTN_GHOST_ICON`, `BTN_ICON_CLOSE` |
+| **Icon outline** | Bộ lọc nâng cao, nút icon nền trắng 40×40 | Nền trắng, viền `#CBD5E1`, icon `#475569` | Nền `#F8FAFC` | Đang mở: nền `#EAF3FF`, viền `#BFDBFE`, icon `#155DFC` |
+| **Chuông** | Header | Trong suốt, tròn, icon `#475569` | Nền `#F1F5F9` | — |
 
 **Quy tắc trạng thái (bắt buộc):**
-- **Nền xám `#F1F5F9` + chữ `#94A3B8` chỉ dành cho nút bị vô hiệu** — mọi loại nút dùng chung một kiểu, con trỏ `not-allowed`, không hover. **Không dùng `opacity-50`** (nút trắng làm mờ vẫn trông như nút bấm được).
-- Nút bấm được luôn có chữ / icon đậm (`#334155`, `#475569` hoặc trắng trên nền màu) và luôn có phản hồi hover.
+- **Nút bị vô hiệu:** nền `#F1F5F9`, chữ `#94A3B8`, viền `#E2E8F0` (nút chữ) · **icon `#94A3B8`** (nút icon) — mọi loại nút dùng chung một kiểu, con trỏ `not-allowed`, không hover. **Không dùng `opacity-50`** (nút trắng làm mờ vẫn trông như nút bấm được).
+- Nút bấm được luôn có phản hồi hover.
 - Trạng thái đang chọn / đang mở dùng tông xanh (`#EAF3FF` / `#155DFC`) để không nhầm với vô hiệu.
 - Focus bàn phím: viền 2px `#155DFC` (`focus-visible:ring-2`). Mỗi màn hình chỉ **một** nút Primary; "Thêm mới" đứng đầu nhóm nút hành động *(đề xuất)*.
 
-¹ Trang chuẩn đo được viền `#E2E8F0`; tăng lên `#CBD5E1` để nút trên nền trắng dễ nhận ra.
+#### 5.1.1. Màu nút theo nhãn (G01 – G24)
+
+| Nhóm | Nhãn nút | Kiểu |
+| :--- | :--- | :--- |
+| **G01 Lưu** | Lưu · Cập nhật · Lưu cấu hình · Lưu thay đổi | **P** |
+| | Lưu tạm · Lưu nháp *(chốt phương án B, 15/12/2026)* | **O** |
+| **G02 Xác nhận** | Xác nhận · Đồng ý — **luôn xanh**, ở mọi hộp thoại | **P** |
+| **G03 Gửi** | Gửi · Gửi yêu cầu · Gửi lại | **P** |
+| **G04 Phê duyệt** | Gửi duyệt · Trình duyệt · Công khai | **P** |
+| | Phê duyệt | **SR** |
+| | Từ chối · Hủy công khai · Hủy phê duyệt — mọi nơi | **E** |
+| **G05 Trạng thái** | Khóa · Ngừng hoạt động · Dừng · Thu hồi — mọi nơi | **E** |
+| | Hoạt động · Kích hoạt · Mở khóa | **SR** |
+| **G06 Thêm** | Thêm mới (bản ghi) | **P** |
+| | Thêm trường · Thêm dòng (trong form) | **O** |
+| **G07 Sửa** | Chỉnh sửa (nút chữ) | **N** |
+| **G08 Xóa** | Xóa — mọi nơi (thanh công cụ và hộp thoại); nhãn có sẵn động từ nguy hiểm ("Xác nhận xóa") theo màu đỏ | **E** |
+| **G09 Xem** | Xem chi tiết (nút chữ) | **N** |
+| **G10 Lịch sử** | Lịch sử · Thiết lập lịch sử (nút chữ) | **N** |
+| **G11 Hủy / Đóng** | Hủy · Hủy bỏ *(đã chốt)* | **GR** |
+| | Đóng · Quay lại · Trở về | **N** |
+| **G12 Nút X** | X góc trên hộp thoại | **IX** |
+| **G13 Tìm kiếm / Lọc** | Bộ lọc · Lọc · Sắp xếp · Làm mới bộ lọc | **N** |
+| | Tìm kiếm *(đã chốt)* | **SR** |
+| | Áp dụng · Truy xuất | **P** |
+| | + Điều kiện · + Gom nhóm · Xóa bộ lọc | **T** |
+| **G14 Làm mới** | Làm mới · Tải lại | **N** |
+| **G15 Xuất file** | Xuất file · Kết xuất · Xuất Excel / PDF · Tải xuống trên thanh công cụ *(chốt phương án B, 15/12/2026)* | **N** |
+| | Ngoại lệ: nút xác nhận cuối popup **chỉ để** xuất file | **P** |
+| | Tải xuống file đính kèm / file mẫu | **T** |
+| **G16 Tải lên** | Tải lên · Chọn file | **O** |
+| **G17 Sao chép** | Sao chép (nút chữ) | **N** |
+| **G18 Cấu hình** | Cấu hình · Phân quyền · Thành viên | **N** |
+| **G19 Tác vụ** | Tác vụ phụ: Kiểm tra kết nối · Thử lại · Nạp cấu trúc | **O** |
+| | Tác vụ chính: Chạy · Đồng bộ · Sao lưu ngay | **P** |
+| **G20 Bước** | Tiếp tục · Tiếp theo · Hoàn tất | **P** |
+| | Quay lại bước | **N** |
+| | ‹ Phần trước / Phần sau › (phân trang nội dung) | **T** |
+| **G21 Toggle** | ToggleButton (ô chọn) | nền `rgba(21,93,252,.08)`, chữ `#155DFC` |
+| **G23 Đăng nhập** | Đăng nhập · Đổi mật khẩu · Xác thực OTP | **P** |
+| **G24 Tiện ích** | Thao tác khác `⋯` ngoài bảng, hiện/ẩn, trợ giúp | **IX** |
+
+> "Thêm mới" (P) và "Thêm trường / Thêm dòng" (O) là 2 nhãn khác nhau nên 2 màu không vi phạm nguyên tắc.
+> Popup xác nhận dùng component chung tự tô màu theo nhãn: `confirmBtnClass(nhãn)` và `cancelBtnClass(nhãn)` (mục 5.4.1).
 
 **Class Tailwind chuẩn:**
 ```tsx
-const DISABLED = 'disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-[#94A3B8] disabled:cursor-not-allowed disabled:hover:bg-[#F1F5F9]';
-<button className={`h-10 px-4 rounded-lg bg-blue-600 text-white text-[13px] font-medium hover:bg-blue-700 ${DISABLED}`}>Thêm mới</button>
-<button className={`h-10 px-4 rounded-lg border border-[#CBD5E1] bg-white text-[#334155] text-[13px] font-medium hover:bg-[#F8FAFC] hover:border-[#94A3B8] hover:text-[#020817] ${DISABLED}`}>Kết xuất</button>
-<button className={`h-10 w-10 rounded-lg border border-[#CBD5E1] bg-white text-[#475569] hover:bg-[#F8FAFC] inline-flex items-center justify-center ${DISABLED}`}><Filter className="w-5 h-5" /></button>
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_CANCEL, BTN_SUCCESS, BTN_DESTRUCTIVE, BTN_LINK } from '…/collection/collectionUi';
+<button className={BTN_PRIMARY}>Thêm mới</button>        {/* P  */}
+<button className={BTN_OUTLINE}>Kết xuất</button>         {/* N  */}
+<button className={BTN_OUTLINE_BLUE}>Lưu nháp</button>    {/* O  */}
+<button className={BTN_CANCEL}>Hủy</button>               {/* GR */}
+<button className={BTN_SUCCESS}>Phê duyệt</button>        {/* SR */}
+<button className={BTN_DESTRUCTIVE}>Xóa</button>          {/* E  */}
+<button className={BTN_LINK}>+ Điều kiện</button>          {/* T  */}
 ```
 
-**Ví dụ hiển thị (bấm được → bị vô hiệu):**
+**Ví dụ hiển thị:**
 <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center;">
-  <button style="background: #155dfc; color: white; height: 40px; padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500;">Thêm mới</button>
-  <button style="background: #f1f5f9; color: #94a3b8; height: 40px; padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: not-allowed;">Thêm mới</button>
-  <button style="background: white; color: #334155; height: 40px; padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 500;">Sau</button>
-  <button style="background: #f1f5f9; color: #94a3b8; height: 40px; padding: 8px 16px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: not-allowed;">Trước</button>
+  <button style="background: #155dfc; color: white; height: 40px; padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500;">Lưu</button>
+  <button style="background: #10b981; color: white; height: 40px; padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500;">Phê duyệt</button>
   <button style="background: #dc2626; color: white; height: 40px; padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500;">Xóa</button>
-  <button style="background: #10b981; color: white; width: 40px; height: 40px; border: none; border-radius: 8px;">⚲</button>
-  <button style="background: white; color: #475569; width: 40px; height: 40px; border: 1px solid #cbd5e1; border-radius: 8px;">⛉</button>
-  <button style="background: #eaf3ff; color: #155dfc; width: 40px; height: 40px; border: 1px solid #bfdbfe; border-radius: 8px;">⛉</button>
+  <button style="background: #6c757d; color: white; height: 40px; padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500;">Hủy</button>
+  <button style="background: white; color: #334155; height: 40px; padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 500;">Kết xuất</button>
+  <button style="background: white; color: #155dfc; height: 40px; padding: 8px 16px; border: 1px solid #155dfc; border-radius: 8px; font-size: 13px; font-weight: 500;">Lưu nháp</button>
+  <button style="background: transparent; color: #155dfc; height: 40px; padding: 8px 12px; border: none; border-radius: 8px; font-size: 13px; font-weight: 500;">+ Điều kiện</button>
+  <button style="background: #f1f5f9; color: #94a3b8; height: 40px; padding: 8px 16px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: not-allowed;">Vô hiệu</button>
 </div>
 
 ### 5.2. Ô nhập liệu (Input & Textarea)
@@ -369,10 +414,29 @@ const DISABLED = 'disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-
 | Thuộc tính | Giá trị |
 | :--- | :--- |
 | Kích thước | **32×32px** (vừa hàng cao 48px), icon **16px** (`w-4 h-4`) |
-| Màu icon / hover / menu mở / vô hiệu | `#475569` / nền `#F1F5F9` icon `#155DFC` / nền `#EAF3FF` icon `#155DFC` / icon `#CBD5E1` (mục 5.1) |
+| Màu icon | Theo **nhóm hành động** (bảng 8 nhóm bên dưới), đọc từ tooltip |
+| Hover / menu mở | Nền nhạt **cùng tông** của nhóm, icon **giữ nguyên màu** |
+| Vô hiệu | Icon `#94A3B8`, không hover, tooltip ghi lý do |
 | Bo góc | 8px (`rounded-lg`) |
 | Khoảng cách giữa nút | 4px (`gap-1`) |
 | Tooltip | **Bắt buộc**, ghi đúng tên thao tác (VD "Xem chi tiết"), kiểu tooltip mục 5.3.1 — không dùng `title` |
+
+**Màu icon theo nhóm hành động** *(artifact Chuẩn màu nút bấm — đã chốt 15/12/2026, thay chuẩn 30/10/2026 "mọi icon cùng xám `#475569`")*. Áp cho nút **chỉ có icon**; nhóm xác định theo **tooltip / nhãn** (VD tooltip bắt đầu bằng Xóa / Từ chối / Khóa / Dừng → đỏ). Tooltip vẫn bắt buộc — màu chỉ giúp nhận nhanh, không thay chữ.
+
+| Nhóm | Tooltip / hành động | Icon | Nền khi rê chuột | Tone (`ICON_TONE`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Xem** | Xem chi tiết · Xem trước · Xem dữ liệu · So sánh | `#155DFC` | `#EFF6FF` | `view` |
+| **Ánh xạ dữ liệu** | Mapping/Chi tiết · Ánh xạ (tách màu khỏi Xem vì thường đứng cạnh nhau) | `#0D9488` | `#F0FDFA` | `map` |
+| **Sửa** | Chỉnh sửa · Sửa · Rà soát · Đổi tên | `#D97706` | `#FFFBEB` | `edit` |
+| **Lịch sử** | Lịch sử phiên bản · Lịch sử chỉnh sửa · Nhật ký · Lịch sử đồng bộ | `#7C3AED` | `#F5F3FF` | `history` |
+| **Tải xuống / Sao chép** | Tải xuống · Tải về · Xuất · Sao chép | `#0891B2` | `#ECFEFF` | `download` |
+| **Duyệt / Kích hoạt** | Phê duyệt · Gửi duyệt · Gửi · Hoạt động · Mở khóa · Chạy · Lưu (icon) · nút bật/tắt khi đang **tắt** | `#059669` | `#ECFDF5` | `approve` |
+| **Xóa / Từ chối / Dừng** | Xóa · Từ chối · Hủy công khai · Khóa · Tạm dừng · Ngừng · Tạm ngưng · nút bật/tắt khi đang **chạy** | `#DC2626` | `#FEF2F2` | `danger` |
+| **Khác** | Làm mới · Cấu hình · Phân quyền · Thao tác khác (`⋯`) · Mở rộng | `#475569` | `#F1F5F9` | `other` |
+
+> Độ tương phản trên nền trắng (WCAG, theo artifact): cam `#D97706` 3,2:1 (thấp nhất) — mọi màu đạt mức 3:1 cho thành phần không phải chữ.
+
+**Code dùng chung** (`pages/collection/collectionUi.tsx`): `ICON_TONE`, `iconTone(nhãn)`, `rowIconCls(nhãn, tone?)`; `RowIconAction` tự tô màu theo `label`; `ActionIconButton` (`common/`) tô theo `action`. Nút icon viết tay dùng `className={rowIconCls('Xem chi tiết')}`.
 
 **Menu `⋯` (dropdown):**
 
@@ -385,7 +449,7 @@ const DISABLED = 'disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-
 | Mục nguy hiểm | Xóa / thao tác không hoàn tác: **chữ và icon `#DC2626`**, đặt cuối nhóm, **bắt buộc có modal xác nhận** (mục 5.4.1) |
 
 **Thao tác không áp dụng theo trạng thái** (VD dịch vụ Bản nháp chưa thể "Cập nhật dữ liệu"):
-- Nút icon bên ngoài: **giữ nguyên vị trí**, làm mờ (`opacity-50 cursor-not-allowed`), tooltip ghi lý do.
+- Nút icon bên ngoài: **giữ nguyên vị trí**, icon `#94A3B8`, `cursor-not-allowed`, không hover, tooltip ghi lý do (không dùng `opacity-50`).
 - Mục trong menu `⋯`: hiển thị dạng **disabled** (mờ 50%) để người dùng biết thao tác tồn tại; không ẩn để thứ tự menu không đổi giữa các hàng.
 - **Mục disabled trong menu phải ghi lý do ngay trong mục** (không dùng tooltip trong menu — theo GitHub Primer): dòng phụ **12px / 400 / `#64748B`** nằm dưới tên mục, VD "Cần cấu hình kết nối trước". Mục có dòng lý do được phép cao hơn 32px.
 
@@ -414,7 +478,7 @@ const DISABLED = 'disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-
   <div className="inline-flex items-center justify-center gap-1">
     <Tooltip>
       <TooltipTrigger asChild>
-        <button className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#475569] hover:bg-[#F1F5F9] hover:text-blue-600">
+        <button className={rowIconCls('Xem chi tiết')}>{/* text-[#155DFC] hover:bg-[#EFF6FF] */}
           <Eye className="w-4 h-4" />
         </button>
       </TooltipTrigger>
@@ -423,7 +487,7 @@ const DISABLED = 'disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-
     {/* ... nút icon thứ 2 ... */}
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#475569] hover:bg-[#F1F5F9] data-[state=open]:bg-[#EAF3FF] data-[state=open]:text-blue-600">
+        <button className={ROW_ICON_BTN}>{/* nhóm Khác: text-[#475569] hover:bg-[#F1F5F9] */}
           <MoreVertical className="w-4 h-4" />
         </button>
       </DropdownMenuTrigger>
@@ -446,8 +510,8 @@ const DISABLED = 'disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-
 **Ví dụ hiển thị:**
 <div style="margin-top: 8px; display: flex; gap: 24px; align-items: flex-start; font-size: 13px;">
   <div style="display: inline-flex; gap: 4px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: white;">
-    <span style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #475569;">👁</span>
-    <span style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #475569;">☰</span>
+    <span style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #155DFC;">👁</span>
+    <span style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #0D9488;">☰</span>
     <span style="width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: #475569; background: #f8fafc;">⋮</span>
   </div>
   <div style="width: 224px; border: 1px solid #e2e8f0; border-radius: 8px; background: white; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); padding: 4px 0;">
@@ -462,7 +526,7 @@ const DISABLED = 'disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-
   </div>
 </div>
 
-> Màu icon trong bảng thống nhất `#475569` (theo nút icon nền trắng ở mục 5.1); các màu gợi ý theo hành động ở mục 3 chỉ áp dụng ngoài bảng (thanh công cụ, form). Ngoại lệ: thao tác nguy hiểm luôn đỏ `#DC2626`.
+> Từ 15/12/2026 icon trong bảng **tô theo 8 nhóm hành động** ở trên (thay chuẩn cũ "thống nhất `#475569`"). Mục trong menu `⋯` giữ icon `#475569`, mục nguy hiểm đỏ `#DC2626`.
 
 #### 5.3.3. Căn lề cột
 **Nguyên tắc:** căn lề dữ liệu khai báo **theo kiểu dữ liệu của cột** (không đặt riêng từng cột). **Tiêu đề cột luôn căn giữa** cho mọi bảng *(PM 12/11/2026)* — áp dụng toàn cục trong `src/index.css` (`table th { text-align: center !important; }`), không cần đặt class căn lề trên từng `th`.
@@ -496,7 +560,7 @@ const ALIGN = { stt: 'text-center', text: 'text-left', number: 'text-right tabul
 ### 5.4. Hộp thoại (Dialog / Modal)
 - Backdrop mặc định: Làm mờ nền 50% (`bg-black/50`).
 - Tiêu đề: Luôn nằm ở phía trên bên trái.
-- Nút đóng: Icon `X` ở góc trên bên phải.
+- Nút đóng: Icon `X` ở góc trên bên phải — kiểu **IX**: icon `#64748B`, hover nền `#F1F5F9`, khung 32×32 (`BTN_ICON_CLOSE`).
 - **Chiều cao cố định cho modal Xem chi tiết và modal nhiều bước/nhiều tab** *(07/10/2026)*: khung modal có **chiều cao cố định** — không co giãn theo nội dung khi đổi tab/bước — và **thân modal tự cuộn** bên trong; header (tiêu đề, nút X, thanh tab) và footer (nút hành động) **luôn cố định**, không trôi theo nội dung.
   - Chiều cao: `h-[90vh]` (tối đa `max-h-[800px]` với modal rộng ≤ 1024px); modal nhỏ chỉ có vài trường (xác nhận, nhập lý do) **không áp dụng** — giữ chiều cao theo nội dung.
   - Cấu trúc: khung `flex flex-col overflow-hidden` → header `shrink-0` → thân `flex-1 min-h-0 overflow-y-auto custom-scrollbar px-6 py-4` → footer `shrink-0` nền `#F8FAFC`, viền trên `#E2E8F0`.
@@ -549,17 +613,19 @@ Dùng component chung **`ConfirmModal`** (`src/components/common/ConfirmModal.ts
 | Tiêu đề | **16px / 600 / `#020817`** — dạng "Xác nhận + hành động" (VD: "Xác nhận xóa", "Xác nhận khóa tài khoản") |
 | Câu phụ | **13px / 400 / `#64748B`**, dưới tiêu đề — hậu quả của thao tác (VD: "Hành động này không thể hoàn tác."); bỏ trống nếu không cần |
 | Thân | Padding 16×24; nội dung hiển thị **thẳng trên nền trắng** (không khung, không nền xám), **13px / `#020817`** — câu hỏi có **tên đối tượng in đậm** (VD: Bạn có chắc chắn muốn xóa người dùng **"Nguyễn Văn A"**?) |
-| Footer | Padding 16×24, nền `#F8FAFC`, viền trên `#E2E8F0`, nút **căn phải**, cách nhau 12px: **[Hủy] (Outline) → [Nút xác nhận]** |
-| Nút xác nhận | Nhãn = **động từ của thao tác** (Xóa, Khóa, Gửi, Đồng ý…), không dùng chung chung "OK"; bấm xong popup tự đóng |
+| Footer | Padding 16×24, nền `#F8FAFC`, viền trên `#E2E8F0`, nút **căn phải**, cách nhau 12px: **[Hủy] → [Nút xác nhận]**. Nút "Hủy" / "Hủy bỏ" xám đặc `#6C757D` (GR); nút "Đóng" viền xám (N) — `cancelBtnClass(nhãn)` |
+| Nút xác nhận | Nhãn = **động từ của thao tác** (Xóa, Khóa, Gửi, Đồng ý…), không dùng chung chung "OK"; bấm xong popup tự đóng. **Màu theo nhãn** (mục 5.1.1), không theo loại popup — `confirmBtnClass(nhãn)` |
 
 **Icon và màu theo loại:**
 
 | Loại | Icon | Nền vòng tròn | Màu icon | Nút xác nhận |
 | :--- | :--- | :--- | :--- | :--- |
-| `delete` | `Trash2` | `#FEF2F2` | `#DC2626` | **Destructive** (nền `#DC2626`) |
-| `warning` | `AlertTriangle` | `#FFF7ED` | `#D97706` | **Destructive** (nền `#DC2626`) |
-| `info` | `Info` | `#EAF3FF` | `#155DFC` | **Primary** (nền `#155DFC`) |
-| `success` | `CheckCircle2` | `#F0FDF4` | `#16A34A` | **Primary** (nền `#155DFC`) |
+| `delete` | `Trash2` | `#FEF2F2` | `#DC2626` | Theo nhãn — mặc định **Đỏ** (E) |
+| `warning` | `AlertTriangle` | `#FFF7ED` | `#D97706` | Theo nhãn — mặc định **Primary** (P) |
+| `info` | `Info` | `#EAF3FF` | `#155DFC` | Theo nhãn — mặc định **Primary** (P) |
+| `success` | `CheckCircle2` | `#F0FDF4` | `#16A34A` | Theo nhãn — mặc định **Primary** (P) |
+
+**Màu nút xác nhận theo nhãn** (`confirmBtnClass`): bắt đầu bằng *Phê duyệt / Hoạt động / Kích hoạt / Mở khóa* → **xanh lá `#10B981`**; chứa *Xóa / Từ chối / Khóa / Ngừng / Dừng / Hủy công khai / Hủy phê duyệt / Hủy tiến trình / Thu hồi* → **đỏ `#DC2626`**; còn lại (Xác nhận, Đồng ý, Tiếp tục, Lưu, Gửi…) → **xanh `#155DFC`**. Popup `warning` có nhãn trung tính ("Đồng ý", "Tiếp tục") nay là **xanh**, không còn đỏ.
 
 ```tsx
 import { ConfirmModal } from '../../common/ConfirmModal';
@@ -585,11 +651,11 @@ import { ConfirmModal } from '../../common/ConfirmModal';
       <p style="margin: 2px 0 0; font-size: 16px; font-weight: 600; color: #020817;">Xác nhận xóa</p>
       <p style="margin: 2px 0 0; font-size: 13px; color: #64748B;">Hành động này không thể hoàn tác.</p>
     </div>
-    <span style="color: #475569; font-size: 18px;">✕</span>
+    <span style="color: #64748B; font-size: 18px;">✕</span>
   </div>
   <div style="padding: 16px 24px; font-size: 13px; color: #020817;">Bạn có chắc chắn muốn xóa người dùng <b>"Nguyễn Văn A"</b>?</div>
   <div style="display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; background: #F8FAFC; border-top: 1px solid #E2E8F0;">
-    <span style="height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 13px; font-weight: 500; color: #334155;">Hủy</span>
+    <span style="height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 8px; background: #6C757D; font-size: 13px; font-weight: 500; color: white;">Hủy</span>
     <span style="height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 8px; background: #DC2626; font-size: 13px; font-weight: 500; color: white;">Xóa</span>
   </div>
 </div>

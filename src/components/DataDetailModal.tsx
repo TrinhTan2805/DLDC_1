@@ -434,7 +434,7 @@ export function DataDetailModal({
               <h3 className="text-lg font-bold">Nhập giá trị lọc</h3>
               <button 
                 onClick={() => setValueModal({ ...valueModal, isOpen: false })} 
-                className="text-white hover:bg-white/20 p-1 rounded transition-colors"
+                className="hover:bg-white/20 p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -472,13 +472,13 @@ export function DataDetailModal({
             <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
               <button 
                 onClick={saveValue}
-                className="px-6 py-2 bg-blue-600 text-white rounded font-medium text-sm hover:bg-blue-700 transition-colors"
+                className="px-6 py-2 rounded font-medium text-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 Lưu
               </button>
               <button 
                 onClick={() => setValueModal({ ...valueModal, isOpen: false })}
-                className="px-6 py-2 bg-slate-500 text-white rounded font-medium text-sm hover:bg-slate-600 transition-colors"
+                className="px-6 py-2 rounded font-medium text-sm transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -507,7 +507,7 @@ export function DataDetailModal({
             {!isInline && (
               <button
                 onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600"
+                className="w-8 h-8 flex items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng"
               >
                 <X className="w-5 h-5" />
@@ -558,11 +558,11 @@ export function DataDetailModal({
                   </div>
                   
                   <div className="flex items-center gap-3">
-                    <button className="p-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 transition-all shadow-sm" title="Tải lại">
+                    <button className="p-2 rounded-lg transition-all shadow-sm text-[#475569] hover:bg-[#F1F5F9] border border-[#CBD5E1]" title="Tải lại">
                       <RefreshCw className="w-5 h-5" />
                     </button>
                     {!isInline && (
-                      <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-all flex items-center gap-2 text-sm font-semibold shadow-sm">
+                      <button className="px-4 py-2 rounded-lg transition-all flex items-center gap-2 text-sm font-semibold shadow-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                         <FileDown className="w-4 h-4" />
                         Kết xuất
                       </button>
@@ -587,7 +587,7 @@ export function DataDetailModal({
                           <Plus className="w-3.5 h-3.5" />
                           Thêm điều kiện
                         </button>
-                        <button onClick={() => setFilterConditions([])} className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+                        <button onClick={() => setFilterConditions([])} className="p-1.5 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -661,7 +661,7 @@ export function DataDetailModal({
                                 e.stopPropagation();
                                 openValueModal(condition);
                               }}
-                              className="p-1 hover:bg-blue-50 rounded text-blue-600 transition-colors"
+                              className="p-1 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                               title="Chỉnh sửa giá trị"
                             >
                               <SquarePen className="w-3.5 h-3.5" />
@@ -671,7 +671,7 @@ export function DataDetailModal({
                           <button 
                             type="button"
                             onClick={() => setFilterConditions(filterConditions.filter(c => c.id !== condition.id))}
-                            className="p-2 text-slate-400 hover:text-red-500 transition-colors"
+                            className="p-2 transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                             title="Xóa điều kiện"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -682,11 +682,11 @@ export function DataDetailModal({
 
                     <div className="mt-6 pt-4 border-t border-slate-200 flex items-center gap-3 relative z-10">
                       <div className="flex items-center gap-2">
-                        <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-bold text-sm hover:bg-blue-700 flex items-center gap-2 shadow-md transition-all active:scale-95">
+                        <button className="px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow-md transition-all active:scale-95 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                           <CheckCircle className="w-4 h-4" />
                           Áp dụng bộ lọc
                         </button>
-                        <button onClick={() => setFilterConditions([])} className="px-4 py-2 bg-white border border-slate-300 text-slate-600 rounded-lg font-bold text-sm hover:bg-slate-50 transition-all">
+                        <button onClick={() => setFilterConditions([])} className="px-4 py-2 rounded-lg font-bold text-sm transition-all bg-[#DC2626] text-white hover:bg-[#B91C1C]">
                           Xóa tất cả
                         </button>
                       </div>
@@ -764,7 +764,7 @@ export function DataDetailModal({
                         <td className="px-4 py-4 text-center">
                           <button
                             onClick={() => setSelectedRecord(record)}
-                            className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-all"
+                            className="p-2 rounded-full transition-all text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4.5 h-4.5" />
@@ -817,7 +817,7 @@ export function DataDetailModal({
                 </div>
                 <button
                   onClick={onClose}
-                  className="ml-2 px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 text-sm"
+                  className="ml-2 px-4 py-2 rounded-lg text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   title="Đóng modal"
                 >
                   Đóng
@@ -848,7 +848,7 @@ export function DataDetailModal({
                 <h3 className="text-lg font-semibold text-slate-900">Chi tiết bản ghi</h3>
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9]"
                   title="Đóng chi tiết"
                 >
                   <X className="w-5 h-5" />
@@ -1020,10 +1020,10 @@ export function DataDetailModal({
 
                       {/* Hành động */}
                       <div className="flex items-center justify-end gap-3 pt-4 mt-5 border-t border-slate-100">
-                        <button className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors text-sm font-medium flex items-center gap-2">
+                        <button className="px-4 py-2 rounded-lg transition-colors text-sm font-medium flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                            Bỏ qua lỗi
                         </button>
-                        <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium flex items-center gap-2 shadow-sm">
+                        <button className="px-4 py-2 rounded-lg transition-colors text-sm font-medium flex items-center gap-2 shadow-sm bg-[#155DFC] text-white hover:bg-[#1447E6]">
                            <RefreshCw className="w-4 h-4" />
                            Đồng bộ lại
                         </button>
@@ -1038,7 +1038,7 @@ export function DataDetailModal({
             <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-3 flex-shrink-0 bg-white">
                 <button
                   onClick={() => setSelectedRecord(null)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2 text-sm"
+                  className="px-4 py-2 rounded-lg flex items-center gap-2 text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   title="Đóng chi tiết"
                 >
                   <XCircle className="w-4 h-4" />
@@ -1072,7 +1072,7 @@ export function DataDetailModal({
             </a>
             <button 
               onClick={() => setViewingPdfUrl(null)}
-              className="w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-white/20 text-white rounded-full backdrop-blur-md border border-white/10 transition-all active:scale-90"
+              className="w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-md border-white/10 transition-all active:scale-90 text-[#64748B] hover:bg-[#F1F5F9] border border-[#CBD5E1]"
               title="Đóng trình xem"
             >
               <X className="w-6 h-6" />
@@ -1137,7 +1137,7 @@ export function DataDetailModal({
               <h2 className="text-lg text-slate-900">Chi tiết lỗi đồng bộ</h2>
               <button
                 onClick={() => setShowSyncErrorModal(false)}
-                className="p-1 hover:bg-slate-100 rounded transition-colors"
+                className="p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng modal"
               >
                 <XCircle className="w-5 h-5 text-slate-500" />
@@ -1226,7 +1226,7 @@ export function DataDetailModal({
             <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200">
               <button
                 onClick={() => setShowSyncErrorModal(false)}
-                className="px-4 py-2 text-sm text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 text-sm rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

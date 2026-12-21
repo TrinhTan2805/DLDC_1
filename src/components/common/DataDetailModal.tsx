@@ -213,9 +213,9 @@ export function DataDetailModal({
           <h3 className="text-slate-900">{title}</h3>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
           >
-            <X className="w-5 h-5 text-slate-600" />
+            <X className="w-5 h-5 text-[#64748B]" />
           </button>
         </div>
 
@@ -460,7 +460,7 @@ export function DataDetailModal({
           {onEdit && (
             <button
               onClick={() => onEdit(data)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="px-4 py-2 bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors"
             >
               Chỉnh sửa
             </button>
@@ -475,7 +475,7 @@ export function DataDetailModal({
           )}
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="px-4 py-2 bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors"
           >
             Đóng
           </button>

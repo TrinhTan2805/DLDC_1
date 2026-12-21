@@ -169,14 +169,14 @@ export function SetupCategoryStructure() {
             <>
               <button
                 onClick={handleSaveDraft}
-                className="flex items-center gap-2 px-4 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Save className="w-5 h-5" />
                 Lưu
               </button>
               <button
                 onClick={handleSendApproval}
-                className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Send className="w-5 h-5" />
                 Gửi phê duyệt
@@ -224,7 +224,7 @@ export function SetupCategoryStructure() {
           </div>
           <button
             onClick={() => setShowAddField(true)}
-            className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
             disabled={structureStatus !== 'draft'}
           >
             <Plus className="w-4 h-4" />
@@ -284,14 +284,14 @@ export function SetupCategoryStructure() {
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => setEditingField(field)}
-                        className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+                        className="p-1.5 rounded transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed text-[#D97706] hover:bg-[#FFFBEB]"
                         disabled={structureStatus !== 'draft'}
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteField(field.id)}
-                        className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+                        className="p-1.5 rounded transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed text-[#DC2626] hover:bg-[#FEF2F2]"
                         disabled={structureStatus !== 'draft'}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -431,14 +431,14 @@ export function SetupCategoryStructure() {
                 <button
                   type="button"
                   onClick={handleAddField}
-                  className="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                 >
                   Thêm trường
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowAddField(false)}
-                  className="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>
@@ -563,14 +563,14 @@ export function SetupCategoryStructure() {
                 <button
                   type="button"
                   onClick={handleUpdateField}
-                  className="flex-1 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   Cập nhật
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingField(null)}
-                  className="flex-1 px-4 py-2.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors"
+                  className="flex-1 px-4 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy
                 </button>

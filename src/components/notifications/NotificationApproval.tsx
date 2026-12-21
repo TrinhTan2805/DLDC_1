@@ -295,7 +295,7 @@ export function NotificationApproval() {
                         setSelectedRequest(request);
                         setShowDetailModal(true);
                       }}
-                      className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                      className="p-2 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                       title="Xem chi tiết"
                     >
                       <Eye className="w-4 h-4" />
@@ -307,7 +307,7 @@ export function NotificationApproval() {
                             setSelectedRequest(request);
                             setShowDetailModal(true);
                           }}
-                          className="px-3 py-1.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm"
+                          className="px-3 py-1.5 rounded-lg transition-colors text-sm bg-[#10B981] text-white hover:bg-[#059669]"
                         >
                           Duyệt
                         </button>
@@ -316,7 +316,7 @@ export function NotificationApproval() {
                             setSelectedRequest(request);
                             setShowDetailModal(true);
                           }}
-                          className="px-3 py-1.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors text-sm"
+                          className="px-3 py-1.5 rounded-lg transition-colors text-sm bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                         >
                           Từ chối
                         </button>
@@ -421,19 +421,19 @@ export function NotificationApproval() {
                     setShowDetailModal(false);
                     setRejectReason('');
                   }}
-                  className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-white transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   Đóng
                 </button>
                 <button
                   onClick={() => handleReject(selectedRequest)}
-                  className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                 >
                   Từ chối
                 </button>
                 <button
                   onClick={() => handleApprove(selectedRequest)}
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]"
                 >
                   Duyệt yêu cầu
                 </button>

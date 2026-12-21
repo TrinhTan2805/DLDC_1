@@ -197,7 +197,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
             onClick={onClose} 
             title="Đóng" 
             aria-label="Đóng bảng thiết lập"
-            className="p-1 hover:bg-slate-100 rounded transition-colors"
+            className="p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -467,7 +467,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
                         type="button" 
                         onClick={() => setShowJoinModal(true)} 
                         disabled={isView}
-                        className="px-4 py-2 text-sm text-blue-600 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg flex items-center gap-2 font-medium transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none "
+                        className="px-4 py-2 text-sm rounded-lg flex items-center gap-2 font-medium transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none bg-[#155DFC] text-white hover:bg-[#1447E6]"
                       >
                         <GitMerge className="w-4 h-4" />
                         Thêm bảng liên kết (Join...)
@@ -521,7 +521,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
                                 <td className="px-4 py-2 border-r border-slate-100 font-mono text-xs text-blue-600">{jt.primaryKey}</td>
                                 <td className="px-4 py-2 border-r border-slate-100 font-mono text-xs text-emerald-600">{jt.foreignKey}</td>
                                 <td className="px-4 py-2 text-center">
-                                  <button type="button" disabled={isView} aria-label="Xóa bảng liên kết" title="Xóa bảng liên kết" onClick={() => setJoinedTables(joinedTables.filter(t => t.id !== jt.id))} className="p-1.5 hover:bg-red-50 text-slate-400 hover:text-red-500 rounded transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none ">
+                                  <button type="button" disabled={isView} aria-label="Xóa bảng liên kết" title="Xóa bảng liên kết" onClick={() => setJoinedTables(joinedTables.filter(t => t.id !== jt.id))} className="p-1.5 rounded transition-colors disabled:cursor-not-allowed disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none text-[#DC2626] hover:bg-[#FEF2F2]">
                                     <X className="w-4 h-4 mx-auto" />
                                   </button>
                                 </td>
@@ -786,7 +786,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
                       type="button"
                       onClick={handleTestConnection}
                       disabled={isTestingConnection}
-                      className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg flex items-center gap-2 transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+                      className="px-4 py-2 text-sm font-medium rounded-lg flex items-center gap-2 transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]"
                     >
                       {isTestingConnection ? (
                         <div className="w-4 h-4 border-2 border-slate-400 border-t-slate-700 rounded-full animate-spin" />
@@ -881,7 +881,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
                     <button
  type="button"
  onClick={() => setShowSendConfirm(true)}
- className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-sm rounded-lg shadow-sm transition-colors"
+ className="inline-flex items-center gap-2 px-5 py-2.5 text-sm rounded-lg shadow-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
  >
  <Upload className="w-4 h-4" />
  Gửi trình duyệt
@@ -929,7 +929,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
               <button
                 type="button"
                 onClick={() => { setDraftStatus('draft'); }}
-                className="px-4 py-2 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 flex items-center gap-1.5 font-medium transition-colors"
+                className="px-4 py-2 text-sm rounded-lg flex items-center gap-1.5 font-medium transition-colors text-[#059669] hover:bg-[#ECFDF5] border border-[#CBD5E1]"
                 title="Lưu bản nháp"
               >
                 <Save className="w-4 h-4" /> {isEdit ? 'Lưu thay đổi' : 'Lưu nháp'}
@@ -953,14 +953,14 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
                   <button
                     type="button"
                     onClick={() => { setApprovalDecision('reject'); setShowApprovalConfirm(true); }}
-                    className="px-5 py-2 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 font-medium flex items-center gap-2 shadow-sm transition-all active:scale-95"
+                    className="px-5 py-2 text-sm rounded-lg font-medium flex items-center gap-2 shadow-sm transition-all active:scale-95 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                   >
                     <XCircle className="w-4 h-4" /> Từ chối
                   </button>
                   <button
                     type="button"
                     onClick={() => { setApprovalDecision('approve'); setShowApprovalConfirm(true); }}
-                    className="px-5 py-2 text-sm text-white bg-green-600 rounded-lg hover:bg-green-700 font-medium flex items-center gap-2 shadow-md shadow-green-100 transition-all active:scale-95"
+                    className="px-5 py-2 text-sm rounded-lg font-medium flex items-center gap-2 shadow-md shadow-green-100 transition-all active:scale-95 bg-[#10B981] text-white hover:bg-[#059669]"
                   >
                     <CheckCircle2 className="w-4 h-4" /> Phê duyệt
                   </button>
@@ -1046,7 +1046,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
               <button 
  type="button" 
  onClick={() => { setShowApprovalConfirm(false); setApprovalDecision(null); }} 
- className="px-5 py-2.5 text-sm text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+ className="px-5 py-2.5 text-sm rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
  >
  Quay lại
  </button>
@@ -1094,7 +1094,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
             </div>
             <p className="text-sm text-slate-600 mb-5">Dịch vụ sẽ chuyển sang trạng thái <strong className="text-blue-600">"Đang chờ phê duyệt"</strong> sau khi gửi. Bạn không thể chỉnh sửa cho đến khi có phản hồi.</p>
             <div className="flex gap-2 justify-end">
-              <button type="button" onClick={() => setShowSendConfirm(false)} className="px-4 py-2 text-sm text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">Huỷ</button>
+              <button type="button" onClick={() => setShowSendConfirm(false)} className="px-4 py-2 text-sm rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">Huỷ</button>
               <button type="button" onClick={() => { setShowSendConfirm(false); setShowSentBanner(true); setDraftStatus('pending'); }} className="px-4 py-2 text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 font-medium">✓ Xác nhận gửi</button>
             </div>
           </div>
@@ -1110,7 +1110,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
               <p className="font-semibold text-slate-800 text-sm">Đã gửi yêu cầu phê duyệt thành công!</p>
               <p className="text-xs text-slate-500 mt-0.5">Trạng thái: <span className="text-blue-600 font-medium">Chờ phê duyệt</span> → Người phê duyệt: Nguyễn Văn A</p>
             </div>
-            <button type="button" onClick={() => setShowSentBanner(false)} aria-label="Đóng thông báo" title="Đóng thông báo" className="text-slate-400 hover:text-slate-600 ml-2"><X className="w-4 h-4" /></button>
+            <button type="button" onClick={() => setShowSentBanner(false)} aria-label="Đóng thông báo" title="Đóng thông báo" className="ml-2 text-[#64748B] hover:bg-[#F1F5F9]"><X className="w-4 h-4" /></button>
           </div>
         </div>
       )}
@@ -1124,7 +1124,7 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
                 <GitMerge className="w-4 h-4 text-blue-600" />
                 Cấu hình Bảng liên kết (Join Table)
               </h3>
-              <button type="button" onClick={() => setShowJoinModal(false)} aria-label="Đóng cửa sổ" title="Đóng cửa sổ" className="text-slate-400 hover:text-slate-600">
+              <button type="button" onClick={() => setShowJoinModal(false)} aria-label="Đóng cửa sổ" title="Đóng cửa sổ" className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -1162,8 +1162,8 @@ export function AddProvisionServiceModal({ isOpen, onClose, mode = 'add', data }
               </div>
             </div>
             <div className="px-5 py-3 border-t border-slate-100 bg-slate-50 flex justify-end gap-2">
-              <button type="button" onClick={() => setShowJoinModal(false)} className="px-4 py-2 text-sm text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50">Hủy</button>
-              <button type="button" onClick={() => setShowJoinModal(false)} className="px-4 py-2 text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 font-medium">Thêm liên kết</button>
+              <button type="button" onClick={() => setShowJoinModal(false)} className="px-4 py-2 text-sm rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]">Hủy</button>
+              <button type="button" onClick={() => setShowJoinModal(false)} className="px-4 py-2 text-sm rounded-lg font-medium bg-[#155DFC] text-white hover:bg-[#1447E6]">Thêm liên kết</button>
             </div>
           </div>
         </div>

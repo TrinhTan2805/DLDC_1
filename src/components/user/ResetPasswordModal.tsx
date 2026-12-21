@@ -54,7 +54,7 @@ export function ResetPasswordModal({ isOpen, onClose, user }: ResetPasswordModal
             </div>
             <h2 className="text-slate-900">Reset mật khẩu</h2>
           </div>
-          <button onClick={handleClose} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+          <button onClick={handleClose} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
             <X className="w-6 h-6" />
           </button>
         </div>
@@ -141,14 +141,14 @@ export function ResetPasswordModal({ isOpen, onClose, user }: ResetPasswordModal
               <button
                 onClick={handleClose}
                 disabled={isResetting}
-                className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+                className="px-4 py-2 rounded-lg disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={handleReset}
                 disabled={isResetting}
-                className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 flex items-center gap-2 disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+                className="px-4 py-2 rounded-lg flex items-center gap-2 disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed text-[#475569] hover:bg-[#F1F5F9]"
               >
                 {isResetting ? (
                   <>
@@ -166,7 +166,7 @@ export function ResetPasswordModal({ isOpen, onClose, user }: ResetPasswordModal
           ) : (
             <button
               onClick={handleClose}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+              className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               Đóng
             </button>

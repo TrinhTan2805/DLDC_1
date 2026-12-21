@@ -6,8 +6,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass, normalizeSearch,
   BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK,
-  TOOLTIP_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, DateInput,
-} from '../collection/collectionUi';
+  TOOLTIP_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, DateInput, BTN_CANCEL, BTN_OUTLINE_BLUE } from '../collection/collectionUi';
 
 // Lớp dùng chung theo quy chuẩn (tailieu/docs/compomennt.md) — chỉ dùng nội bộ file này
 const SELECT_CLS = `${INPUT_CLS} cursor-pointer`;
@@ -1310,7 +1309,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                     <button
                       type="button"
                       onClick={() => setSourceFormOpen(true)}
-                      className={BTN_OUTLINE}
+                      className={BTN_PRIMARY}
                     >
                       <Plus className="w-3.5 h-3.5" /> Thêm nguồn
                     </button>
@@ -1374,7 +1373,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                               <button
                                 type="button"
                                 onClick={() => handleRemoveSourceGroupRule(r.fieldName)}
-                                className="text-[#94A3B8] hover:text-[#DC2626] rounded cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors"
+                                className="rounded cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                                 title="Xóa quy tắc"
                                 aria-label="Xóa quy tắc"
                               >
@@ -1414,7 +1413,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                           type="button"
                           onClick={handleAddSourceGroupRule}
                           disabled={!sourceGroupRuleDraft.fieldName}
-                          className={BTN_OUTLINE}
+                          className={BTN_PRIMARY}
                         >
                           <Plus className="w-3.5 h-3.5" /> Thêm
                         </button>
@@ -1425,7 +1424,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                       <button
                         type="button"
                         onClick={resetSourceForm}
-                        className={BTN_OUTLINE}
+                        className={BTN_CANCEL}
                       >
                         Hủy
                       </button>
@@ -1734,7 +1733,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                         <button
                           type="button"
                           onClick={handleAddDldcFieldRow}
-                          className={BTN_OUTLINE}
+                          className={BTN_OUTLINE_BLUE}
                         >
                           <Plus className="w-3.5 h-3.5" /> Thêm trường
                         </button>
@@ -2328,7 +2327,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                       {mergeConfig.hardBlockFields.map(f => (
                         <span key={f} className="inline-flex items-center gap-1.5 h-[26px] px-2 bg-[#EAF3FF] text-[#155DFC] border border-[#BFDBFE] rounded-2xl text-[13px]">
                           {availableFields.find(af => af.fieldName === f)?.displayName || f}
-                          <button type="button" onClick={() => handleRemoveHardBlockField(f)} aria-label="Xóa" className="text-[#155DFC] hover:text-[#DC2626] rounded cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors">
+                          <button type="button" onClick={() => handleRemoveHardBlockField(f)} aria-label="Xóa" className="rounded cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors text-[#DC2626] hover:bg-[#FEF2F2]">
                             <X className="w-3.5 h-3.5" />
                           </button>
                         </span>
@@ -2352,7 +2351,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                         type="button"
                         onClick={() => { handleAddHardBlockField(hardBlockInput); setHardBlockInput(''); }}
                         disabled={!hardBlockInput}
-                        className={BTN_OUTLINE}
+                        className={BTN_PRIMARY}
                       >
                         <Plus className="w-3.5 h-3.5" /> Thêm
                       </button>
@@ -2426,7 +2425,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
                                                 <span className="w-4 text-[12px] text-[#64748B] tabular-nums">{idx + 1}</span>
                                                 <span className="flex-1 text-[13px] text-[#020817] truncate">{s?.name}</span>
                                                 <button type="button" disabled={idx === 0} onClick={() => { const a = [...ordered]; [a[idx - 1], a[idx]] = [a[idx], a[idx - 1]]; apply(a); }} className="p-0.5 rounded text-[#64748B] hover:text-blue-600 disabled:text-[#CBD5E1] disabled:cursor-not-allowed cursor-pointer disabled:!text-[#CBD5E1] disabled:!bg-transparent " aria-label="Lên"><ChevronUp className="w-3.5 h-3.5" /></button>
-                                                <button type="button" disabled={idx === ordered.length - 1} onClick={() => { const a = [...ordered]; [a[idx + 1], a[idx]] = [a[idx], a[idx + 1]]; apply(a); }} className="p-0.5 rounded text-[#64748B] hover:text-blue-600 disabled:text-[#CBD5E1] disabled:cursor-not-allowed cursor-pointer disabled:!text-[#CBD5E1] disabled:!bg-transparent " aria-label="Xuống"><ChevronDown className="w-3.5 h-3.5" /></button>
+                                                <button type="button" disabled={idx === ordered.length - 1} onClick={() => { const a = [...ordered]; [a[idx + 1], a[idx]] = [a[idx], a[idx + 1]]; apply(a); }} className="p-0.5 rounded disabled:text-[#CBD5E1] disabled:cursor-not-allowed cursor-pointer disabled:!text-[#CBD5E1] disabled:!bg-transparent text-[#475569] hover:bg-[#F1F5F9]" aria-label="Xuống"><ChevronDown className="w-3.5 h-3.5" /></button>
                                               </div>
                                             );
                                           })}
@@ -2775,7 +2774,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
 
                     <div className="flex justify-end gap-3 pt-2 border-t border-[#E2E8F0]">
                       <button type="button" onClick={handleCancelRel}
-                        className={BTN_OUTLINE}>
+                        className={BTN_CANCEL}>
                         Hủy
                       </button>
                       <button type="button" onClick={handleSaveRel}
@@ -3101,7 +3100,7 @@ export function MasterDataWizard({ isOpen, onClose, onSubmit, onSaveDraft, initi
             <button
               type="button"
               onClick={handleSaveDraft}
-              className={BTN_OUTLINE}
+              className={BTN_OUTLINE_BLUE}
             >
               Lưu nháp
             </button>

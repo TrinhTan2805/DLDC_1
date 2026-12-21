@@ -38,7 +38,7 @@ export function RestoreVersionModal({
       >
         <div className="flex items-center justify-between p-5 border-b border-slate-100">
           <h3 className="text-[18px] font-bold text-slate-800">Phục hồi phiên bản</h3>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:bg-slate-50 rounded-lg" title="Đóng">
+          <button onClick={onClose} className="p-2 rounded-lg text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -78,10 +78,10 @@ export function RestoreVersionModal({
           </div>
 
           <div className="mt-8 flex gap-3">
-             <button onClick={onClose} className="flex-1 py-2.5 border border-slate-200 text-slate-600 rounded-lg font-medium hover:bg-slate-50 transition-colors">Hủy</button>
+             <button onClick={onClose} className="flex-1 py-2.5 rounded-lg font-medium transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]">Hủy</button>
              <button
  onClick={onConfirm}
- className="flex-1 py-2.5 bg-blue-600 text-white rounded-lg flex items-center justify-center gap-2 hover:bg-blue-700 transition-colors shadow-lg shadow-blue-100"
+ className="flex-1 py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors shadow-lg shadow-blue-100 bg-[#155DFC] text-white hover:bg-[#1447E6]"
  >
                 <Send className="w-4 h-4"/>
                 Gửi yêu cầu

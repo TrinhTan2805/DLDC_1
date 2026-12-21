@@ -38,7 +38,7 @@ export function RecordDetailModal({ isOpen, onClose, recordData, columns }: Reco
           <h2 className="text-xl font-bold text-slate-800">Chi tiết bản ghi</h2>
           <button 
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors focus:outline-none"
+            className="p-2 rounded-full transition-colors focus:outline-none text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -73,7 +73,7 @@ export function RecordDetailModal({ isOpen, onClose, recordData, columns }: Reco
         <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end">
           <button 
             onClick={onClose}
-            className="px-4 py-2 flex items-center gap-2 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-200"
+            className="px-4 py-2 flex items-center gap-2 rounded-lg text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-slate-200 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             <X className="w-4 h-4" /> Đóng
           </button>

@@ -124,15 +124,15 @@ export function CategoryPublishPage() {
                   <td className="px-4 py-3 text-sm">{getStatusBadge(item.status)}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded" title="Xem">
+                      <button className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem">
                         <Eye className="w-4 h-4" />
                       </button>
                       {item.status === 'published' ? (
-                        <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded" title="Cập nhật">
+                        <button className="p-1.5 rounded text-[#475569] hover:bg-[#F1F5F9]" title="Cập nhật">
                           <RefreshCw className="w-4 h-4" />
                         </button>
                       ) : (
-                        <button className="p-1.5 text-green-600 hover:bg-green-50 rounded" title="Công khai">
+                        <button className="p-1.5 rounded text-[#059669] hover:bg-[#ECFDF5]" title="Công khai">
                           <Share2 className="w-4 h-4" />
                         </button>
                       )}

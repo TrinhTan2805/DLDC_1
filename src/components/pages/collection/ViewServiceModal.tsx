@@ -9,7 +9,7 @@ import {
 import { initialSourceSystems } from './mockSourceSystems';
 import { Portal } from '../../common/Portal';
 import { toast } from 'sonner';
-import { Badge, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_PAGE, BTN_PAGE_IDLE, BTN_GHOST_ICON, tabClass, INPUT_CLS, SECTION_TITLE, CARD_CLS, FIELD_LABEL, FIELD_VALUE, LABEL_CLS, REQUIRED_MARK, Pagination, resolveConnectionType, GROUP_TITLE } from './collectionUi';
+import { Badge, BTN_PRIMARY, BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_DESTRUCTIVE, BTN_CANCEL, BTN_PAGE, BTN_PAGE_IDLE, BTN_ICON_CLOSE, BTN_ICON_ACTION, tabClass, INPUT_CLS, SECTION_TITLE, CARD_CLS, FIELD_LABEL, FIELD_VALUE, LABEL_CLS, REQUIRED_MARK, Pagination, resolveConnectionType, GROUP_TITLE } from './collectionUi';
 
 // Định dạng dung lượng dữ liệu suy ra từ số bản ghi (dùng khi dịch vụ chưa có sẵn dataSize)
 const formatDataSize = (records: number) => {
@@ -76,7 +76,7 @@ export function ViewServiceModal({ isOpen, onClose, service, initialTab }: ViewS
                 <ChevronRight className="w-3 h-3" />
                 <span>Chi tiết dịch vụ</span>
               </div>
-              <button onClick={onClose} aria-label="Đóng" title="Đóng" className={BTN_GHOST_ICON}>
+              <button onClick={onClose} aria-label="Đóng" title="Đóng" className={BTN_ICON_CLOSE}>
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -144,18 +144,18 @@ export function ViewServiceModal({ isOpen, onClose, service, initialTab }: ViewS
                     Xóa cấu trúc
                   </button>
                   <div className="flex items-center gap-3">
-                    <button className={BTN_OUTLINE}>
+                    <button className={BTN_OUTLINE_BLUE}>
                       <Download className="w-4 h-4" />
                       Nạp cấu trúc
                     </button>
-                    <button onClick={handleEdit} className={BTN_PRIMARY}>
+                    <button onClick={handleEdit} className={BTN_OUTLINE}>
                       <Edit className="w-4 h-4" />
                       Sửa cấu trúc
                     </button>
                   </div>
                 </>
               ) : (
-                <button onClick={handleEdit} className={`${BTN_PRIMARY} ml-auto`}>
+                <button onClick={handleEdit} className={`${BTN_OUTLINE} ml-auto`}>
                   <Edit className="w-4 h-4" /> Chỉnh sửa
                 </button>
               )}
@@ -174,7 +174,7 @@ export function ViewServiceModal({ isOpen, onClose, service, initialTab }: ViewS
                   </div>
                   Ngừng hoạt động
                 </h3>
-                <button onClick={() => setShowInactiveModal(false)} aria-label="Đóng" className={BTN_GHOST_ICON}>
+                <button onClick={() => setShowInactiveModal(false)} aria-label="Đóng" className={BTN_ICON_CLOSE}>
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -206,7 +206,7 @@ export function ViewServiceModal({ isOpen, onClose, service, initialTab }: ViewS
               <div className="px-6 py-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex justify-end gap-3">
                 <button
                   onClick={() => setShowInactiveModal(false)}
-                  className={BTN_OUTLINE}
+                  className={BTN_CANCEL}
                 >
                   Hủy bỏ
                 </button>
@@ -217,7 +217,7 @@ export function ViewServiceModal({ isOpen, onClose, service, initialTab }: ViewS
                     setShowInactiveModal(false);
                     setInactiveReason('');
                   }}
-                  className={BTN_PRIMARY}
+                  className={BTN_DESTRUCTIVE}
                 >
                   Xác nhận ngừng
                 </button>
@@ -510,7 +510,7 @@ function AttachmentCard({ name, size, content, mime }: { name: string; size?: st
         <span className="block truncate text-[13px] font-medium text-[#020817]">{name}</span>
         {size && <span className="block text-[12px] text-[#64748B]">{size}</span>}
       </span>
-      <button type="button" title="Tải xuống" aria-label={`Tải xuống ${name}`} onClick={() => downloadText(name, content, mime)} className={BTN_GHOST_ICON}>
+      <button type="button" title="Tải xuống" aria-label={`Tải xuống ${name}`} onClick={() => downloadText(name, content, mime)} className={BTN_ICON_ACTION}>
         <Download className="w-4 h-4" />
       </button>
     </div>
@@ -544,7 +544,7 @@ function ViewReceiveConnection({ format }: { format: 'JSON' | 'XML' }) {
         {isJson ? (
           <div className="relative">
             <pre className="max-h-[320px] overflow-auto custom-scrollbar p-4 pr-12 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[12px] leading-5 text-[#020817] font-mono whitespace-pre-wrap break-words">{SAMPLE_JSON}</pre>
-            <button type="button" title="Sao chép" aria-label="Sao chép dữ liệu JSON mẫu" onClick={copy} className={`absolute top-2 right-3 bg-white ${BTN_GHOST_ICON}`}>
+            <button type="button" title="Sao chép" aria-label="Sao chép dữ liệu JSON mẫu" onClick={copy} className={`absolute top-2 right-3 bg-white ${BTN_ICON_ACTION} !text-[#0891B2] hover:!bg-[#ECFEFF]`}>
               <Copy className="w-4 h-4" />
             </button>
           </div>
@@ -1098,7 +1098,7 @@ function TabHistory({ onGoToMapping }: { onGoToMapping?: () => void }) {
                   {log.hasDetails && (
                     <button
                       onClick={() => setSelectedLogId(log.id)}
-                      className="mt-2 text-blue-600 hover:text-blue-700 text-[13px] font-medium flex items-center gap-1 transition-colors">
+                      className="mt-2 h-8 px-3 rounded-lg border border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8] text-[13px] font-medium inline-flex items-center gap-1 transition-colors">
                       <Eye className="w-3 h-3" /> Xem chi tiết
                     </button>
                   )}
@@ -1111,7 +1111,7 @@ function TabHistory({ onGoToMapping }: { onGoToMapping?: () => void }) {
 
       <div className="flex items-center justify-between mt-6">
         <div className="flex justify-center w-full px-4 mb-1">
-          <button className="p-2 bg-white border border-slate-200 rounded-full text-slate-500 shadow-sm hover:shadow hover:bg-slate-50 transition-all mt-4 absolute left-1/2 -translate-x-1/2 z-10 bottom-0">
+          <button className="p-2 bg-white border border-slate-200 rounded-full text-[#475569] shadow-sm hover:shadow hover:bg-[#F1F5F9] hover:text-[#155DFC] transition-all mt-4 absolute left-1/2 -translate-x-1/2 z-10 bottom-0">
             <ChevronDown className="w-4 h-4" />
           </button>
         </div>
@@ -1137,7 +1137,7 @@ function ErrorDetailView({ log, onBack, onGoToMapping }: any) {
   return (
     <div className="animate-in fade-in duration-300">
       <div className="flex items-center gap-4 mb-6 pb-4 border-b border-slate-100">
-        <button onClick={onBack} aria-label="Quay lại" title="Quay lại" className={`-ml-2 ${BTN_GHOST_ICON}`}>
+        <button onClick={onBack} aria-label="Quay lại" title="Quay lại" className={`-ml-2 ${BTN_ICON_ACTION}`}>
           <ArrowRight className="w-5 h-5 rotate-180" />
         </button>
         <div>
@@ -1208,7 +1208,7 @@ function ErrorDetailView({ log, onBack, onGoToMapping }: any) {
               <button className={BTN_OUTLINE}>
                 Bỏ qua
               </button>
-              <button onClick={onGoToMapping} className={BTN_PRIMARY}>
+              <button onClick={onGoToMapping} className={BTN_OUTLINE}>
                 <Shield className="w-4 h-4" /> Cấu hình ánh xạ ngay
               </button>
             </div>

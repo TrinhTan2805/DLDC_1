@@ -641,7 +641,7 @@ export function APIManagementPage() {
                 <option value="error">Lỗi</option>
               </select>
               <button
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2 whitespace-nowrap"
+                className="px-4 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 <FileDown className="w-4 h-4" />
                 Xuất dữ liệu
@@ -736,7 +736,7 @@ export function APIManagementPage() {
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
                             <button
-                              className="p-1.5 text-blue-600 hover:bg-blue-50 rounded"
+                              className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem chi tiết"
                               aria-label={`Xem chi tiết API ${api.name}`}
                               onClick={() => {
@@ -747,7 +747,7 @@ export function APIManagementPage() {
                               <Eye className="w-4 h-4" />
                             </button>
                             <button
-                              className="p-1.5 text-amber-600 hover:bg-amber-50 rounded"
+                              className="p-1.5 rounded text-[#D97706] hover:bg-[#FFFBEB]"
                               title="Chỉnh sửa"
                               aria-label={`Chỉnh sửa API ${api.name}`}
                               onClick={() => {
@@ -773,7 +773,7 @@ export function APIManagementPage() {
                             {/* Export dropdown for single API */}
                             <div className="relative">
                               <button
-                                className="p-1.5 text-purple-600 hover:bg-purple-50 rounded"
+                                className="p-1.5 rounded text-[#0891B2] hover:bg-[#ECFEFF]"
                                 title="Xuất dữ liệu"
                                 onClick={() => setExportDropdownId(exportDropdownId === api.id ? null : api.id)}
                               >
@@ -824,7 +824,7 @@ export function APIManagementPage() {
 
                             {api.publishStatus === 'published' ? (
                               <button
-                                className="p-1.5 text-red-600 hover:bg-red-50 rounded"
+                                className="p-1.5 rounded text-[#64748B] hover:bg-[#F1F5F9]"
                                 title="Hủy công bố"
                                 onClick={() => {
                                   setSelectedAPI(api);
@@ -847,7 +847,7 @@ export function APIManagementPage() {
                               </button>
                             )}
                             <button
-                              className="p-1.5 text-red-600 hover:bg-red-50 rounded"
+                              className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                               title="Xóa"
                               aria-label={`Xóa API ${api.name}`}
                               onClick={() => {
@@ -875,7 +875,7 @@ export function APIManagementPage() {
                   <h2 className="text-slate-900">Thêm API mới</h2>
                   <button
                     onClick={() => setShowAddModal(false)}
-                    className="text-slate-400 hover:text-slate-600"
+                    className="text-[#64748B] hover:bg-[#F1F5F9]"
                     title="Đóng"
                     aria-label="Đóng bảng thêm API"
                   >
@@ -914,7 +914,7 @@ export function APIManagementPage() {
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => setShowAddModal(false)}
-                      className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                      className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                     >
                       Hủy
                     </button>
@@ -923,7 +923,7 @@ export function APIManagementPage() {
                         // Handle save logic here
                         setShowAddModal(false);
                       }}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                     >
                       <Save className="w-4 h-4" />
                       Lưu
@@ -942,7 +942,7 @@ export function APIManagementPage() {
                   <h2 className="text-slate-900">Chỉnh sửa API</h2>
                   <button
                     onClick={() => setShowEditModal(false)}
-                    className="text-slate-400 hover:text-slate-600"
+                    className="text-[#64748B] hover:bg-[#F1F5F9]"
                     title="Đóng bản chỉnh sửa"
                     aria-label="Đóng bản chỉnh sửa"
                   >
@@ -986,7 +986,7 @@ export function APIManagementPage() {
                                 setShowEditModal(false);
                                 setShowUnpublishModal(true);
                               }}
-                              className="px-3 py-1.5 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-1.5"
+                              className="px-3 py-1.5 text-sm rounded-lg flex items-center gap-1.5 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               Hủy công bố
@@ -1029,7 +1029,7 @@ export function APIManagementPage() {
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => setShowEditModal(false)}
-                      className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                      className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                     >
                       Hủy
                     </button>
@@ -1038,7 +1038,7 @@ export function APIManagementPage() {
                         // Handle update logic here
                         setShowEditModal(false);
                       }}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                     >
                       <Save className="w-4 h-4" />
                       Cập nhật
@@ -1057,7 +1057,7 @@ export function APIManagementPage() {
                   <h2 className="text-slate-900">Chi tiết API</h2>
                   <button
                     onClick={() => setShowViewModal(false)}
-                    className="text-slate-400 hover:text-slate-600"
+                    className="text-[#64748B] hover:bg-[#F1F5F9]"
                     title="Đóng chi tiết"
                     aria-label="Đóng bảng chi tiết API"
                   >
@@ -1221,7 +1221,7 @@ export function APIManagementPage() {
                 <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
                   <button
                     onClick={() => setShowViewModal(false)}
-                    className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                    className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     Đóng
                   </button>
@@ -1238,7 +1238,7 @@ export function APIManagementPage() {
                   <h2 className="text-slate-900">Xác nhận xóa</h2>
                   <button
                     onClick={() => setShowDeleteModal(false)}
-                    className="text-slate-400 hover:text-slate-600"
+                    className="text-[#64748B] hover:bg-[#F1F5F9]"
                     title="Hủy"
                     aria-label="Đóng bảng xóa hồ sơ"
                   >
@@ -1253,7 +1253,7 @@ export function APIManagementPage() {
                 <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
                   <button
                     onClick={() => setShowDeleteModal(false)}
-                    className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                    className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                   >
                     Hủy
                   </button>
@@ -1262,7 +1262,7 @@ export function APIManagementPage() {
                       // Handle delete logic here
                       setShowDeleteModal(false);
                     }}
-                    className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+                    className="px-4 py-2 rounded-lg bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                   >
                     Xóa
                   </button>
@@ -1279,7 +1279,7 @@ export function APIManagementPage() {
                   <h2 className="text-slate-900">Xác nhận công bố</h2>
                   <button
                     onClick={() => setShowPublishModal(false)}
-                    className="text-slate-400 hover:text-slate-600"
+                    className="text-[#64748B] hover:bg-[#F1F5F9]"
                     title="Đóng cửa sổ"
                     aria-label="Đóng xác nhận công bố"
                   >
@@ -1304,7 +1304,7 @@ export function APIManagementPage() {
                 <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
                   <button
                     onClick={() => setShowPublishModal(false)}
-                    className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                    className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                   >
                     Hủy
                   </button>
@@ -1337,7 +1337,7 @@ export function APIManagementPage() {
                   <h2 className="text-slate-900">Xác nhận hủy công bố</h2>
                   <button
                     onClick={() => setShowUnpublishModal(false)}
-                    className="text-slate-400 hover:text-slate-600"
+                    className="text-[#64748B] hover:bg-[#F1F5F9]"
                     title="Đóng cửa sổ"
                     aria-label="Đóng xác nhận hủy công bố"
                   >
@@ -1362,7 +1362,7 @@ export function APIManagementPage() {
                 <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
                   <button
                     onClick={() => setShowUnpublishModal(false)}
-                    className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                    className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
                   >
                     Hủy
                   </button>
@@ -1420,7 +1420,7 @@ export function APIManagementPage() {
               </div>
               <button
                 onClick={() => setShowMonitorModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
                 title="Đóng cửa sổ"
                 aria-label="Đóng bảng giám sát"
               >
@@ -1570,7 +1570,7 @@ export function APIManagementPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowMonitorModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

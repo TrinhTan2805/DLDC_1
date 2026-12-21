@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Search, Eye, Download, User, Activity, Monitor, Filter, X, Calendar, ChevronLeft, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge, TruncatedText, RowIconAction, BTN_FOCUS, BTN_OUTLINE, BTN_PAGE, BTN_PAGE_IDLE, BTN_GHOST_ICON, INPUT_CLS, FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, DATE_BOX_CLS, normalizeSearch, Pagination, DateInput, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, TABLE_WRAP_CLS } from './collectionUi';
+import { Badge, TruncatedText, RowIconAction, BTN_FOCUS, BTN_OUTLINE, BTN_PAGE, BTN_PAGE_IDLE, BTN_ICON_CLOSE, INPUT_CLS, FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, DATE_BOX_CLS, normalizeSearch, Pagination, DateInput, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS, TABLE_WRAP_CLS } from './collectionUi';
 
 // yyyy-MM-dd HH:mm:ss -> [dd/MM/yyyy, HH:mm:ss] (mục 5.3: ngày dd/MM/yyyy, giờ xuống dòng)
 const formatDateTime = (ts: string): [string, string] => {
@@ -406,7 +406,7 @@ export function LogManagement({ initialOpenLogId }: { initialOpenLogId?: number 
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-white shrink-0">
               <h2 className="text-[16px] font-semibold text-[#020817]">Chi tiết nhật ký</h2>
-              <button onClick={closeDetail} aria-label="Đóng" title="Đóng" className={BTN_GHOST_ICON}>
+              <button onClick={closeDetail} aria-label="Đóng" title="Đóng" className={BTN_ICON_CLOSE}>
                 <X className="w-5 h-5" />
               </button>
             </div>

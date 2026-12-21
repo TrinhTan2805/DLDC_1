@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Search, FileDown, CheckCircle, Table as TableIcon, Filter, AlertCircle, RefreshCw, Layers, Database, LayoutTemplate, Key, Trash2, Plus, Copy, Code } from 'lucide-react';
-import { Badge, RowIconAction, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, SECTION_TITLE, DateInput } from '../../collection/collectionUi';
+import { Badge, RowIconAction, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, SECTION_TITLE, DateInput, BTN_CANCEL } from '../../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
 
@@ -770,7 +770,7 @@ export function ProvisionRequestExportModal({ isOpen, onClose, requestData, onCo
 
         {/* Footer (mục 5.4) */}
         <div className="flex items-center justify-end gap-3 px-6 py-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex-shrink-0">
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>
             Hủy bỏ
           </button>
           {activeStep === 1 && (
@@ -787,7 +787,7 @@ export function ProvisionRequestExportModal({ isOpen, onClose, requestData, onCo
                 type="button"
                 onClick={handleConfirm}
                 disabled={isGenerating}
-                className={`${BTN_PRIMARY} min-w-[160px]`}
+                className={`${BTN_PRIMARY} min-w-[160px] text-[#475569] hover:bg-[#F1F5F9] disabled:text-[#94A3B8] disabled:bg-transparent disabled:cursor-not-allowed`}
               >
                 {isGenerating ? (
                   <>

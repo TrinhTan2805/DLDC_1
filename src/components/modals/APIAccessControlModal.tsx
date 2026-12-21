@@ -95,7 +95,7 @@ export function APIAccessControlModal({ isOpen, service, onClose, onSave }: APIA
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -200,7 +200,7 @@ export function APIAccessControlModal({ isOpen, service, onClose, onSave }: APIA
                     setShowAddForm(false);
                     setNewRule({ organization: '', permissions: [], rateLimit: 1000, expiryDate: '' });
                   }}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268] transition-colors"
                 >
                   Hủy
                 </button>
@@ -244,7 +244,7 @@ export function APIAccessControlModal({ isOpen, service, onClose, onSave }: APIA
                   </div>
                   <button
                     onClick={() => setAccessRules(accessRules.filter(r => r.id !== rule.id))}
-                    className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    className="p-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -286,7 +286,7 @@ export function APIAccessControlModal({ isOpen, service, onClose, onSave }: APIA
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
             <button
               onClick={onClose}
-              className="px-6 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-6 py-2.5 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               Đóng
             </button>
@@ -295,7 +295,7 @@ export function APIAccessControlModal({ isOpen, service, onClose, onSave }: APIA
                 onSave(accessRules);
                 onClose();
               }}
-              className="px-6 py-2.5 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
+              className="px-6 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               Lưu thay đổi
             </button>

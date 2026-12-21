@@ -7,8 +7,7 @@ import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass,
   BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON,
   INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-  normalizeSearch
-} from '../collection/collectionUi';
+  normalizeSearch, BTN_CANCEL, BTN_SUCCESS } from '../collection/collectionUi';
 
 // --- Lớp giao diện dùng chung trong file (compomennt.md 5.3, 5.4) ---
 const TH = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px]';
@@ -949,7 +948,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                 setIsSubmitting(false);
                 setIsApproving(false);
               }}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy
             </button>
@@ -1246,7 +1245,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                     setShowAddModal(false);
                     resetAddForm();
                   }}
-                  className={BTN_OUTLINE}
+                  className={BTN_CANCEL}
                 >
                   Hủy
                 </button>
@@ -1310,7 +1309,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
               <button
                 type="button"
                 onClick={() => setShowPublishModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -1354,14 +1353,14 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
               <button
                 type="button"
                 onClick={() => setShowUnpublishModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
               <button
                 type="button"
                 onClick={confirmUnpublish}
-                className={BTN_DESTRUCTIVE}
+                className={BTN_PRIMARY}
               >
                 Xác nhận
               </button>
@@ -1621,7 +1620,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                     setSubmitActiveTab('category');
                     setIsApproving(true);
                   }}
-                  className={BTN_PRIMARY}
+                  className={BTN_SUCCESS}
                 >
                   <CheckCircle className="w-4 h-4" />
                   Phê duyệt
@@ -1921,7 +1920,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                     setShowEditModal(false);
                     setSelectedItem(null);
                   }}
-                  className={BTN_OUTLINE}
+                  className={BTN_CANCEL}
                 >
                   Hủy
                 </button>
@@ -1953,7 +1952,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
               <button
                 type="button"
                 onClick={() => setShowBulkPublishModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -1984,7 +1983,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
               <button
                 type="button"
                 onClick={() => setShowBulkUnpublishModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -2015,7 +2014,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
               <button
                 type="button"
                 onClick={() => setShowBulkApprovalModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -2095,7 +2094,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                   setShowPublishFromModalModal(false);
                   setSelectedItem(null);
                 }}
-                className={BTN_OUTLINE}
+                className={selectedItem.approvalStatus !== 'approved' ? BTN_OUTLINE : BTN_CANCEL}
               >
                 {selectedItem.approvalStatus !== 'approved' ? 'Đóng' : 'Hủy'}
               </button>
@@ -2197,7 +2196,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                   setApprovalNote('');
                   setSelectedItem(null);
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -2271,7 +2270,7 @@ export function OpenDataCategoryPage({ categoryName, categoryId }: OpenDataCateg
                   setRejectReason('');
                   setSelectedItem(null);
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>

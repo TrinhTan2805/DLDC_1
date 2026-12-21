@@ -393,7 +393,7 @@ export function StructureLoadingConfig() {
           <button
             type="button"
             onClick={() => setIsDataLoaded(true)}
-            className="px-6 py-2.5 mt-2 bg-blue-600 text-white rounded-lg text-[13px] font-medium hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-sm"
+            className="px-6 py-2.5 mt-2 bg-white border border-[#155DFC] text-[#155DFC] rounded-lg text-[13px] font-medium hover:border-[#1447E6] hover:text-[#1447E6] transition-colors flex items-center gap-2"
           >
             <Database className="w-4 h-4" />
             Nạp cấu trúc

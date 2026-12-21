@@ -13,7 +13,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import { ConfirmModal } from '../../common/ConfirmModal';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON,
-  ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, isoToDisplayDate
+  ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, isoToDisplayDate, BTN_CANCEL
 } from '../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
@@ -96,7 +96,7 @@ const formatDateTime = (dateStr: string) => {
   return dateStr;
 };
 
-// ── Tab Phân quyền truy cập: mức truy cập + CSDL của API (log 286) ──
+// ── Tab Phân quyền truy cập: mức truy cập + CSDL của API (log 288) ──
 // Công khai = không phân quyền, mọi API key hợp lệ đều gọi được; chỉ API Hạn chế mới cấp quyền cho đơn vị.
 type AccessLevel = 'Công khai' | 'Hạn chế';
 const API_ACCESS_META: Record<string, { accessLevel: AccessLevel; csdl: string }> = {
@@ -219,7 +219,7 @@ export function DataProvisionApiManagementPage() {
 
   const [searchTerm, setSearchTerm] = useState('');
   const [apiSearchTerm, setApiSearchTerm] = useState('');
-  // Tab Phân quyền: lọc theo mức truy cập + tình trạng phân quyền, nhóm theo CSDL (log 286)
+  // Tab Phân quyền: lọc theo mức truy cập + tình trạng phân quyền, nhóm theo CSDL (log 288)
   const [accessLevelFilter, setAccessLevelFilter] = useState<AccessLevel | 'all'>('Hạn chế');
   const [grantFilter, setGrantFilter] = useState<'all' | 'none' | 'granted'>('all');
   const [groupLimits, setGroupLimits] = useState<Record<string, number>>({});
@@ -287,7 +287,7 @@ export function DataProvisionApiManagementPage() {
   const [deleteConfirmApi, setDeleteConfirmApi] = useState<{ id: string; name: string } | null>(null);
   // Xác nhận thu hồi quyền / xóa tài khoản (thay window.confirm bằng ConfirmModal dùng chung)
   const [revokePermissionId, setRevokePermissionId] = useState<string | null>(null);
-  // Sửa quyền: chỉ sửa thời hạn hiệu lực, đơn vị khóa (theo site dev — log 286)
+  // Sửa quyền: chỉ sửa thời hạn hiệu lực, đơn vị khóa (theo site dev — log 288)
   const [editPermission, setEditPermission] = useState<any | null>(null);
   const [deleteAccountId, setDeleteAccountId] = useState<string | null>(null);
 
@@ -1080,7 +1080,7 @@ export function DataProvisionApiManagementPage() {
             {activeTab === 'phan_quyen' && (
               <div className="grid lg:grid-cols-[360px_minmax(0,1fr)] gap-4 items-start">
 
-                {/* Cột trái: Danh sách dịch vụ API dạng tab dọc — lọc mức truy cập / chưa phân quyền, nhóm theo CSDL (log 286) */}
+                {/* Cột trái: Danh sách dịch vụ API dạng tab dọc — lọc mức truy cập / chưa phân quyền, nhóm theo CSDL (log 288) */}
                 <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden lg:sticky lg:top-4">
                   <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between gap-2">
                     <h4 className="text-[14px] font-medium text-[#020817]">Danh sách dịch vụ API</h4>
@@ -1260,7 +1260,7 @@ export function DataProvisionApiManagementPage() {
                     </div>
                   ) : (
                   <div className="p-4">
-                  {/* Cột bảng theo site dev: STT · Đơn vị · Phạm vi dữ liệu · Hiệu lực từ · Hiệu lực đến · Thao tác (log 286) */}
+                  {/* Cột bảng theo site dev: STT · Đơn vị · Phạm vi dữ liệu · Hiệu lực từ · Hiệu lực đến · Thao tác (log 288) */}
                   <div className={TABLE_WRAP}>
                     <div className="overflow-x-auto">
                       <table className={TABLE_CLS}>
@@ -1535,14 +1535,14 @@ export function DataProvisionApiManagementPage() {
               <button
                 type="button"
                 onClick={() => setConfirmRefreshAccountId(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>
               <button
                 type="button"
                 onClick={() => executeRefreshToken(confirmRefreshAccountId)}
-                className={BTN_DESTRUCTIVE}
+                className={BTN_PRIMARY}
               >
                 Xác nhận Làm mới
               </button>
@@ -1576,7 +1576,7 @@ export function DataProvisionApiManagementPage() {
                     navigator.clipboard.writeText(newTokenResult.token);
                     triggerToast('Đã sao chép App Key!');
                   }}
-                  className={`${BTN_GHOST_ICON} shrink-0`}
+                  className={`${BTN_GHOST_ICON} shrink-0 text-[#0891B2] hover:bg-[#ECFEFF]`}
                   aria-label="Sao chép"
                   title="Sao chép"
                 >
@@ -1626,7 +1626,7 @@ export function DataProvisionApiManagementPage() {
               <button
                 type="button"
                 onClick={() => setStatusConfirmData(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>
@@ -1686,7 +1686,7 @@ export function DataProvisionApiManagementPage() {
               <button
                 type="button"
                 onClick={() => setDeleteConfirmApi(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>

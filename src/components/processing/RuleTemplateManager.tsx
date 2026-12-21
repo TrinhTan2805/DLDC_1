@@ -119,7 +119,7 @@ export function RuleTemplateManager() {
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Plus className="w-4 h-4" />
           Tạo template mới
@@ -172,7 +172,7 @@ export function RuleTemplateManager() {
               <Upload className="w-4 h-4 text-slate-600" />
               <span className="text-sm text-slate-700">Import từ file</span>
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+            <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
               <Download className="w-4 h-4 text-slate-600" />
               <span className="text-sm text-slate-700">Export tất cả</span>
             </button>
@@ -261,20 +261,20 @@ export function RuleTemplateManager() {
                 </button>
                 <button
                   onClick={() => handleCopyTemplate(template)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors text-[#0891B2] hover:bg-[#ECFEFF] border border-[#CBD5E1]"
                   title="Sao chép template"
                 >
                   <Copy className="w-4 h-4 text-slate-600" />
                 </button>
                 <button
                   onClick={() => setSelectedTemplate(template)}
-                  className="px-4 py-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors text-[#D97706] hover:bg-[#FFFBEB] border border-[#CBD5E1]"
                   title="Chỉnh sửa"
                 >
                   <Edit className="w-4 h-4 text-slate-600" />
                 </button>
                 <button
-                  className="px-4 py-2 border border-red-200 rounded-lg hover:bg-red-50 transition-colors"
+                  className="px-4 py-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2] border border-[#CBD5E1]"
                   title="Xóa"
                 >
                   <Trash2 className="w-4 h-4 text-red-600" />
@@ -295,7 +295,7 @@ export function RuleTemplateManager() {
           </p>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="px-6 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             Tạo template đầu tiên
           </button>
@@ -341,7 +341,7 @@ export function RuleTemplateManager() {
             <div className="flex gap-3 justify-end">
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -350,7 +350,7 @@ export function RuleTemplateManager() {
                   setShowCreateModal(false);
                   alert('✅ Đã tạo template mới');
                 }}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 Tạo template
               </button>
@@ -402,7 +402,7 @@ export function RuleTemplateManager() {
             <div className="px-6 py-4 border-t border-slate-200 flex gap-3 justify-end">
               <button
                 onClick={() => setSelectedTemplate(null)}
-                className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -411,7 +411,7 @@ export function RuleTemplateManager() {
                   setSelectedTemplate(null);
                   alert('✅ Đã lưu thay đổi template');
                 }}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 Lưu thay đổi
               </button>

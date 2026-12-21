@@ -65,7 +65,7 @@ export function OpenDataCategoryGrid({
                   <div className="flex items-center justify-center gap-1">
                     <button
                       onClick={() => onViewDetail(item)}
-                      className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg transition-colors cursor-pointer text-[#155DFC] hover:bg-[#EFF6FF]"
                       title="Xem chi tiết"
                     >
                       <Eye className="w-4 h-4" />
@@ -73,7 +73,7 @@ export function OpenDataCategoryGrid({
                     {activeTab === 'category' && (
                       <button
                         onClick={() => onViewVersion && onViewVersion(item)}
-                        className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg transition-colors cursor-pointer text-[#7C3AED] hover:bg-[#F5F3FF]"
                         title="Lịch sử phiên bản"
                       >
                         <History className="w-4 h-4" />

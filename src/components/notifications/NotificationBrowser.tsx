@@ -132,7 +132,7 @@ export function NotificationBrowser() {
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Plus className="w-4 h-4" />
           Tạo thông báo mới
@@ -202,7 +202,7 @@ export function NotificationBrowser() {
             <option value="scheduled">Đã lên lịch</option>
             <option value="draft">Nháp</option>
           </select>
-          <button className="flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
             <Download className="w-4 h-4" />
             Xuất Excel
           </button>
@@ -287,7 +287,7 @@ export function NotificationBrowser() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
                         <button
-                          className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                          className="p-2 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                           title="Xem chi tiết"
                           onClick={() => {
                             setSelectedNotification(notification);
@@ -297,7 +297,7 @@ export function NotificationBrowser() {
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-2 text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
+                          className="p-2 rounded-lg transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                           title="Chỉnh sửa"
                           onClick={() => {
                             setSelectedNotification(notification);
@@ -306,7 +306,7 @@ export function NotificationBrowser() {
                         >
                           <Edit className="w-4 h-4" />
                         </button>
-                        <button className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Xóa">
+                        <button className="p-2 rounded-lg transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -421,14 +421,14 @@ export function NotificationBrowser() {
             <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-end gap-3">
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-white transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
-              <button className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu
               </button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Gửi thông báo
               </button>
             </div>
@@ -541,14 +541,14 @@ export function NotificationBrowser() {
             <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-end gap-3">
               <button
                 onClick={() => setShowViewModal(false)}
-                className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-white transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
-              <button className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu
               </button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Gửi thông báo
               </button>
             </div>
@@ -661,14 +661,14 @@ export function NotificationBrowser() {
             <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-end gap-3">
               <button
                 onClick={() => setShowEditModal(false)}
-                className="px-4 py-2 border border-slate-300 rounded-lg hover:bg-white transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
-              <button className="px-4 py-2 bg-slate-600 text-white rounded-lg hover:bg-slate-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu
               </button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Gửi thông báo
               </button>
             </div>

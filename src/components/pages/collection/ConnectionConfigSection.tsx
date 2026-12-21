@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronUp, Upload, Info, Eye, Plus, Trash2, Database, Ban, FileText } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip';
 import {
-  INPUT_CLS, LABEL_CLS, REQUIRED_MARK, GROUP_TITLE, BTN_OUTLINE, BTN_FOCUS, TOOLTIP_CLS, RowIconAction,
+  INPUT_CLS, LABEL_CLS, REQUIRED_MARK, GROUP_TITLE, BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_PRIMARY, BTN_FOCUS, TOOLTIP_CLS, RowIconAction,
 } from './collectionUi';
 
 interface ConnectionConfigSectionProps {
@@ -141,7 +141,7 @@ const KeyValueTable = ({ rows, onChange, keyPlaceholder = 'Key', valuePlaceholde
         </table>
       </div>
       <div className="flex justify-end mt-2">
-        <button type="button" onClick={() => onChange([...rows, newRow()])} className={BTN_OUTLINE}>
+        <button type="button" onClick={() => onChange([...rows, newRow()])} className={BTN_PRIMARY}>
           <Plus className="w-4 h-4" /> Thêm mới
         </button>
       </div>
@@ -270,7 +270,7 @@ const RequestEditor = ({ idPrefix, label, urlPlaceholder }: { idPrefix: string; 
             {bodyMode === 'raw' ? (
               <div>
                 <div className="flex justify-end mb-1">
-                  <button type="button" onClick={formatJson} disabled={!bodyRaw.trim()} className={`h-8 px-3 inline-flex items-center rounded-lg text-[13px] font-medium text-blue-600 hover:bg-[#EAF3FF] disabled:text-[#94A3B8] disabled:cursor-not-allowed ${BTN_FOCUS} disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none `}>
+                  <button type="button" onClick={formatJson} disabled={!bodyRaw.trim()} className={`h-8 px-3 inline-flex items-center rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F1F5F9] disabled:text-[#94A3B8] disabled:cursor-not-allowed ${BTN_FOCUS} disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none `}>
                     Định dạng JSON
                   </button>
                 </div>
@@ -336,7 +336,7 @@ const ApiConnectionForm = () => {
                   type="button"
                   aria-label="Xem nhóm tham số"
                   disabled={!paramGroup}
-                  className={`w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#475569] hover:bg-[#F8FAFC] hover:text-[#020817] transition-colors ${BTN_FOCUS} disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-[#94A3B8] disabled:cursor-not-allowed`}
+                  className={`w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#155DFC] hover:bg-[#EFF6FF] transition-colors ${BTN_FOCUS} disabled:bg-[#F1F5F9] disabled:border-[#E2E8F0] disabled:text-[#94A3B8] disabled:cursor-not-allowed`}
                 >
                   <Eye className="w-5 h-5" />
                 </button>
@@ -548,7 +548,7 @@ const ReceiveApiForm = ({ format }: { format: 'JSON' | 'XML' }) => {
           <div>
             {isJson && (
               <div className="flex justify-end mb-1">
-                <button type="button" onClick={formatRaw} disabled={!raw.trim()} className={`h-8 px-3 inline-flex items-center rounded-lg text-[13px] font-medium text-blue-600 hover:bg-[#EAF3FF] disabled:text-[#94A3B8] disabled:cursor-not-allowed ${BTN_FOCUS} disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none `}>
+                <button type="button" onClick={formatRaw} disabled={!raw.trim()} className={`h-8 px-3 inline-flex items-center rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F1F5F9] disabled:text-[#94A3B8] disabled:cursor-not-allowed ${BTN_FOCUS} disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none `}>
                   Định dạng JSON
                 </button>
               </div>

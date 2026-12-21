@@ -139,11 +139,11 @@ export function DataSearchPage() {
             </div>
           </div>
           <div className="flex gap-3">
-            <button className="flex items-center gap-2 px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+            <button className="flex items-center gap-2 px-6 py-2 rounded-lg transition-colors bg-[#10B981] text-white hover:bg-[#059669]">
               <Search className="w-5 h-5" />
               Tìm kiếm
             </button>
-            <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+            <button className="px-6 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
               Đặt lại
             </button>
           </div>
@@ -191,10 +191,10 @@ export function DataSearchPage() {
                   <td className="px-6 py-4 text-gray-600">{result.updated}</td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      <button className="p-1 hover:bg-gray-100 rounded" title="Xem chi tiết" aria-label="Xem chi tiết">
+                      <button className="p-1 rounded text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết" aria-label="Xem chi tiết">
                         <Eye className="w-4 h-4 text-blue-600" />
                       </button>
-                      <button title="Tải xuống" aria-label="Tải xuống" className="p-1 hover:bg-gray-100 rounded">
+                      <button title="Tải xuống" aria-label="Tải xuống" className="p-1 rounded text-[#0891B2] hover:bg-[#ECFEFF]">
                         <Download className="w-4 h-4 text-green-600" />
                       </button>
                     </div>

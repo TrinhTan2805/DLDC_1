@@ -4,7 +4,7 @@ import { Search, FileText, Calendar, User, Download, Eye, Filter, ChevronDown, G
 import * as XLSX from 'xlsx';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from '../../ui/dropdown-menu';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
-import { MenuAction, ROW_ICON_BTN, TOOLTIP_CLS } from '../collection/collectionUi';
+import { MenuAction, ROW_ICON_BTN, TOOLTIP_CLS, BTN_CANCEL, BTN_OUTLINE_BLUE, BTN_SUCCESS } from '../collection/collectionUi';
 import { ConfirmModal } from '../../common/ConfirmModal';
 import { loadProvisionServices } from '../provisioning/DataProvisionServiceSetupPage';
 import {
@@ -1964,7 +1964,7 @@ export function OpenDataPublishedListPage() {
                 <button
                   type="button"
                   onClick={handleBulkApprove}
-                  className={BTN_PRIMARY}
+                  className={BTN_SUCCESS}
                 >
                   <CheckCircle className="w-4 h-4" />
                   Phê duyệt nhanh
@@ -3162,7 +3162,7 @@ export function OpenDataPublishedListPage() {
                           <button
                             type="button"
                             onClick={handleAddDataField}
-                            className={BTN_OUTLINE}
+                            className={BTN_OUTLINE_BLUE}
                             title="Thêm trường dữ liệu"
                           >
                             <Plus className="w-4 h-4" /> Thêm trường dữ liệu
@@ -3306,7 +3306,7 @@ export function OpenDataPublishedListPage() {
                 <button
                   type="button"
                   onClick={() => setShowRequestModal(false)}
-                  className={BTN_OUTLINE}
+                  className={BTN_CANCEL}
                 >
                   Hủy
                 </button>
@@ -3314,7 +3314,7 @@ export function OpenDataPublishedListPage() {
                   type="button"
                   onClick={handleSaveDraft}
                   disabled={!!formValidationError}
-                  className={BTN_OUTLINE}
+                  className={BTN_OUTLINE_BLUE}
                 >
                   <Save className="w-4 h-4" />
                   Lưu nháp
@@ -3402,7 +3402,7 @@ export function OpenDataPublishedListPage() {
               <button
                 type="button"
                 onClick={() => setShowBulkRejectModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -3736,7 +3736,7 @@ export function OpenDataPublishedListPage() {
                   <button
                     type="button"
                     onClick={() => { setApproveOpinion(''); setShowApproveForm(true); }}
-                    className={BTN_PRIMARY}
+                    className={BTN_SUCCESS}
                   >
                     Phê duyệt & Công bố
                   </button>
@@ -4052,7 +4052,7 @@ export function OpenDataPublishedListPage() {
                 <button
                   type="button"
                   onClick={() => setShowScheduleModal(false)}
-                  className={BTN_OUTLINE}
+                  className={BTN_CANCEL}
                 >
                   Hủy
                 </button>
@@ -4097,7 +4097,7 @@ export function OpenDataPublishedListPage() {
               <button
                 type="button"
                 onClick={() => setShowDeleteScheduleModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -4187,7 +4187,7 @@ export function OpenDataPublishedListPage() {
               <button
                 type="button"
                 onClick={() => setShowSendApprovalModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -4236,7 +4236,7 @@ export function OpenDataPublishedListPage() {
               <button
                 type="button"
                 onClick={() => setScheduleStatusConfirm(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>

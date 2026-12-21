@@ -292,7 +292,7 @@ export function APIFormFields({
                       const newHeaders = headers.filter((_, i) => i !== index);
                       setHeaders(newHeaders);
                     }}
-                    className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                    className="p-2 rounded-lg text-[#DC2626] hover:bg-[#FEF2F2]"
                     title="Xóa header"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -354,7 +354,7 @@ export function APIFormFields({
                       const newParams = queryParams.filter((_, i) => i !== index);
                       setQueryParams(newParams);
                     }}
-                    className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                    className="p-2 rounded-lg text-[#DC2626] hover:bg-[#FEF2F2]"
                     title="Xóa query param"
                   >
                     <Trash2 className="w-4 h-4" />

@@ -8,8 +8,7 @@ import {
   Badge, TruncatedText, RowIconAction, Pagination, tabClass,
   BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, ROW_ICON_BTN, MENU_ITEM, TOOLTIP_CLS,
   INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, formatDateVN, DateInput
-} from '../collection/collectionUi';
+  SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, formatDateVN, DateInput, BTN_CANCEL, BTN_SUCCESS } from '../collection/collectionUi';
 import { MenuAction } from '../collection/collectionUi';
 import { DeleteBlockedModal, activeUsages, type UsageRef } from '../../common/LifecycleGuard';
 import { mockPublishedData } from './OpenDataPublishedListPage';
@@ -1994,7 +1993,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                 <button
                   type="button"
                   onClick={() => openBulkApprovalModal('approved')}
-                  className={BTN_PRIMARY}
+                  className={BTN_SUCCESS}
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   Phê duyệt nhanh
@@ -2680,7 +2679,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                             aria-label={`Xóa bảng liên kết ${i + 1}`}
                             title="Xóa"
                             onClick={() => setDataSourceConfig(c => ({ ...c, joinTables: c.joinTables.filter(t => t.id !== jt.id) }))}
-                            className={`${ROW_ICON_BTN} hover:!text-[#DC2626]`}
+                            className={`${ROW_ICON_BTN} hover:!text-[#DC2626] text-[#DC2626] hover:bg-[#FEF2F2]`}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -2796,7 +2795,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
               <button
                 type="button"
                 onClick={() => setShowMetadataModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -2931,7 +2930,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                   <button
                     type="button"
                     onClick={() => setIsLicenseViewOnly(false)}
-                    className={BTN_PRIMARY}
+                    className={BTN_OUTLINE}
                   >
                     Chỉnh sửa
                   </button>
@@ -2941,7 +2940,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                   <button
                     type="button"
                     onClick={() => setShowLicenseModal(false)}
-                    className={BTN_OUTLINE}
+                    className={BTN_CANCEL}
                   >
                     Hủy
                   </button>
@@ -3072,14 +3071,14 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
               <button
                 type="button"
                 onClick={handleSaveAdd}
-                className={BTN_OUTLINE}
+                className={BTN_PRIMARY}
               >
                 <Save className="w-4 h-4" />
                 Lưu
@@ -3240,7 +3239,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                     <button
                       type="button"
                       onClick={() => { setShowViewModal(false); handleApprove(selectedCategory); }}
-                      className={BTN_PRIMARY}
+                      className={BTN_SUCCESS}
                     >
                       <Check className="w-4 h-4" />
                       Phê duyệt
@@ -3354,14 +3353,14 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
               <button
                 type="button"
                 onClick={handleSaveEdit}
-                className={BTN_OUTLINE}
+                className={BTN_PRIMARY}
               >
                 <Save className="w-4 h-4" />
                 Lưu
@@ -3448,7 +3447,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                     <button
                       type="button"
                       onClick={() => setShowDeleteModal(false)}
-                      className={BTN_OUTLINE}
+                      className={BTN_CANCEL}
                     >
                       Hủy
                     </button>
@@ -3491,7 +3490,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
               <button
                 type="button"
                 onClick={() => setShowDeleteMetadataModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -3569,7 +3568,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
               <button
                 type="button"
                 onClick={() => setShowBulkApprovalModal(false)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -3649,14 +3648,14 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                   setShowApprovalModal(false);
                   setApprovalNote('');
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
               <button
                 type="button"
                 onClick={confirmApprovalAction}
-                className={BTN_PRIMARY}
+                className={BTN_SUCCESS}
               >
                 <Check className="w-4 h-4" />
                 Phê duyệt
@@ -3738,7 +3737,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                   setShowApprovalModal(false);
                   setRejectReason('');
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -3822,7 +3821,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                     setSelectedCategory(null);
                   }
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -3876,7 +3875,7 @@ export function OpenDataSetupPage({ onNavigate }: OpenDataSetupPageProps) {
                   setShowDeleteLicenseModal(false);
                   setSelectedLicenseToDelete(null);
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>

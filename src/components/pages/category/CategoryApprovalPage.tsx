@@ -148,7 +148,7 @@ export function CategoryApprovalPage() {
         </div>
         <button
           onClick={() => setShowSubmitModal(true)}
-          className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 flex items-center gap-2"
+          className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Send className="w-4 h-4" />
           Trình duyệt danh mục
@@ -254,13 +254,13 @@ export function CategoryApprovalPage() {
                     <td className="px-4 py-3 text-sm">{getStatusBadge(request.status)}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded" title="Xem">
+                        <button className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem">
                           <Eye className="w-4 h-4" />
                         </button>
                         {request.status === 'pending' && (
                           <>
                             <button
-                              className="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded"
+                              className="p-1.5 rounded text-[#059669] hover:bg-[#ECFDF5]"
                               title="Gửi trình duyệt"
                               onClick={() => {
                                 setSelectedRequest(request);
@@ -269,10 +269,10 @@ export function CategoryApprovalPage() {
                             >
                               <Send className="w-4 h-4" />
                             </button>
-                            <button className="p-1.5 text-green-600 hover:bg-green-50 rounded" title="Duyệt">
+                            <button className="p-1.5 rounded text-[#059669] hover:bg-[#ECFDF5]" title="Duyệt">
                               <CheckSquare className="w-4 h-4" />
                             </button>
-                            <button className="p-1.5 text-red-600 hover:bg-red-50 rounded" title="Từ chối">
+                            <button className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]" title="Từ chối">
                               <XSquare className="w-4 h-4" />
                             </button>
                           </>
@@ -304,7 +304,7 @@ export function CategoryApprovalPage() {
                   setShowSubmitModal(false);
                   setSelectedCategories([]);
                 }}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -342,7 +342,7 @@ export function CategoryApprovalPage() {
 
                 <button
                   onClick={() => setShowCreateModal(true)}
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
+                  className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <Plus className="w-4 h-4" />
                   Tạo danh mục mới
@@ -412,7 +412,7 @@ export function CategoryApprovalPage() {
                   setShowSubmitModal(false);
                   setSelectedCategories([]);
                 }}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -441,7 +441,7 @@ export function CategoryApprovalPage() {
               <button
                 title="Đóng"
                 onClick={() => setShowCreateModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -494,7 +494,7 @@ export function CategoryApprovalPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -532,7 +532,7 @@ export function CategoryApprovalPage() {
                   setSelectedRecipient('');
                   setSendNote('');
                 }}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -593,7 +593,7 @@ export function CategoryApprovalPage() {
                   setSelectedRecipient('');
                   setSendNote('');
                 }}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>

@@ -289,7 +289,7 @@ export function APIMethodsList({ onAddNew }: APIMethodsListProps) {
           </div>
           <button
             onClick={() => setShowAddForm(true)}
-            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2"
+            className="px-4 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             <Plus className="w-4 h-4" />
             Thêm mới dữ liệu
@@ -323,7 +323,7 @@ export function APIMethodsList({ onAddNew }: APIMethodsListProps) {
           </select>
           <button
             onClick={() => setShowAdvancedSearch(true)}
-            className="px-4 py-2.5 border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors flex items-center gap-2"
+            className="px-4 py-2.5 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             <Filter className="w-4 h-4" />
             Tìm kiếm nâng cao
@@ -372,7 +372,7 @@ export function APIMethodsList({ onAddNew }: APIMethodsListProps) {
                     dateTo: ''
                   });
                 }}
-                className="text-base text-blue-600 hover:text-blue-700"
+                className="px-1.5 rounded text-[#155DFC] hover:bg-black/[0.04] transition-colors"
               >
                 Xóa bộ lọc
               </button>
@@ -427,28 +427,28 @@ export function APIMethodsList({ onAddNew }: APIMethodsListProps) {
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => setViewDataRecords(item)}
-                              className="p-1.5 text-purple-600 hover:bg-purple-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem dữ liệu"
                             >
                               <Database className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setViewData(item)}
-                              className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem chi tiết"
                             >
                               <Eye className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setEditData(item)}
-                              className="p-1.5 text-orange-600 hover:bg-orange-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                               title="Chỉnh sửa"
                             >
                               <SquarePen className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setDeleteData(item)}
-                              className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                               title="Xóa"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -511,28 +511,28 @@ export function APIMethodsList({ onAddNew }: APIMethodsListProps) {
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => setViewDataRecords(item)}
-                              className="p-1.5 text-purple-600 hover:bg-purple-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem dữ liệu"
                             >
                               <Database className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setViewData(item)}
-                              className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem chi tiết"
                             >
                               <Eye className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setEditData(item)}
-                              className="p-1.5 text-orange-600 hover:bg-orange-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                               title="Chỉnh sửa"
                             >
                               <SquarePen className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => setDeleteData(item)}
-                              className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                               title="Xóa"
                             >
                               <Trash2 className="w-4 h-4" />

@@ -2,7 +2,7 @@ import { toast } from 'sonner';
 import { useState, useEffect } from 'react';
 import { Database, Table, Columns, Search, ChevronRight, Info, Link2, ShieldCheck, Calendar, ArrowLeft, Key, Plus, Save, Edit2, Trash2, Filter, ArrowUpDown, FileSpreadsheet, RefreshCw, X, Layers, Check, ArrowDown, ArrowUp, Download } from 'lucide-react';
 import { initialTargetDatabases, mockTables, mockColumns, mockTableData } from './mockTargetDatabases';
-import { Pagination, BTN_OUTLINE, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS } from '../collection/collectionUi';
+import { Pagination, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS } from '../collection/collectionUi';
 import { ColumnPanelHeader, ColumnPanelExpandButton } from './ProcessedDataTab';
 import { confirmDialog } from '../../common/confirmDialog';
 import { ConfirmModal } from '../../common/ConfirmModal';
@@ -322,7 +322,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                 <button
                   type="button"
                   onClick={handleStartAddTable}
-                  className={`${BTN_OUTLINE} !h-8 !px-2.5`}
+                  className={`${BTN_PRIMARY} !h-8 !px-2.5`}
                   title="Thêm bảng mới"
                 >
                   <Plus className="w-3.5 h-3.5" /> Thêm bảng
@@ -412,13 +412,13 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                       <div className="flex items-center gap-2 shrink-0">
                         <button
                           onClick={handleAddColumn}
-                          className="px-3 py-1.5 bg-emerald-50 text-emerald-600 rounded text-[13px] font-medium hover:bg-emerald-100 flex items-center gap-1.5"
+                          className="px-3 py-1.5 bg-white border border-[#155DFC] text-[#155DFC] rounded text-[13px] font-medium hover:border-[#1447E6] hover:text-[#1447E6] flex items-center gap-1.5"
                         >
                           <Plus className="w-4 h-4" /> Thêm cột
                         </button>
                         <button
                           onClick={handleCancelAddTable}
-                          className="px-3 py-1.5 bg-slate-100 text-slate-600 rounded text-[13px] font-medium hover:bg-slate-200"
+                          className="px-3 py-1.5 bg-white border border-[#CBD5E1] text-[#334155] rounded text-[13px] font-medium hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                         >
                           Đóng
                         </button>
@@ -447,10 +447,10 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                                 className="text-[13px] font-bold text-slate-800 border-b-2 border-blue-500 focus:outline-none bg-transparent px-1"
                                 autoFocus
                               />
-                              <button onClick={handleSaveRename} className="p-1 text-blue-600 hover:bg-blue-50 rounded" title="Lưu tên">
+                              <button onClick={handleSaveRename} className="p-1 text-[#059669] hover:bg-[#ECFDF5] rounded" title="Lưu tên">
                                 <Save className="w-4 h-4" />
                               </button>
-                              <button onClick={() => setIsRenamingTable(false)} className="p-1 text-slate-400 hover:bg-slate-100 rounded" title="Hủy">
+                              <button onClick={() => setIsRenamingTable(false)} className="p-1 text-[#64748B] hover:bg-[#F1F5F9] rounded" title="Hủy">
                                 <ArrowLeft className="w-4 h-4" />
                               </button>
                             </div>
@@ -465,13 +465,13 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                           <>
                             <button
                               onClick={handleAddColumn}
-                              className="px-3 py-1.5 bg-emerald-50 text-emerald-600 rounded text-[13px] font-medium hover:bg-emerald-100 flex items-center gap-1.5"
+                              className="px-3 py-1.5 bg-white border border-[#155DFC] text-[#155DFC] rounded text-[13px] font-medium hover:border-[#1447E6] hover:text-[#1447E6] flex items-center gap-1.5"
                             >
                               <Plus className="w-4 h-4" /> Thêm cột
                             </button>
                             <button
                               onClick={handleCancelEdit}
-                              className="px-3 py-1.5 bg-slate-100 text-slate-600 rounded text-[13px] font-medium hover:bg-slate-200"
+                              className="px-3 py-1.5 bg-white border border-[#CBD5E1] text-[#334155] rounded text-[13px] font-medium hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                             >
                               Đóng
                             </button>
@@ -493,7 +493,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                             <button
                               type="button"
                               onClick={handleDeleteTable}
-                              className={`${BTN_OUTLINE} !border-[#FECACA] !text-[#DC2626] hover:!bg-[#FEF2F2] hover:!border-[#DC2626]`}
+                              className={BTN_DESTRUCTIVE}
                             >
                               Xóa bảng
                             </button>
@@ -601,7 +601,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                             </td>
                             {isEditingTable && (
                               <td className="py-3 px-4 text-center">
-                                <button onClick={() => handleDeleteColumn(idx)} className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa cột này">
+                                <button onClick={() => handleDeleteColumn(idx)} className="w-8 h-8 inline-flex items-center justify-center text-[#DC2626] hover:bg-[#FEF2F2] rounded-lg transition-colors" title="Xóa cột này">
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </td>
@@ -615,21 +615,21 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                   <div className="flex-1 min-h-0 flex flex-col overflow-y-auto custom-scrollbar">
                     <div className="flex items-center justify-between bg-slate-50 p-2 border border-slate-200 rounded-lg mb-4">
                       <div className="flex items-center gap-2">
-                        <button onClick={() => { setShowFilter(!showFilter); setShowSort(false); }} className={`flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium border rounded transition-colors ${showFilter ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}>
+                        <button onClick={() => { setShowFilter(!showFilter); setShowSort(false); }} className={`flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium border rounded transition-colors ${showFilter ? 'bg-[#EAF3FF] text-[#155DFC] border-[#BFDBFE]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8]'}`}>
                           <Filter className="w-3.5 h-3.5" /> Lọc
                         </button>
-                        <button onClick={() => { setShowSort(!showSort); setShowFilter(false); }} className={`flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium border rounded transition-colors ${showSort ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}>
+                        <button onClick={() => { setShowSort(!showSort); setShowFilter(false); }} className={`flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium border rounded transition-colors ${showSort ? 'bg-[#EAF3FF] text-[#155DFC] border-[#BFDBFE]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8]'}`}>
                           <ArrowUpDown className="w-3.5 h-3.5" /> Sắp xếp
                         </button>
                         <button
                           onClick={() => setShowExportModal(true)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium bg-white text-slate-700 border border-slate-200 rounded hover:bg-slate-50 transition-colors"
+                          className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium bg-white text-[#334155] border border-[#CBD5E1] rounded hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors"
                         >
                           <FileSpreadsheet className="w-3.5 h-3.5" /> Xuất excel
                         </button>
                         <button
                           onClick={() => setShowColumnToggle(!showColumnToggle)}
-                          className={`flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium border rounded transition-colors ${showColumnToggle ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
+                          className={`flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium border rounded transition-colors ${showColumnToggle ? 'bg-[#EAF3FF] text-[#155DFC] border-[#BFDBFE]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8]'}`}
                         >
                           <Columns className="w-3.5 h-3.5" /> Ẩn/Hiện cột
                         </button>
@@ -637,11 +637,11 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => setShowClearDataConfirmModal(true)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium bg-white text-red-600 border border-red-200 rounded hover:bg-red-50 transition-colors"
+                          className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium bg-[#DC2626] text-white border border-[#DC2626] rounded hover:bg-[#B91C1C] transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" /> Xóa dữ liệu
                         </button>
-                        <button className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium bg-white text-slate-700 border border-slate-200 rounded hover:bg-slate-50 transition-colors">
+                        <button className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium bg-white text-[#334155] border border-[#CBD5E1] rounded hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors">
                           <RefreshCw className="w-3.5 h-3.5" /> Tải lại
                         </button>
                       </div>
@@ -716,7 +716,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                                         setFilters(newF);
                                       }
                                     }}
-                                    className="p-1.5 border border-red-200 bg-red-50 text-red-500 rounded hover:bg-red-100 transition-colors"
+                                    className="w-8 h-8 inline-flex items-center justify-center border border-transparent text-[#DC2626] rounded-lg hover:bg-[#FEF2F2] transition-colors"
                                   >
                                     <Trash2 className="w-4 h-4" />
                                   </button>
@@ -752,7 +752,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                                           });
                                           setFilters(newF);
                                         }}
-                                        className="flex items-center gap-1.5 px-3 py-1.5 border border-blue-200 text-blue-600 rounded text-[13px] font-medium hover:bg-blue-50 bg-white transition-colors"
+                                        className="flex items-center gap-1.5 px-3 py-1.5 border border-transparent text-[#155DFC] rounded text-[13px] font-medium hover:bg-[#F1F5F9] bg-transparent transition-colors"
                                       >
                                         <Plus className="w-3.5 h-3.5" /> Thêm điều kiện
                                       </button>
@@ -766,7 +766,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                                           setFilters(newF);
                                         }
                                       }}
-                                      className="p-1.5 border border-red-200 bg-white text-red-500 rounded hover:bg-red-50 transition-colors"
+                                      className="w-8 h-8 inline-flex items-center justify-center border border-transparent text-[#DC2626] rounded-lg hover:bg-[#FEF2F2] transition-colors"
                                     >
                                       <Trash2 className="w-4 h-4" />
                                     </button>
@@ -820,7 +820,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                                             (newF[i] as FilterGroup).conditions = (newF[i] as FilterGroup).conditions.filter((_, idx) => idx !== j);
                                             setFilters(newF);
                                           }}
-                                          className="p-1.5 border border-red-200 bg-red-50 text-red-500 rounded hover:bg-red-100 transition-colors"
+                                          className="w-8 h-8 inline-flex items-center justify-center border border-transparent text-[#DC2626] rounded-lg hover:bg-[#FEF2F2] transition-colors"
                                         >
                                           <Trash2 className="w-4 h-4" />
                                         </button>
@@ -837,7 +837,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                               onClick={() => {
                                 setFilters([...filters, { id: Date.now().toString(), type: 'condition', field: dataItems.length > 0 ? Object.keys(dataItems[0])[0] : '', operator: '=', value: '', logic: 'AND' }]);
                               }}
-                              className="flex items-center gap-1.5 px-3 py-1.5 border border-blue-600 text-blue-600 rounded text-[13px] font-medium hover:bg-blue-50 transition-colors"
+                              className="flex items-center gap-1.5 px-3 py-1.5 border border-transparent text-[#155DFC] rounded text-[13px] font-medium hover:bg-[#F1F5F9] transition-colors"
                             >
                               <Plus className="w-4 h-4" /> Điều kiện
                             </button>
@@ -855,7 +855,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                                   }
                                 ]);
                               }}
-                              className="flex items-center gap-1.5 px-3 py-1.5 border border-blue-600 text-blue-600 rounded text-[13px] font-medium hover:bg-blue-50 transition-colors"
+                              className="flex items-center gap-1.5 px-3 py-1.5 border border-transparent text-[#155DFC] rounded text-[13px] font-medium hover:bg-[#F1F5F9] transition-colors"
                             >
                               <Layers className="w-4 h-4" /> Gom Nhóm
                             </button>
@@ -869,7 +869,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                               onClick={() => {
                                 setFilters([{ id: Date.now().toString(), type: 'condition', field: dataItems.length > 0 ? Object.keys(dataItems[0])[0] : '', operator: '=', value: '', logic: 'AND' }]);
                               }}
-                              className="flex items-center gap-1.5 px-4 py-1.5 bg-white text-slate-700 border border-slate-300 rounded text-[13px] font-medium hover:bg-slate-50 transition-colors"
+                              className="flex items-center gap-1.5 px-4 py-1.5 bg-transparent text-[#155DFC] border border-transparent rounded text-[13px] font-medium hover:bg-[#F1F5F9] transition-colors"
                             >
                               <X className="w-4 h-4" /> Xóa bộ lọc
                             </button>
@@ -914,7 +914,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                                     setSorts(newS);
                                   }
                                 }}
-                                className="p-1.5 border border-red-200 bg-red-50 text-red-500 rounded hover:bg-red-100 transition-colors"
+                                className="w-8 h-8 inline-flex items-center justify-center border border-transparent text-[#DC2626] rounded-lg hover:bg-[#FEF2F2] transition-colors"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -926,7 +926,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                               onClick={() => {
                                 setSorts([...sorts, { id: Date.now().toString(), field: dataItems.length > 0 ? Object.keys(dataItems[0])[0] : '', order: 'DESC' }]);
                               }}
-                              className="flex items-center gap-1.5 px-3 py-1.5 border border-blue-600 text-blue-600 rounded text-[13px] font-medium hover:bg-blue-50 transition-colors"
+                              className="flex items-center gap-1.5 px-3 py-1.5 border border-transparent text-[#155DFC] rounded text-[13px] font-medium hover:bg-[#F1F5F9] transition-colors"
                             >
                               <Plus className="w-4 h-4" /> Điều kiện
                             </button>
@@ -940,7 +940,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                               onClick={() => {
                                 setSorts([{ id: Date.now().toString(), field: dataItems.length > 0 ? Object.keys(dataItems[0])[0] : '', order: 'DESC' }]);
                               }}
-                              className="flex items-center gap-1.5 px-4 py-1.5 bg-white text-slate-700 border border-slate-300 rounded text-[13px] font-medium hover:bg-slate-50 transition-colors"
+                              className="flex items-center gap-1.5 px-4 py-1.5 bg-transparent text-[#155DFC] border border-transparent rounded text-[13px] font-medium hover:bg-[#F1F5F9] transition-colors"
                             >
                               <X className="w-4 h-4" /> Xóa sắp xếp
                             </button>
@@ -1153,7 +1153,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
             <div className="flex justify-end items-center gap-2 px-5 py-3 border-t border-slate-100 bg-slate-50">
               <button
                 onClick={() => setShowExportModal(false)}
-                className="px-3 py-1.5 text-[13px] font-medium text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 hover:text-slate-800 transition-colors"
+                className="px-3 py-1.5 text-[13px] font-medium text-white bg-[#6C757D] border border-[#6C757D] rounded-lg hover:bg-[#5A6268] transition-colors"
               >
                 Hủy
               </button>
@@ -1162,7 +1162,7 @@ export function TargetDatabaseDetailPage({ databaseId }: TargetDatabaseDetailPag
                   setShowExportModal(false);
                   // Implement actual export logic here
                 }}
-                className="flex items-center gap-1.5 px-4 py-1.5 text-[13px] font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition-colors shadow-sm"
+                className="flex items-center gap-1.5 px-4 py-1.5 text-[13px] font-semibold text-white bg-[#155DFC] rounded-lg hover:bg-[#1447E6] transition-colors shadow-sm"
               >
                 <Download className="w-3.5 h-3.5" /> Thực hiện
               </button>

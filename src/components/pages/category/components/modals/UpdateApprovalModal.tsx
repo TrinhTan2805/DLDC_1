@@ -1,7 +1,7 @@
 import { ChangeEvent, useState, useEffect } from 'react';
 import { Send } from 'lucide-react';
 import { BaseModal } from '../../../../common/BaseModal';
-import { BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK } from '../../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, BTN_CANCEL } from '../../../collection/collectionUi';
 
 const TEXTAREA_CLS = 'w-full px-3 py-2 border border-[#E2E8F0] rounded-lg text-[13px] text-[#020817] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none';
 
@@ -41,7 +41,7 @@ export function UpdateApprovalModal({ isOpen, onClose, approvers, onSubmit }: Up
       maxWidth="max-w-lg"
       footer={
         <>
-          <button onClick={onClose} className={BTN_OUTLINE}>
+          <button onClick={onClose} className={BTN_CANCEL}>
             Hủy
           </button>
           <button

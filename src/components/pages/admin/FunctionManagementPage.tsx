@@ -3,7 +3,7 @@ import { Plus, ChevronRight, ChevronDown, Save, Trash2, Search, X, Settings, Use
 import { toast } from 'sonner';
 import { menuStructure } from './menuStructure';
 import { ConfirmModal } from '../../common/ConfirmModal';
-import { TruncatedText, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, SECTION_TITLE, normalizeSearch } from '../collection/collectionUi';
+import { TruncatedText, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, SECTION_TITLE, normalizeSearch, BTN_CANCEL } from '../collection/collectionUi';
 
 interface LocalMenuItem {
   id: string;
@@ -262,16 +262,16 @@ export function FunctionManagementPage() {
                 e.stopPropagation();
                 toggleMenuExpansion(item.id);
               }}
-              className={`shrink-0 rounded text-[#475569] hover:text-blue-600 ${BTN_FOCUS}`}
+              className={`w-6 h-6 shrink-0 inline-flex items-center justify-center rounded text-[#475569] hover:bg-[#F1F5F9] ${BTN_FOCUS}`}
             >
               {isExpanded ? (
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="w-3.5 h-3.5" />
               ) : (
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3.5 h-3.5" />
               )}
             </button>
           )}
-          {!hasChildItems && <span className="w-4 shrink-0" />}
+          {!hasChildItems && <span className="w-6 shrink-0" />}
           <span className="min-w-0 flex-1">
             <TruncatedText text={item.name} />
           </span>
@@ -821,7 +821,7 @@ export function FunctionManagementPage() {
               <button
                 type="button"
                 onClick={() => setModalType(null)}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>

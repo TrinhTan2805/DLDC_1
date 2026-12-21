@@ -71,7 +71,7 @@ export function CategoryChart({ onChartClick }: CategoryChartProps) {
           ))}
         </div>
         <button
-          className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-blue-50 rounded-lg bg-white shadow-sm"
+          className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity p-2 rounded-lg shadow-sm text-[#155DFC] hover:bg-[#EFF6FF]"
           title="Xem chi tiết"
           onClick={(e) => {
             e.stopPropagation();

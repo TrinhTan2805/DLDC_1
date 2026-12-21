@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Save } from 'lucide-react';
 import { Unit } from './ConnectionManagementPage';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK } from './collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_CANCEL, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK } from './collectionUi';
 
 interface SourceSystem {
   id: string;
@@ -242,7 +242,7 @@ export function SourceSystemModal({ isOpen, onClose, onSave, editingData, units 
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>
             Hủy
           </button>
           <button type="submit" form="source-system-form" className={BTN_PRIMARY}>

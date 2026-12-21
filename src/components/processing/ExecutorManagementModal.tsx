@@ -79,7 +79,7 @@ export function ExecutorManagementModal({ onClose }: ExecutorManagementModalProp
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-600" />
           </button>
@@ -92,7 +92,7 @@ export function ExecutorManagementModal({ onClose }: ExecutorManagementModalProp
             {!isAdding && !editingId && (
               <button
                 onClick={() => setIsAdding(true)}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Plus className="w-4 h-4" />
                 Thêm người thực hiện
@@ -137,7 +137,7 @@ export function ExecutorManagementModal({ onClose }: ExecutorManagementModalProp
                   </button>
                   <button
                     onClick={handleCancel}
-                    className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors text-sm"
+                    className="px-4 py-2 rounded-lg transition-colors text-sm bg-[#6C757D] text-white hover:bg-[#5A6268]"
                   >
                     Hủy
                   </button>
@@ -166,14 +166,14 @@ export function ExecutorManagementModal({ onClose }: ExecutorManagementModalProp
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => handleEdit(executor)}
-                            className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                             title="Chỉnh sửa"
                           >
                             <Edit className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleDelete(executor.id)}
-                            className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]"
                             title="Xóa"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -192,7 +192,7 @@ export function ExecutorManagementModal({ onClose }: ExecutorManagementModalProp
         <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="px-4 py-2 rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             Đóng
           </button>

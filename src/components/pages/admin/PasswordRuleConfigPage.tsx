@@ -85,7 +85,7 @@ export function PasswordRuleConfigPage() {
           <div className="flex gap-3">
             <button
               onClick={handleResetToDefault}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 flex items-center gap-2"
+              className="px-4 py-2 rounded-lg flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
             >
               <RotateCcw className="w-4 h-4" />
               Đặt lại mặc định
@@ -93,7 +93,7 @@ export function PasswordRuleConfigPage() {
             <button
               onClick={handleSaveRule}
               disabled={!hasChanges}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 disabled:bg-slate-300 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg flex items-center gap-2 disabled:bg-slate-300 disabled:cursor-not-allowed bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Save className="w-4 h-4" />
               Lưu quy tắc
@@ -550,7 +550,7 @@ export function PasswordRuleConfigPage() {
             </div>
             <button
               onClick={handleSaveRule}
-              className="px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 flex items-center gap-2 flex-shrink-0"
+              className="px-4 py-2 rounded-lg flex items-center gap-2 flex-shrink-0 bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Save className="w-4 h-4" />
               Lưu ngay

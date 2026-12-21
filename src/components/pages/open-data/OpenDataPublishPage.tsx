@@ -208,7 +208,7 @@ export function OpenDataPublishPage() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
                       <button
-                        className="p-1.5 text-blue-600 hover:bg-blue-50 rounded"
+                        className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                         title="Xem chi tiết"
                         onClick={() => {
                           setSelectedDataset(dataset);
@@ -217,10 +217,10 @@ export function OpenDataPublishPage() {
                       >
                         <Eye className="w-4 h-4" />
                       </button>
-                      <button className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded" title="Xem API">
+                      <button className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem API">
                         <Link className="w-4 h-4" />
                       </button>
-                      <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded" title="Cập nhật">
+                      <button className="p-1.5 rounded text-[#475569] hover:bg-[#F1F5F9]" title="Cập nhật">
                         <RefreshCw className="w-4 h-4" />
                       </button>
                     </div>
@@ -238,7 +238,7 @@ export function OpenDataPublishPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Chi tiết bộ dữ liệu mở</h2>
-              <button onClick={() => setShowDetailModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowDetailModal(false)} className="text-[#155DFC] hover:bg-[#EFF6FF]">
                 <Eye className="w-5 h-5" />
               </button>
             </div>
@@ -302,7 +302,7 @@ export function OpenDataPublishPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowDetailModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

@@ -182,7 +182,7 @@ export function InternalCatalogProvisionPage() {
           <div className="flex items-center justify-end">
             <button
               onClick={() => setShowAddModal(true)}
-              className="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center gap-2"
+              className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Plus className="w-4 h-4" />
               Thêm gói tin mới
@@ -291,15 +291,15 @@ export function InternalCatalogProvisionPage() {
                               setSelectedPackage(pkg);
                               setShowFieldsModal(true);
                             }}
-                            className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                            className="p-1 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem cấu trúc"
                           >
                             <Code className="w-4 h-4" />
                           </button>
-                          <button className="p-1 text-amber-600 hover:bg-amber-50 rounded" title="Sửa">
+                          <button className="p-1 rounded text-[#D97706] hover:bg-[#FFFBEB]" title="Sửa">
                             <Edit className="w-4 h-4" />
                           </button>
-                          <button className="p-1 text-red-600 hover:bg-red-50 rounded" title="Xóa">
+                          <button className="p-1 rounded text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
@@ -411,7 +411,7 @@ export function InternalCatalogProvisionPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Cấu trúc gói tin: {selectedPackage.name}</h2>
-              <button title="Đóng" aria-label="Đóng" onClick={() => setShowFieldsModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button title="Đóng" aria-label="Đóng" onClick={() => setShowFieldsModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>

@@ -348,7 +348,7 @@ export function DataProcessingManager() {
         <div className="relative">
           <button 
             onClick={() => setShowFilterMenu(!showFilterMenu)}
-            className="flex items-center gap-2 px-4 py-2.5 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             <Filter className="w-4 h-4" />
             Lọc
@@ -405,7 +405,7 @@ export function DataProcessingManager() {
             </div>
           )}
         </div>
-        <button className="flex items-center gap-2 px-4 py-2.5 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors">
+        <button className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
           <Download className="w-4 h-4" />
           Xuất báo cáo
         </button>
@@ -498,7 +498,7 @@ export function DataProcessingManager() {
                                   setCurrentItem(item);
                                   setShowErrorRecordsModal(true);
                                 }}
-                                className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                                className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]"
                                 title="Sửa lỗi bản ghi"
                               >
                                 <AlertTriangle className="w-4 h-4" />
@@ -509,7 +509,7 @@ export function DataProcessingManager() {
                                 setCurrentItem(item);
                                 setShowResultModal(true);
                               }}
-                              className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem kết quả"
                             >
                               <Eye className="w-4 h-4" />
@@ -529,7 +529,7 @@ export function DataProcessingManager() {
                                 setCurrentItem(item);
                                 setShowDataViewerModal(true);
                               }}
-                              className="p-1.5 text-gray-600 hover:bg-gray-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem dữ liệu"
                             >
                               <Database className="w-4 h-4" />
@@ -603,7 +603,7 @@ export function DataProcessingManager() {
                   setShowRulesModal(false);
                   setCurrentItem(null);
                 }} 
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-6 h-6" />
               </button>
@@ -632,7 +632,7 @@ export function DataProcessingManager() {
                             </p>
                           </div>
                         </div>
-                        <button className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+                        <button className="flex items-center gap-2 px-3 py-1.5 rounded text-xs transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                           <Plus className="w-3 h-3" />
                           Áp dụng
                         </button>
@@ -654,7 +654,7 @@ export function DataProcessingManager() {
                             <p className="text-xs text-slate-500">Chuẩn hóa • Ngoài ngành</p>
                           </div>
                         </div>
-                        <button className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded text-xs hover:bg-blue-700 transition-colors">
+                        <button className="flex items-center gap-2 px-3 py-1.5 rounded text-xs transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                           <Plus className="w-3 h-3" />
                           Áp dụng
                         </button>
@@ -671,11 +671,11 @@ export function DataProcessingManager() {
                   setShowRulesModal(false);
                   setCurrentItem(null);
                 }}
-                className="px-4 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 rounded-lg text-sm transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors">
+              <button className="px-4 py-2 rounded-lg text-sm transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu thay đổi
               </button>
             </div>

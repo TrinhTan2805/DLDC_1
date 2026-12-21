@@ -132,7 +132,7 @@ export function PublishMasterDataModal({ onClose, onConfirm, entityName, entityC
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -176,7 +176,7 @@ export function PublishMasterDataModal({ onClose, onConfirm, entityName, entityC
                   />
                   <button
                     onClick={() => copyToClipboard(fullApiUrl)}
-                    className="px-3 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+                    className="px-3 py-2 rounded-lg transition-colors text-[#0891B2] hover:bg-[#ECFEFF] border border-[#CBD5E1]"
                     title="Sao chép URL đầy đủ"
                   >
                     <Copy className="w-4 h-4" />
@@ -336,13 +336,13 @@ export function PublishMasterDataModal({ onClose, onConfirm, entityName, entityC
             <div className="border-t border-slate-200 px-6 py-4 flex justify-between bg-slate-50">
               <button
                 onClick={onClose}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                className="px-4 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={handleSubmit}
-                className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors flex items-center gap-2"
+                className="px-6 py-2 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 <Globe className="w-4 h-4" />
                 Xem trước và xác nhận
@@ -389,7 +389,7 @@ export function PublishMasterDataModal({ onClose, onConfirm, entityName, entityC
                         </code>
                         <button
                           onClick={() => copyToClipboard(fullApiUrl)}
-                          className="p-1 hover:bg-slate-100 rounded transition-colors"
+                          className="p-1 rounded transition-colors text-[#0891B2] hover:bg-[#ECFEFF]"
                           title="Sao chép"
                         >
                           <Copy className="w-4 h-4 text-slate-600" />
@@ -465,7 +465,7 @@ export function PublishMasterDataModal({ onClose, onConfirm, entityName, entityC
                       </div>
                     </div>
                   </div>
-                  <button className="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+                  <button className="px-3 py-1.5 text-sm rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                     Xem tài liệu
                   </button>
                 </div>
@@ -482,7 +482,7 @@ export function PublishMasterDataModal({ onClose, onConfirm, entityName, entityC
               </button>
               <button
                 onClick={handleConfirmPublish}
-                className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors flex items-center gap-2"
+                className="px-6 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <CheckCircle className="w-4 h-4" />
                 Xác nhận công khai

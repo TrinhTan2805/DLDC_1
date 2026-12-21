@@ -309,7 +309,7 @@ export function ReceiveDataPanel() {
                 {item.status === 'received' && (
                   <button 
                     onClick={() => handleViewData(item)}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-base inline-flex items-center gap-2"
+                    className="px-4 py-2 rounded-lg text-base inline-flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     <Eye className="w-4 h-4" />
                     Xem dữ liệu đã nhận
@@ -318,10 +318,10 @@ export function ReceiveDataPanel() {
                 <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-base">
                   {item.status === 'received' ? 'Xem chi tiết' : 'Xem tiến độ'}
                 </button>
-                <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-base">
+                <button className="px-4 py-2 rounded-lg text-base bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                   Kiểm tra ngay
                 </button>
-                <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-base">
+                <button className="px-4 py-2 rounded-lg text-base bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   Xem log
                 </button>
               </div>

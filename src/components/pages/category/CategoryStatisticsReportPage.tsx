@@ -211,13 +211,13 @@ export function CategoryStatisticsReportPage() {
                       className="w-full pl-12 pr-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
                     />
                   </div>
-                  <button className="px-6 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 font-medium flex items-center gap-2 shadow-sm whitespace-nowrap">
+                  <button className="px-6 py-3 rounded-xl font-medium flex items-center gap-2 shadow-sm whitespace-nowrap bg-[#10B981] text-white hover:bg-[#059669]">
                     <Search className="w-4 h-4" />
                     Tìm kiếm
                   </button>
                   <button 
  onClick={() => setShowAdvancedSearchModal(true)}
- className="px-6 py-3 bg-white border border-slate-300 text-slate-700 rounded-xl hover:bg-slate-50 font-medium flex items-center gap-2 shadow-sm whitespace-nowrap relative"
+ className="px-6 py-3 rounded-xl font-medium flex items-center gap-2 shadow-sm whitespace-nowrap relative bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
  >
  <SlidersHorizontal className="w-5 h-5 text-slate-500" />
  Tìm kiếm nâng cao
@@ -244,7 +244,7 @@ export function CategoryStatisticsReportPage() {
                       <button
                         title="Đóng" aria-label="Đóng"
                         onClick={() => setShowAdvancedSearchModal(false)}
-                        className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-200 text-slate-400 hover:text-slate-600 transition-colors"
+                        className="w-8 h-8 flex items-center justify-center rounded-full transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                       >
                         <X className="w-5 h-5" />
                       </button>
@@ -320,13 +320,13 @@ export function CategoryStatisticsReportPage() {
                           setFilterPublishStatus('all');
                           setFilterApprovalStatus('all');
                         }}
-                        className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium transition-colors"
+                        className="px-5 py-2.5 rounded-xl font-medium transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                       >
                         Đặt lại
                       </button>
                       <button 
                         onClick={() => setShowAdvancedSearchModal(false)}
-                        className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl transition-colors flex items-center gap-2"
+                        className="px-5 py-2.5 font-medium rounded-xl transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                       >
                         <Filter className="w-5 h-5" />
                         Áp dụng bộ lọc
@@ -345,14 +345,14 @@ export function CategoryStatisticsReportPage() {
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={handleExportExcel}
-                      className="px-3 py-1.5 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2 text-sm"
+                      className="px-3 py-1.5 rounded-lg flex items-center gap-2 text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                     >
                       <Download className="w-4 h-4" />
                       Xuất Excel
                     </button>
                     <button 
                       onClick={handleExportPDF}
-                      className="px-3 py-1.5 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2 text-sm"
+                      className="px-3 py-1.5 rounded-lg flex items-center gap-2 text-sm bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                     >
                       <FileText className="w-4 h-4" />
                       Xuất PDF
@@ -465,14 +465,14 @@ export function CategoryStatisticsReportPage() {
                   </div>
 
                   <div className="flex items-end gap-2">
-                    <button className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center justify-center gap-2">
+                    <button className="flex-1 px-4 py-2 rounded-lg flex items-center justify-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                       <BarChart3 className="w-4 h-4" />
                       Tạo báo cáo
                     </button>
                     <button 
                       onClick={handleExportExcel}
                       title="Xuất Excel"
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                      className="px-4 py-2 rounded-lg text-[#0891B2] hover:bg-[#ECFEFF]"
                     >
                       <Download className="w-4 h-4" />
                     </button>
@@ -602,20 +602,20 @@ export function CategoryStatisticsReportPage() {
                   </div>
 
                   <div className="flex items-end gap-2 col-span-2">
-                    <button className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2">
+                    <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                       <PieChart className="w-4 h-4" />
                       Tạo báo cáo phân loại
                     </button>
                     <button 
                       onClick={handleExportExcel}
-                      className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                     >
                       <Download className="w-4 h-4" />
                       Xuất Excel
                     </button>
                     <button 
                       onClick={handleExportPDF}
-                      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2"
+                      className="px-4 py-2 rounded-lg flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                     >
                       <FileText className="w-4 h-4" />
                       Xuất PDF
@@ -756,13 +756,13 @@ export function CategoryStatisticsReportPage() {
                   </div>
 
                   <div className="flex items-end gap-2">
-                    <button className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center justify-center gap-2">
+                    <button className="flex-1 px-4 py-2 rounded-lg flex items-center justify-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                       <TrendingUp className="w-4 h-4" />
                       Tạo báo cáo
                     </button>
                     <button 
                       onClick={handleExportPDF}
-                      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+                      className="px-4 py-2 rounded-lg text-[#0891B2] hover:bg-[#ECFEFF]"
                       title="Xuất PDF"
                     >
                       <FileText className="w-4 h-4" />

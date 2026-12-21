@@ -332,10 +332,10 @@ export function DataValidationPanel() {
               ))}
             </div>
             <div className="mt-6 flex gap-3">
-              <button className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+              <button className="px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu cấu hình
               </button>
-              <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+              <button className="px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Thêm quy tắc mới
               </button>
             </div>

@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Eye, Filter, Plus, Trash2, CheckCircle, X, RefreshCw } from 'lucide-react';
 import {
   TruncatedText, RowIconAction, Pagination, Badge, filterBtnClass, INPUT_CLS, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON,
-  ROW_ICON_BTN, TOOLTIP_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE,
-} from '../pages/collection/collectionUi';
+  ROW_ICON_BTN, TOOLTIP_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, BTN_DESTRUCTIVE, BTN_OUTLINE_BLUE } from '../pages/collection/collectionUi';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/tooltip';
 import { COURT_JUDGMENT_RECORDS, DetailRecord } from './courtJudgmentMock';
 import { AddGroupButton, FilterGroupRow, isFilterGroup, newFilterGroup } from '../common/AdvancedFilterGroup';
@@ -97,7 +96,7 @@ export function CourtJudgmentView({ title }: CourtJudgmentViewProps) {
                 <button
                   type="button"
                   onClick={() => setFilterConditions([...filterConditions, { id: Date.now().toString(), logic: 'AND', field: '', operator: '=', type: 'Text', value: '' }])}
-                  className={BTN_OUTLINE}
+                  className={BTN_OUTLINE_BLUE}
                 >
                   <Plus className="w-4 h-4" />
                   Thêm điều kiện
@@ -144,7 +143,7 @@ export function CourtJudgmentView({ title }: CourtJudgmentViewProps) {
                         type="button"
                         aria-label="Xóa điều kiện"
                         onClick={() => setFilterConditions(filterConditions.filter(c => c.id !== condition.id))}
-                        className={`${ROW_ICON_BTN} hover:!text-[#DC2626]`}
+                        className={`${ROW_ICON_BTN} hover:!text-[#DC2626] text-[#DC2626] hover:bg-[#FEF2F2]`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -161,7 +160,7 @@ export function CourtJudgmentView({ title }: CourtJudgmentViewProps) {
                   <CheckCircle className="w-4 h-4" />
                   Áp dụng bộ lọc
                 </button>
-                <button type="button" onClick={() => setFilterConditions([])} className={BTN_OUTLINE}>
+                <button type="button" onClick={() => setFilterConditions([])} className={BTN_DESTRUCTIVE}>
                   Xóa tất cả
                 </button>
               </div>

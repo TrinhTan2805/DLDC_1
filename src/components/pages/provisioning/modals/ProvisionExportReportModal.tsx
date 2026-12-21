@@ -1,7 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { X, Check, FileDown } from 'lucide-react';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS } from '../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, BTN_CANCEL } from '../../collection/collectionUi';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
 const INPUT_CLS = `${BASE_INPUT_CLS} ${VIEW_FIELD_CLS}`;
 
@@ -64,7 +64,7 @@ export function ProvisionExportReportModal({ isOpen, onClose }: ProvisionExportR
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-          <button type="button" aria-label="Đóng" onClick={onClose} className={BTN_OUTLINE}>
+          <button type="button" aria-label="Đóng" onClick={onClose} className={BTN_CANCEL}>
             Hủy bỏ
           </button>
           <button type="button" aria-label="Đóng" onClick={onClose} className={BTN_PRIMARY}>

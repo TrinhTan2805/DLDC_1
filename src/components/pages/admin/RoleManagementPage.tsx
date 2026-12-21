@@ -3,7 +3,7 @@ import { Search, Plus, Edit, Trash2, Shield, User, Users, CheckCircle, ArrowRigh
 import { toast } from 'sonner';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../../ui/tooltip';
 import { menuStructure } from './menuStructure';
-import { Badge, RowIconAction, TOOLTIP_CLS, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, GROUP_TITLE, tabClass, formatDateVN, normalizeSearch } from '../collection/collectionUi';
+import { Badge, RowIconAction, TOOLTIP_CLS, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_FOCUS, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, GROUP_TITLE, tabClass, formatDateVN, normalizeSearch, BTN_CANCEL } from '../collection/collectionUi';
 
 interface RoleVersion {
   version: string;
@@ -829,7 +829,7 @@ export function RoleManagementPage() {
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -875,7 +875,7 @@ export function RoleManagementPage() {
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>
@@ -1019,7 +1019,7 @@ export function RoleManagementPage() {
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className={BTN_OUTLINE}
+                  className={BTN_CANCEL}
                 >
                   Hủy
                 </button>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X, AlertTriangle, Loader2 } from 'lucide-react';
-import { BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON } from '../../../collection/collectionUi';
+import { BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, BTN_CANCEL } from '../../../collection/collectionUi';
 
 interface ArchiveRecordModalProps {
   isOpen: boolean;
@@ -50,7 +50,7 @@ export function ArchiveRecordModal({ isOpen, onClose, onConfirm, recordName }: A
             disabled={isLoading}
             title="Đóng"
             aria-label="Đóng"
-            className={`${BTN_GHOST_ICON} disabled:text-[#CBD5E1] disabled:cursor-not-allowed disabled:!text-[#CBD5E1] disabled:!bg-transparent `}
+            className={`${BTN_GHOST_ICON} disabled:text-[#CBD5E1] disabled:cursor-not-allowed disabled:!text-[#CBD5E1] disabled:!bg-transparent text-[#64748B] hover:bg-[#F1F5F9]`}
           >
             <X className="w-5 h-5" />
           </button>
@@ -76,7 +76,7 @@ export function ArchiveRecordModal({ isOpen, onClose, onConfirm, recordName }: A
           <button
             onClick={onClose}
             disabled={isLoading}
-            title="Hủy bỏ" className={BTN_OUTLINE}
+            title="Hủy bỏ" className={BTN_CANCEL}
           >
             Hủy bỏ
           </button>

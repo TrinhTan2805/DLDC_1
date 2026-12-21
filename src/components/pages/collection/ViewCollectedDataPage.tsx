@@ -111,7 +111,7 @@ export function ViewCollectedDataPage({ onNavigate }: { onNavigate?: (id: string
               <button
                 onClick={() => setActiveTab('internal')}
                 className={`px-6 py-2 rounded-md text-[13px] font-bold transition-all ${
-                  activeTab === 'internal' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  activeTab === 'internal' ? 'bg-[rgba(21,93,252,0.08)] text-[#155DFC]' : 'text-[#334155] hover:text-[#020817]'
                 }`}
               >
                 Trong ngành
@@ -119,7 +119,7 @@ export function ViewCollectedDataPage({ onNavigate }: { onNavigate?: (id: string
               <button
                 onClick={() => setActiveTab('external')}
                 className={`px-6 py-2 rounded-md text-[13px] font-bold transition-all ${
-                  activeTab === 'external' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  activeTab === 'external' ? 'bg-[rgba(21,93,252,0.08)] text-[#155DFC]' : 'text-[#334155] hover:text-[#020817]'
                 }`}
               >
                 Ngoài ngành
@@ -186,7 +186,7 @@ export function ViewCollectedDataPage({ onNavigate }: { onNavigate?: (id: string
               <List className="w-4 h-4" />
             </button>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg text-[13px] text-slate-700 hover:bg-slate-50 transition-colors bg-white font-medium">
+          <button className="flex items-center gap-2 px-4 py-2 border border-[#CBD5E1] rounded-lg text-[13px] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors bg-white font-medium">
             <Filter className="w-4 h-4" />
             Lọc
           </button>

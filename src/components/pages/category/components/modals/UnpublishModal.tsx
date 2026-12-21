@@ -64,7 +64,7 @@ export function UnpublishModal({ isOpen, onClose, onConfirm, recordName, scopes 
           <button
             onClick={onClose}
             disabled={isScanning}
-            title="Đóng" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed"
+            title="Đóng" className="w-8 h-8 flex items-center justify-center rounded-full transition-colors disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none disabled:cursor-not-allowed text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -181,7 +181,7 @@ export function UnpublishModal({ isOpen, onClose, onConfirm, recordName, scopes 
           <button
             onClick={handleConfirm}
             disabled={isScanning || !reason.trim() || selectedScopes.length === 0}
-            title="Hủy công khai" className="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-medium transition-colors flex items-center gap-2 disabled:cursor-not-allowed min-w-[120px] justify-center disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none "
+            title="Hủy công khai" className="px-5 py-2.5 rounded-xl font-medium transition-colors flex items-center gap-2 disabled:cursor-not-allowed min-w-[120px] justify-center disabled:!bg-[#F1F5F9] disabled:!text-[#94A3B8] disabled:!border-[#E2E8F0] disabled:!shadow-none bg-[#DC2626] text-white hover:bg-[#B91C1C]"
           >
             Hủy công khai
           </button>

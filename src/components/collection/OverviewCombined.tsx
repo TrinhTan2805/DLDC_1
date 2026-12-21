@@ -178,7 +178,7 @@ export function OverviewCombined() {
         </div>
         <button
           onClick={() => setShowAddForm(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-base font-medium shadow-sm"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-base font-medium shadow-sm bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Plus className="w-5 h-5" />
           Thêm nguồn dữ liệu
@@ -406,10 +406,10 @@ export function OverviewCombined() {
                         <button title="Bắt đầu" className="p-1.5 text-green-600 hover:bg-green-50 rounded-lg transition-colors">
                           <Play className="w-4 h-4" />
                         </button>
-                        <button title="Xem" className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+                        <button title="Xem" className="p-1.5 rounded-lg transition-colors text-[#155DFC] hover:bg-[#EFF6FF]">
                           <Eye className="w-4 h-4" />
                         </button>
-                        <button title="Cài đặt" className="p-1.5 text-orange-600 hover:bg-orange-50 rounded-lg transition-colors">
+                        <button title="Cài đặt" className="p-1.5 rounded-lg transition-colors text-[#475569] hover:bg-[#F1F5F9]">
                           <Settings className="w-4 h-4" />
                         </button>
                       </div>

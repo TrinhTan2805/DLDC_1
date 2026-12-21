@@ -124,7 +124,7 @@ export function DataFieldClassification({ tableName, tableSecurityLevel = 'noi-b
             </div>
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
             >
               <Save className="w-4 h-4" />
               Lưu cấu hình

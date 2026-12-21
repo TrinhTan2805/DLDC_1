@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Search, Plus, Edit, Trash2, Users, Eye, UserPlus, Lock, Settings, ChevronRight, ChevronDown, X, Filter, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { UsersRound } from 'lucide-react';
-import { Badge, RowIconAction, TruncatedText, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, GROUP_TITLE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, formatDateVN } from '../collection/collectionUi';
+import { Badge, RowIconAction, TruncatedText, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, GROUP_TITLE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch, formatDateVN, BTN_CANCEL } from '../collection/collectionUi';
 import { menuStructure, type MenuItem, type MenuFunction } from './menuStructure';
 import { getRoles } from './RoleManagementPage';
 
@@ -1495,7 +1495,7 @@ export function GroupManagementPage({ currentPage }: GroupManagementPageProps) {
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -1822,7 +1822,7 @@ export function GroupManagementPage({ currentPage }: GroupManagementPageProps) {
                       handleCloseModal();
                       setTimeout(() => handleOpenModal('edit', selectedGroup), 100);
                     }}
-                    className={BTN_PRIMARY}
+                    className={BTN_OUTLINE}
                   >
                     Chỉnh sửa nhóm
                   </button>
@@ -1832,7 +1832,7 @@ export function GroupManagementPage({ currentPage }: GroupManagementPageProps) {
                   <button
                     type="button"
                     onClick={handleCloseModal}
-                    className={BTN_OUTLINE}
+                    className={BTN_CANCEL}
                   >
                     Hủy
                   </button>
@@ -1984,7 +1984,7 @@ export function GroupManagementPage({ currentPage }: GroupManagementPageProps) {
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>
@@ -2030,7 +2030,7 @@ export function GroupManagementPage({ currentPage }: GroupManagementPageProps) {
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy
               </button>

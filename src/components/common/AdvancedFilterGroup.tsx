@@ -59,7 +59,7 @@ export function FilterGroupRow({
           <button
             type="button"
             onClick={() => onChange({ ...group, conditions: [...group.conditions, newGroupCondition()] })}
-            className="inline-flex items-center gap-1 h-6 px-2 rounded border border-blue-200 bg-white text-[12px] font-medium text-blue-600 hover:bg-blue-50 transition-colors"
+            className="inline-flex items-center gap-1 h-6 px-2 rounded border border-[#155DFC] bg-white text-[12px] font-medium text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Thêm điều kiện
@@ -69,7 +69,7 @@ export function FilterGroupRow({
             onClick={onRemove}
             aria-label="Xóa nhóm"
             title="Xóa nhóm"
-            className="p-1 rounded text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
+            className="p-1 rounded text-[#DC2626] hover:bg-[#F1F5F9] transition-colors"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -107,7 +107,7 @@ export function FilterGroupRow({
               onClick={() => removeCond(j)}
               aria-label="Xóa điều kiện"
               title="Xóa điều kiện"
-              className="p-2 rounded text-slate-400 hover:text-[#DC2626] transition-colors"
+              className="p-2 rounded text-[#DC2626] hover:bg-[#F1F5F9] transition-colors"
             >
               <Trash2 className="w-4 h-4" />
             </button>

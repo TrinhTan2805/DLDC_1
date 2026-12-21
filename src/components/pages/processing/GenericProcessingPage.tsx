@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Search, ChevronDown, ChevronUp, AlertTriangle, AlertCircle, CheckCircle, Send, Download, Eye, Lock, EyeOff, SquarePen, X, Network, Plus, Trash2, ArrowLeftRight, Database, Clock, Check, Play, RefreshCw, ArrowUpRight, Eraser, ListChecks, Shuffle } from 'lucide-react';
+import { Search, ChevronDown, ChevronUp, AlertTriangle, AlertCircle, CheckCircle, Send, Download, Eye, Lock, EyeOff, SquarePen, X, Network, Plus, Trash2, ArrowLeftRight, Database, Clock, Check, Play, RefreshCw, ArrowUpRight, Eraser, ListChecks, Shuffle, Activity } from 'lucide-react';
 
 import { DataMappingModal } from './DataMappingModal';
 import { SelectTargetDatabaseModal } from './SelectTargetDatabaseModal';
@@ -17,7 +17,7 @@ import { StatusTag } from '../../common/StatusTag';
 import { BaseModal } from '../../common/BaseModal';
 import { Portal } from '../../common/Portal';
 import { InnerSidebar } from '../collection/InnerSidebar';
-import { BTN_OUTLINE, BTN_PRIMARY, BTN_FOCUS, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, FIELD_LABEL, RowIconAction } from '../collection/collectionUi';
+import { BTN_OUTLINE, BTN_OUTLINE_BLUE, BTN_PRIMARY, BTN_FOCUS, INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, FIELD_LABEL, RowIconAction } from '../collection/collectionUi';
 
 export interface ProcessingDatasetItem {
   id: string;
@@ -501,7 +501,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 onClick={() => setRunAction('update')}
                 disabled={targets.length === 0}
                 title={targets.length ? 'Cập nhật dữ liệu' : 'Cập nhật dữ liệu – chưa có CSDL đích'}
-                className="p-2.5 bg-indigo-50 text-indigo-600 border border-indigo-200 rounded-md hover:bg-indigo-100 transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+                className="p-2.5 bg-[#EEF2FF] text-[#4F39F6] border border-[#C7D2FE] rounded-md hover:bg-[#E0E7FF] transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <RefreshCw className="w-5 h-5" />
               </button>
@@ -509,7 +509,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 onClick={() => setRunAction('delete')}
                 disabled={targets.length === 0}
                 title={targets.length ? 'Xóa dữ liệu' : 'Xóa dữ liệu – chưa có CSDL đích'}
-                className="p-2.5 bg-red-50 text-red-600 border border-red-200 rounded-md hover:bg-red-100 transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+                className="p-2.5 bg-[#FEF2F2] text-[#E7000B] border border-[#FECACA] rounded-md hover:bg-[#FEE2E2] transition-all shadow-sm active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Trash2 className="w-5 h-5" />
               </button>
@@ -519,6 +519,16 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 className="p-2.5 bg-amber-50 text-amber-600 border border-amber-200 rounded-md hover:bg-amber-100 transition-all shadow-sm active:scale-95"
               >
                 <Clock className="w-5 h-5" />
+              </button>
+              {/* BA chốt Q2a 16/12/2026: nút Giám sát tiến trình xử lý — mở tab Lịch sử xử lý dữ liệu */}
+              <button
+                type="button"
+                onClick={() => setActiveTab('history')}
+                title="Giám sát tiến trình xử lý"
+                aria-label="Giám sát tiến trình xử lý"
+                className="p-2.5 bg-[#FAF5FF] text-[#9810FA] border border-[#E9D4FF] rounded-md hover:bg-[#F3E8FF] transition-all shadow-sm active:scale-95"
+              >
+                <Activity className="w-5 h-5" />
               </button>
 
               <div className="w-px h-6 bg-slate-200 mx-2" />
@@ -536,7 +546,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 type="button"
                 onClick={() => (window as any).navigateToPage?.(`target-database-detail-${t.dbId}`)}
                 title="Xem cơ sở dữ liệu"
-                className="inline-flex items-center gap-1 h-7 px-2.5 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] text-[13px] text-[#155DFC] hover:bg-blue-100 outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors"
+                className="inline-flex items-center gap-1 h-7 px-2.5 rounded-2xl border border-[#CBD5E1] bg-white text-[13px] text-[#155DFC] hover:bg-[#EFF6FF] hover:border-[#94A3B8] outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors"
               >
                 {targetLabel(t)}
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -727,7 +737,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                     )}
 
                     <div className="flex items-center justify-between mt-2 px-1">
-                      <button type="button" onClick={handleAddRule} className={BTN_OUTLINE}>
+                      <button type="button" onClick={handleAddRule} className={BTN_PRIMARY}>
                         <Plus className="w-4 h-4" />
                         Thêm quy tắc
                       </button>
@@ -937,7 +947,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                                   </div>
 
                                   {!rule.isSaved && (
-                                    <button type="button" onClick={() => handleAddValidityCondition(rule.id)} className={BTN_OUTLINE}>
+                                    <button type="button" onClick={() => handleAddValidityCondition(rule.id)} className={BTN_OUTLINE_BLUE}>
                                       <Plus className="w-4 h-4" />
                                       Thêm điều kiện
                                     </button>
@@ -967,7 +977,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                     )}
 
                     <div className="flex items-center justify-between mt-2 px-1">
-                      <button type="button" onClick={handleAddValidityRule} className={BTN_OUTLINE}>
+                      <button type="button" onClick={handleAddValidityRule} className={BTN_PRIMARY}>
                         <Plus className="w-4 h-4" />
                         Thêm quy tắc
                       </button>
@@ -1056,7 +1066,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                     )}
 
                     <div className="flex items-center justify-between mt-2 px-1">
-                      <button type="button" onClick={handleAddMissingValueRule} className={BTN_OUTLINE}>
+                      <button type="button" onClick={handleAddMissingValueRule} className={BTN_PRIMARY}>
                         <Plus className="w-4 h-4" />
                         Thêm quy tắc
                       </button>
@@ -1248,7 +1258,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                     )}
 
                     <div className="flex items-center justify-between mt-2 px-1">
-                      <button type="button" onClick={handleAddReferenceRule} className={BTN_OUTLINE}>
+                      <button type="button" onClick={handleAddReferenceRule} className={BTN_PRIMARY}>
                         <Plus className="w-4 h-4" />
                         Thêm quy tắc
                       </button>
@@ -1350,7 +1360,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                     )}
 
                     <div className="flex items-center justify-between mt-2 px-1">
-                      <button type="button" onClick={handleAddTransformRule} className={BTN_OUTLINE}>
+                      <button type="button" onClick={handleAddTransformRule} className={BTN_PRIMARY}>
                         <Plus className="w-4 h-4" />
                         Thêm quy tắc
                       </button>
@@ -1376,7 +1386,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                   <button
                     onClick={() => setIsEditClassifyModalOpen(true)}
                     style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-                    className="flex items-center gap-2 text-[13px] text-orange-600 bg-orange-50 border border-orange-200 hover:bg-orange-100 transition-colors"
+                    className="flex items-center gap-2 text-[13px] text-[#334155] bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors"
                   >
                     <SquarePen className="w-4 h-4" />
                     Chỉnh sửa toàn bảng
@@ -1434,7 +1444,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                   <button
                     onClick={() => setIsEditClassifyModalOpen(true)}
                     style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-                    className="flex items-center gap-2 text-[13px] text-orange-600 bg-orange-50 border border-orange-200 hover:bg-orange-100 transition-colors"
+                    className="flex items-center gap-2 text-[13px] text-[#334155] bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors"
                   >
                     <SquarePen className="w-4 h-4" />
                     Chỉnh sửa các trường
@@ -1549,10 +1559,10 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                           <td className="px-6 py-4 text-center">
                             <button
                               onClick={() => { setSelectedHistory(item); setIsHistoryDetailModalOpen(true); }}
-                              className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-all inline-flex items-center justify-center"
+                              className="w-8 h-8 text-[#155DFC] hover:bg-[#EFF6FF] rounded-lg transition-colors inline-flex items-center justify-center"
                               title="Xem chi tiết"
                             >
-                              <Eye className="w-5 h-5" />
+                              <Eye className="w-4 h-4" />
                             </button>
                           </td>
                         </tr>
@@ -1589,7 +1599,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
             <button
               onClick={() => setIsEditClassifyModalOpen(false)}
               style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="text-[13px] text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-all"
+              className="text-[13px] text-white bg-[#6C757D] border border-[#6C757D] hover:bg-[#5A6268] transition-all"
             >
               Hủy bỏ
             </button>
@@ -1598,7 +1608,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 setIsEditClassifyModalOpen(false);
               }}
               style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="text-[13px] text-white bg-[#2563eb] hover:bg-blue-700 transition-all shadow-md active:scale-95"
+              className="text-[13px] text-white bg-[#155DFC] hover:bg-[#1447E6] transition-all shadow-md active:scale-95"
             >
               Lưu cấu hình
             </button>
@@ -1742,14 +1752,14 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
             <button
               onClick={() => setIsSendPopupOpen(false)}
               style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="text-[13px] text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-all"
+              className="text-[13px] text-white bg-[#6C757D] border border-[#6C757D] hover:bg-[#5A6268] transition-all"
             >
               Hủy bỏ
             </button>
             <button
               onClick={() => setIsSendPopupOpen(false)}
               style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="text-[13px] text-white bg-[#2563eb] hover:bg-blue-700 transition-all flex items-center gap-2 shadow-md active:scale-95"
+              className="text-[13px] text-white bg-[#155DFC] hover:bg-[#1447E6] transition-all flex items-center gap-2 shadow-md active:scale-95"
             >
               <Send className="w-4 h-4" />
               Xác nhận Gửi
@@ -1932,7 +1942,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 triggerToast('Thành công!', 'Xóa dữ liệu thành công.');
               }}
               style={{ padding: '12px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="w-full bg-red-600 text-white hover:bg-red-700 transition-all shadow-lg active:scale-95"
+              className="w-full bg-[#DC2626] text-white hover:bg-[#B91C1C] transition-all shadow-lg active:scale-95"
             >
               Xác nhận xóa dữ liệu
             </button>
@@ -1942,7 +1952,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
                 setIsEditMappingCheckModalOpen(false);
               }}
               style={{ padding: '12px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="w-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all active:scale-95"
+              className="w-full bg-[#6C757D] text-white hover:bg-[#5A6268] transition-all active:scale-95"
             >
               Hủy bỏ
             </button>
@@ -1964,7 +1974,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
               </div>
               <button 
                 onClick={() => setShowToast(false)}
-                className="ml-auto p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-all"
+                className="ml-auto p-1.5 text-[#64748B] hover:bg-[#F1F5F9] rounded-lg transition-all"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1990,7 +2000,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
             <button 
               onClick={() => setIsUpdateSuccessModalOpen(false)}
               style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="bg-white text-[#020817] border border-[#e2e8f0] text-[13px] hover:bg-slate-50 transition-all shadow-sm active:scale-95"
+              className="bg-white text-[#334155] border border-[#CBD5E1] text-[13px] hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-all shadow-sm active:scale-95"
             >
               Đóng
             </button>
@@ -2015,7 +2025,7 @@ export function GenericProcessingPage({ systemName, datasets }: GenericProcessin
             <button 
               onClick={() => setIsSaveSuccessModalOpen(false)}
               style={{ padding: '8px 16px', borderRadius: '6px', fontWeight: 500 }}
-              className="bg-white text-[#020817] border border-[#e2e8f0] text-[13px] hover:bg-slate-50 transition-all shadow-sm active:scale-95"
+              className="bg-white text-[#334155] border border-[#CBD5E1] text-[13px] hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-all shadow-sm active:scale-95"
             >
               Đóng
             </button>

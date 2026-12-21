@@ -77,7 +77,7 @@ export function EditCategoryModal({
                   {isViewOnly ? 'Xem thông tin chi tiết của bộ dữ liệu chủ' : 'Chỉnh sửa các thông số cơ bản của bộ dữ liệu chủ'}
                 </p>
               </div>
-              <button title="Nút bấm" onClick={onClose} className="p-2 text-slate-400 hover:bg-slate-100 rounded-xl transition-colors">
+              <button title="Nút bấm" onClick={onClose} className="p-2 rounded-xl transition-colors text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -161,14 +161,14 @@ export function EditCategoryModal({
             <div className="mt-10 flex justify-end gap-3">
               <button title="Nút bấm"
                 onClick={onClose}
-                className="px-6 py-2.5 border border-slate-200 text-slate-600 rounded-xl hover:bg-slate-50 transition-colors text-[13px]"
+                className={`px-6 py-2.5 border rounded-xl transition-colors text-[13px] ${isViewOnly ? 'border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#F8FAFC]' : 'border-transparent bg-[#6C757D] text-white hover:bg-[#5A6268]'}`}
               >
                 {isViewOnly ? 'Đóng' : 'Hủy'}
               </button>
               {!isViewOnly && onSave && (
                 <button title="Nút bấm"
                   onClick={() => onSave(formData)}
-                  className="px-8 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors text-[13px] flex items-center gap-2 shadow-lg shadow-blue-100"
+                  className="px-8 py-2.5 rounded-xl transition-colors text-[13px] flex items-center gap-2 shadow-lg shadow-blue-100 bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <Save className="w-4 h-4" />
                   Lưu thay đổi

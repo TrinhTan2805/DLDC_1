@@ -91,7 +91,7 @@ export function ServiceCategoryPage() {
           <h1 className="text-slate-900">Danh mục dịch vụ</h1>
           <p className="text-sm text-slate-600 mt-1">Quản lý phân loại và nhóm các dịch vụ điều phối dữ liệu</p>
         </div>
-        <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2">
+        <button className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
           <Plus className="w-4 h-4" />
           Thêm danh mục mới
         </button>
@@ -237,13 +237,13 @@ export function ServiceCategoryPage() {
                     <td className="px-4 py-3 text-sm text-slate-700">{category.updatedBy}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded" title="Xem chi tiết">
+                        <button className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                           <Eye className="w-4 h-4" />
                         </button>
-                        <button className="p-1.5 text-amber-600 hover:bg-amber-50 rounded" title="Chỉnh sửa">
+                        <button className="p-1.5 rounded text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                           <Edit className="w-4 h-4" />
                         </button>
-                        <button className="p-1.5 text-red-600 hover:bg-red-50 rounded" title="Xóa">
+                        <button className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>

@@ -159,14 +159,14 @@ export function SendDataForm() {
             </div>
 
             <div className="flex gap-3">
-              <button className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+              <button className="flex items-center gap-2 px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 <Send className="w-5 h-5" />
                 Gửi dữ liệu
               </button>
-              <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+              <button className="px-6 py-2 rounded-lg bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                 Test kết nối
               </button>
-              <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+              <button className="px-6 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Xem log
               </button>
             </div>
@@ -207,7 +207,7 @@ export function SendDataForm() {
             </div>
 
             <div className="flex gap-3">
-              <button className="flex items-center gap-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+              <button className="flex items-center gap-2 px-6 py-2 rounded-lg bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                 <Upload className="w-5 h-5" />
                 Tải lên và gửi
               </button>
@@ -293,14 +293,14 @@ export function SendDataForm() {
             </div>
 
             <div className="flex gap-3">
-              <button className="flex items-center gap-2 px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">
+              <button className="flex items-center gap-2 px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 <Upload className="w-5 h-5" />
                 Gửi qua SFTP
               </button>
-              <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+              <button className="px-6 py-2 rounded-lg bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                 Test kết nối
               </button>
-              <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+              <button className="px-6 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Xem log
               </button>
             </div>
@@ -374,7 +374,7 @@ export function SendDataForm() {
               </div>
               <button 
                 onClick={() => setErrorModalOpen(false)}
-                className="p-2 hover:bg-red-100 rounded-lg transition-colors"
+                className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5 text-gray-500" />
               </button>
@@ -442,10 +442,10 @@ export function SendDataForm() {
 
             {/* Modal Footer */}
             <div className="px-6 py-4 border-t border-gray-200 bg-gray-50 flex gap-3">
-              <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-base">
+              <button className="px-4 py-2 rounded-lg text-base bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Gửi lại dữ liệu
               </button>
-              <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-base">
+              <button className="px-4 py-2 rounded-lg text-base bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 Xem log đầy đủ
               </button>
               <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-base">
@@ -453,7 +453,7 @@ export function SendDataForm() {
               </button>
               <button 
                 onClick={() => setErrorModalOpen(false)}
-                className="ml-auto px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 text-base"
+                className="ml-auto px-4 py-2 rounded-lg text-base bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

@@ -19,8 +19,7 @@ import {
   Badge, TruncatedText, RowIconAction, Pagination,
   BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK,
   SEARCH_INPUT_CLS, SEARCH_BTN_CLS, tabClass, TABLE_WRAP_CLS, TABLE_HEAD_BG, TABLE_HEAD_ROW_CLS,
-  normalizeSearch, formatDateVN,
-} from '../collection/collectionUi';
+  normalizeSearch, formatDateVN, BTN_CANCEL } from '../collection/collectionUi';
 
 interface LogRetentionConfig {
   id: number;
@@ -330,7 +329,7 @@ export function LogRetentionConfigPage({ embedded = false }: { embedded?: boolea
           {renderForm(idPrefix)}
         </div>
         <div className="shrink-0 px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-          <button type="button" onClick={onClose} className={BTN_OUTLINE}>Hủy</button>
+          <button type="button" onClick={onClose} className={BTN_CANCEL}>Hủy</button>
           <button type="button" onClick={onSubmit} className={BTN_PRIMARY}>
             <Save className="w-4 h-4" />
             {submitText}

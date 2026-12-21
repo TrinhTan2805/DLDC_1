@@ -127,7 +127,7 @@ export function OpenDataPublicPortal() {
                 className="w-full bg-transparent border-none text-white placeholder-blue-200 focus:outline-none py-2"
               />
             </div>
-            <button className="bg-white text-blue-700 font-bold px-6 py-2 rounded-lg hover:bg-blue-50 transition-colors shadow-sm">
+            <button className="font-bold px-6 py-2 rounded-lg transition-colors shadow-sm bg-[#10B981] text-white hover:bg-[#059669]">
               Tìm kiếm
             </button>
           </div>

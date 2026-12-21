@@ -82,24 +82,61 @@ export const BTN_PRIMARY = `h-10 px-4 inline-flex items-center justify-center ga
 export const BTN_OUTLINE = `h-10 px-4 inline-flex items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white text-[#334155] text-[13px] font-medium hover:bg-[#F8FAFC] hover:border-[#94A3B8] hover:text-[#020817] transition-colors ${BTN_FOCUS} ${BTN_DISABLED}`;
 export const BTN_PAGE = `h-8 min-w-8 px-3 inline-flex items-center justify-center rounded-lg border text-[13px] font-medium transition-colors ${BTN_FOCUS} ${BTN_DISABLED}`;
 export const BTN_PAGE_IDLE = 'border-[#CBD5E1] bg-white text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8] hover:text-[#020817]';
-export const BTN_GHOST_ICON = `p-1.5 rounded-lg text-[#475569] hover:bg-[#F1F5F9] hover:text-[#020817] transition-colors ${BTN_FOCUS}`;
+export const BTN_GHOST_ICON = `p-1.5 rounded-lg text-[#64748B] hover:bg-[#F1F5F9] transition-colors ${BTN_FOCUS}`; // G12 nút X đóng (chuẩn màu nút bấm)
 
-// Nút icon trong cột thao tác (mục 5.3.2): 32×32, icon 16px #475569, tooltip bắt buộc
-export const ROW_ICON_BTN = `w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#475569] hover:bg-[#F1F5F9] hover:text-blue-600 data-[state=open]:bg-[#EAF3FF] data-[state=open]:text-blue-600 transition-colors ${BTN_FOCUS} disabled:text-[#CBD5E1] disabled:bg-transparent disabled:cursor-not-allowed`;
+// Nút icon trong cột Thao tác — artifact Chuẩn màu nút bấm (chốt 15/12/2026): khung 32×32, icon 16 px,
+// màu theo NHÓM HÀNH ĐỘNG đọc từ tooltip/nhãn (8 nhóm). Nền trong suốt; rê chuột hiện nền nhạt cùng tông, icon giữ màu.
+// Vô hiệu: icon #94A3B8. Tooltip vẫn bắt buộc.
+const ROW_ICON_BASE = `w-8 h-8 inline-flex items-center justify-center rounded-lg transition-colors ${BTN_FOCUS} disabled:text-[#94A3B8] disabled:bg-transparent disabled:cursor-not-allowed`;
+export const ICON_TONE = {
+  view: 'text-[#155DFC] hover:bg-[#EFF6FF] data-[state=open]:bg-[#EFF6FF]',      // IV  Xem · Xem trước · So sánh
+  map: 'text-[#0D9488] hover:bg-[#F0FDFA] data-[state=open]:bg-[#F0FDFA]',       // IT  Mapping/Chi tiết · Ánh xạ
+  edit: 'text-[#D97706] hover:bg-[#FFFBEB] data-[state=open]:bg-[#FFFBEB]',      // IA  Sửa · Chỉnh sửa · Rà soát · Đổi tên
+  history: 'text-[#7C3AED] hover:bg-[#F5F3FF] data-[state=open]:bg-[#F5F3FF]',   // IP  Lịch sử · Nhật ký
+  download: 'text-[#0891B2] hover:bg-[#ECFEFF] data-[state=open]:bg-[#ECFEFF]',  // IC  Tải xuống · Xuất · Sao chép
+  approve: 'text-[#059669] hover:bg-[#ECFDF5] data-[state=open]:bg-[#ECFDF5]',   // IG  Duyệt · Gửi · Kích hoạt · Mở khóa · Chạy · Lưu
+  danger: 'text-[#DC2626] hover:bg-[#FEF2F2] data-[state=open]:bg-[#FEF2F2]',    // IE  Xóa · Từ chối · Khóa · Dừng · Ngừng
+  other: 'text-[#475569] hover:bg-[#F1F5F9] data-[state=open]:bg-[#F1F5F9]',     // I   Làm mới · Cấu hình · Phân quyền · ⋮ · Mở rộng
+  close: 'text-[#64748B] hover:bg-[#F1F5F9] data-[state=open]:bg-[#F1F5F9]',     // IX  Đóng
+} as const;
+export type IconTone = keyof typeof ICON_TONE;
+const ICON_TONE_RULES: [IconTone, RegExp][] = [
+  ['other', /^(xóa tìm kiếm|xóa bộ lọc|xóa sắp xếp)/u],
+  ['danger', /^(xóa|gỡ|từ chối|hủy công khai|hủy tiến trình|khóa|ngừng|ngưng|dừng|tạm dừng|tạm ngưng|thu hồi|tắt|bỏ file)/u],
+  ['history', /(lịch sử|phiên bản|nhật ký)/u],
+  ['download', /(sao chép|copy)/u],
+  ['download', /^(tải xuống|tải về|tải file|tải(?! lại)|xuất|kết xuất|download)/u],
+  ['edit', /^(chỉnh sửa|sửa|hiệu chỉnh|rà soát|đổi tên)/u],
+  ['approve', /^(phê duyệt|duyệt|gửi|trình duyệt|công khai|hoạt động|kích hoạt|mở khóa|bật|chạy|thực thi|đồng bộ|đánh dấu|khôi phục|bàn giao|tiếp nhận|lưu)/u],
+  ['map', /^(mapping|ánh xạ)/u],
+  ['view', /^(xem|chi tiết|so sánh|thông tin)/u],
+  ['close', /^(đóng|close)/u],
+];
+/** Nhóm màu icon theo tooltip/nhãn (luật đầu tiên khớp thắng); không khớp → nhóm Khác (xám #475569) */
+export const iconTone = (label?: string): IconTone => {
+  const t = (label || '').trim().normalize('NFC').toLowerCase()
+    .replace(/oá/g, 'óa').replace(/oà/g, 'òa').replace(/uỷ/g, 'ủy').replace(/uý/g, 'úy');
+  for (const [tone, re] of ICON_TONE_RULES) if (re.test(t)) return tone;
+  return 'other';
+};
+/** Class nút icon cột Thao tác theo nhãn (hoặc chỉ định nhóm) */
+export const rowIconCls = (label?: string, tone?: IconTone) => `${ROW_ICON_BASE} ${ICON_TONE[tone ?? iconTone(label)]}`;
+export const ROW_ICON_BTN = rowIconCls(undefined, 'other');
+export const ROW_ICON_BTN_DELETE = rowIconCls(undefined, 'danger');
 export const MENU_ITEM = 'min-h-8 px-3 py-1.5 gap-2 text-[13px] cursor-pointer focus:bg-[#F1F5F9] data-[disabled]:opacity-100 data-[disabled]:text-[#94A3B8] data-[disabled]:cursor-default';
 
 // Nút bị vô hiệu giữ nguyên vị trí, tooltip ghi lý do (bọc span vì nút disabled không nhận sự kiện hover)
-export const RowIconAction = ({ label, onClick, children, disabledReason }: { label: string; onClick: () => void; children: ReactNode; disabledReason?: string }) => (
+export const RowIconAction = ({ label, onClick, children, disabledReason, tone }: { label: string; onClick: () => void; children: ReactNode; disabledReason?: string; tone?: IconTone }) => (
   <Tooltip>
     <TooltipTrigger asChild>
       {disabledReason ? (
         <span tabIndex={0} className="inline-flex rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-          <button type="button" aria-label={label} className={`${ROW_ICON_BTN} pointer-events-none`} disabled>
+          <button type="button" aria-label={label} className={`${rowIconCls(label, tone)} pointer-events-none`} disabled>
             {children}
           </button>
         </span>
       ) : (
-        <button type="button" aria-label={label} className={ROW_ICON_BTN} onClick={onClick}>
+        <button type="button" aria-label={label} className={rowIconCls(label, tone)} onClick={onClick}>
           {children}
         </button>
       )}
@@ -120,7 +157,7 @@ export const MenuAction = ({ icon, label, reason, danger, onSelect }: { icon: Re
       onClick={reason ? undefined : onSelect}
       className={`${MENU_ITEM} ${reason ? '' : danger ? 'text-[#DC2626] focus:text-[#DC2626]' : 'text-[#020817]'}`}
     >
-      <span className={reason ? 'text-[#CBD5E1]' : danger ? 'text-[#DC2626]' : 'text-[#475569]'}>{icon}</span>
+      <span className={reason ? 'text-[#94A3B8]' : danger ? 'text-[#DC2626]' : 'text-[#475569]'}>{icon}</span>
       <span>{label}</span>
     </DropdownMenuItem>
   );
@@ -136,6 +173,38 @@ export const MenuAction = ({ icon, label, reason, danger, onSelect }: { icon: Re
 };
 
 export const BTN_DESTRUCTIVE =`h-10 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#DC2626] text-white text-[13px] font-medium hover:bg-[#B91C1C] transition-colors ${BTN_FOCUS} ${BTN_DISABLED}`;
+// Chuẩn màu nút bấm KDL (chuan-mau-nut-bam.md) — màu theo nhãn nút
+/** Hủy · Hủy bỏ */
+export const BTN_CANCEL = `h-10 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6C757D] text-white text-[13px] font-medium hover:bg-[#5A6268] transition-colors ${BTN_FOCUS} ${BTN_DISABLED}`;
+/** Phê duyệt · Hoạt động · Mở khóa */
+export const BTN_SUCCESS = `h-10 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#10B981] text-white text-[13px] font-medium hover:bg-[#059669] transition-colors ${BTN_FOCUS} ${BTN_DISABLED}`;
+/** Thêm trường · Thêm dòng · Thêm điều kiện (trong form) · Kiểm tra kết nối · Thử lại · Tải lên */
+export const BTN_OUTLINE_BLUE = `h-10 px-4 inline-flex items-center justify-center gap-2 rounded-lg border border-[#155DFC] bg-white text-[#155DFC] text-[13px] font-medium hover:border-[#1447E6] hover:text-[#1447E6] transition-colors ${BTN_FOCUS} ${BTN_DISABLED}`;
+/** + Điều kiện · + Gom nhóm · Xóa bộ lọc · Tải xuống file đính kèm */
+export const BTN_LINK = `h-10 px-3 inline-flex items-center justify-center gap-2 rounded-lg bg-transparent text-[#155DFC] text-[13px] font-medium hover:bg-[#F1F5F9] transition-colors ${BTN_FOCUS} disabled:text-[#94A3B8] disabled:cursor-not-allowed`;
+/** Nút icon trong cột Thao tác: Xem · Sửa · Tải · Lịch sử · Khóa · Sao chép */
+export const ICON_BTN_ACTION = 'text-[#475569] hover:bg-[#F1F5F9]';
+/** Nút icon Xóa (thùng rác) */
+export const ICON_BTN_DELETE = 'text-[#DC2626] hover:bg-[#FEF2F2]';
+/** X đóng · ⋮ · hiện/ẩn mật khẩu */
+export const ICON_BTN_MUTED = 'text-[#64748B] hover:bg-[#F1F5F9]';
+/** Nút icon thao tác (G09/G15/G17/G20): Tải xuống, Sao chép, Quay lại */
+export const BTN_ICON_ACTION = `p-1.5 rounded-lg text-[#475569] hover:bg-[#F1F5F9] transition-colors ${BTN_FOCUS}`;
+/** Nút X đóng hộp thoại (G12) */
+export const BTN_ICON_CLOSE = `p-1.5 rounded-lg text-[#64748B] hover:bg-[#F1F5F9] transition-colors ${BTN_FOCUS}`;
+// Màu nút xác nhận theo NHÃN (artifact Chuẩn màu nút bấm, G02/G04/G05/G08): mỗi nhãn một màu ở mọi hộp thoại.
+// Phê duyệt · Hoạt động · Kích hoạt · Mở khóa → xanh lá; Xóa · Từ chối · Khóa · Ngừng · Dừng · Hủy công khai · Thu hồi → đỏ;
+// còn lại (Xác nhận, Đồng ý, Cập nhật, Gửi…) → fallback (mặc định xanh chính).
+const SUCCESS_LABEL_RE = /^(phê duyệt|hoạt động|kích hoạt|mở khóa)/iu;
+const DANGER_LABEL_RE = /(xóa|xoá|từ chối|khóa|ngừng|dừng|hủy công khai|hủy phê duyệt|hủy tiến trình|thu hồi)/iu;
+export const confirmBtnClass = (label?: string, fallback: string = BTN_PRIMARY) => {
+  const l = (label || '').trim();
+  if (SUCCESS_LABEL_RE.test(l)) return BTN_SUCCESS;
+  if (DANGER_LABEL_RE.test(l)) return BTN_DESTRUCTIVE;
+  return fallback;
+};
+/** Nút hủy của hộp thoại: "Hủy" / "Hủy bỏ" → xám đặc #6C757D (G11 đã chốt); "Đóng" và nhãn khác → viền xám */
+export const cancelBtnClass = (label?: string) => (/^hủy( bỏ)?$/iu.test((label || '').trim()) ? BTN_CANCEL : BTN_OUTLINE);
 
 // Tab nội dung (mục 5.9): cao 48px, padding 12×16, 14px/600; đang chọn #155DFC gạch dưới 2px, thường #64748B
 export const tabClass = (active: boolean) =>

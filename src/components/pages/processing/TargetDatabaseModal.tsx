@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Save, Shield } from 'lucide-react';
 import { TargetDatabase } from './mockTargetDatabases';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK } from '../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_CANCEL, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK } from '../collection/collectionUi';
 
 interface TargetDatabaseModalProps {
   isOpen: boolean;
@@ -227,7 +227,7 @@ export function TargetDatabaseModal({ isOpen, onClose, onSave, editingData }: Ta
           <button
             type="button"
             onClick={onClose}
-            className={BTN_OUTLINE}
+            className={BTN_CANCEL}
           >
             Hủy bỏ
           </button>

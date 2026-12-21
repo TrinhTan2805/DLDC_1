@@ -11,8 +11,7 @@ import { mockAttributesByEntity, approvers } from '../../categoryConstants';
 import { ApprovalRequestModal } from '../modals/ApprovalRequestModal';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, INPUT_CLS, LABEL_CLS, REQUIRED_MARK,
-  FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch,
-} from '../../../collection/collectionUi';
+  FIELD_LABEL, FIELD_VALUE, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch, BTN_CANCEL, BTN_OUTLINE_BLUE } from '../../../collection/collectionUi';
 
 // Lớp dùng chung theo quy chuẩn (compomennt.md 5.2, 5.3)
 const SELECT_CLS = `${INPUT_CLS} pr-8 appearance-none cursor-pointer`;
@@ -1366,7 +1365,7 @@ export function AttributesTab({
                 <button
                   type="button"
                   onClick={handleInlineAdd}
-                  className={BTN_PRIMARY}
+                  className={BTN_OUTLINE_BLUE}
                 >
                   <Plus className="w-4 h-4" />
                   Thêm trường
@@ -1634,7 +1633,7 @@ export function AttributesTab({
                   setModalDldcTable('');
                   setModalDldcFieldRows([]);
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_CANCEL}
               >
                 Hủy bỏ
               </button>
@@ -1740,7 +1739,7 @@ export function AttributesTab({
                       <button
                         type="button"
                         onClick={handleModalAddJoin}
-                        className={BTN_OUTLINE}
+                        className={BTN_PRIMARY}
                       >
                         <Plus className="w-4 h-4" />
                         Thêm bảng liên kết

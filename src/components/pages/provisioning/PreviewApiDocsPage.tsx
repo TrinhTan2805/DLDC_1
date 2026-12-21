@@ -147,7 +147,7 @@ export function PreviewApiDocsPage() {
           </button>
           <button
             onClick={handlePrint}
-            className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition-colors text-white text-xs font-semibold"
+            className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition-colors text-xs font-semibold bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
           >
             <Download className="w-4 h-4" />
             Xuất PDF

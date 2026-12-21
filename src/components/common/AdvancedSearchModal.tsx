@@ -35,9 +35,9 @@ export function AdvancedSearchModal({ isOpen, onClose, onSearch, fields }: Advan
           <h3 className="text-slate-900">Tìm kiếm nâng cao</h3>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
           >
-            <X className="w-5 h-5 text-slate-600" />
+            <X className="w-5 h-5 text-[#64748B]" />
           </button>
         </div>
 
@@ -84,13 +84,13 @@ export function AdvancedSearchModal({ isOpen, onClose, onSearch, fields }: Advan
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 bg-[#6C757D] text-white rounded-lg hover:bg-[#5A6268] transition-colors"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+              className="px-4 py-2 bg-[#10B981] text-white rounded-lg hover:bg-[#059669] transition-colors flex items-center gap-2"
             >
               <Search className="w-4 h-4" />
               Tìm kiếm

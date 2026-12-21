@@ -33,7 +33,7 @@ export function PublishConfigModal({ isOpen, onClose, onConfirm, recordName }: P
           </div>
           <button
             onClick={onClose}
-            title="Đóng" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+            title="Đóng" className="w-8 h-8 flex items-center justify-center rounded-full transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -124,7 +124,7 @@ export function PublishConfigModal({ isOpen, onClose, onConfirm, recordName }: P
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
           <button
             onClick={onClose}
-            title="Hủy" className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium transition-colors"
+            title="Hủy" className="px-5 py-2.5 rounded-xl font-medium transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy
           </button>

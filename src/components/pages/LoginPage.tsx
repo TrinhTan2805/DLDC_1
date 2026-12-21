@@ -132,7 +132,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                   >
                     {showPassword ? (
                       <EyeOff className="h-5 w-5" />

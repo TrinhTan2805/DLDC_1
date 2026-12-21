@@ -19,7 +19,7 @@ export function LogoutModal({ isOpen, onClose, onConfirm }: LogoutModalProps) {
             </div>
             <h2 className="text-lg font-medium text-slate-900">Xác nhận đăng xuất</h2>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600" title="Đóng" aria-label="Đóng">
+          <button onClick={onClose} className="text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -31,7 +31,7 @@ export function LogoutModal({ isOpen, onClose, onConfirm }: LogoutModalProps) {
         <div className="flex justify-end gap-3 p-6 border-t border-slate-200 bg-slate-50 rounded-b-lg">
           <button
             onClick={onClose}
-            className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors bg-white font-medium"
+            className="px-4 py-2 rounded-lg transition-colors font-medium bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy
           </button>

@@ -57,7 +57,7 @@ export function ApiSelectionModal({ isOpen, onClose, onSelect, currentApiId }: A
           <button 
             type="button" 
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
           >
             <X className="w-5 h-5" />
           </button>

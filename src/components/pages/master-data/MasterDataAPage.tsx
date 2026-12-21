@@ -474,7 +474,7 @@ export function MasterDataAPage() {
                   className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
               </div>
-              <button className="flex items-center gap-2 px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 <Filter className="w-4 h-4" />
                 Tìm kiếm nâng cao
               </button>
@@ -482,7 +482,7 @@ export function MasterDataAPage() {
                 <Upload className="w-4 h-4" />
                 Nhập
               </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                 <Download className="w-4 h-4" />
                 Xuất
               </button>
@@ -530,7 +530,7 @@ export function MasterDataAPage() {
                   setShowUnpublishModal(true);
                 }}
                 disabled={selectedRecords.size === 0}
-                className="flex items-center gap-2 px-3 py-1.5 bg-orange-600 text-white rounded-lg hover:bg-orange-700 text-sm disabled:bg-slate-300 disabled:cursor-not-allowed disabled:hover:bg-slate-300"
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#DC2626] text-white rounded-lg hover:bg-[#B91C1C] text-sm disabled:bg-[#F1F5F9] disabled:text-[#94A3B8] disabled:cursor-not-allowed disabled:hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-4 h-4" />
                 Hủy công khai
@@ -635,7 +635,7 @@ export function MasterDataAPage() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
                         <button
-                          className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                          className="p-1 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                           onClick={() => setSelectedRecord(record)}
                           title="Xem chi tiết"
                         >
@@ -651,7 +651,7 @@ export function MasterDataAPage() {
                           </button>
                         ) : (
                           <button
-                            className="p-1 text-red-600 hover:bg-red-50 rounded"
+                            className="p-1 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                             onClick={() => handleDelete()}
                             title="Xóa"
                           >
@@ -741,20 +741,20 @@ export function MasterDataAPage() {
                           <Database className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-purple-600 hover:bg-purple-50 rounded flex items-center gap-1 text-sm"
+                          className="p-1.5 rounded flex items-center gap-1 text-sm text-[#7C3AED] hover:bg-[#F5F3FF]"
                           title="Lịch sử chỉnh sửa"
                         >
                           <HistoryIcon className="w-4 h-4" />
                         </button>
                         <button
-                          className="px-3 py-1.5 bg-green-600 text-white rounded hover:bg-green-700 text-sm flex items-center gap-1"
+                          className="px-3 py-1.5 rounded text-sm flex items-center gap-1 bg-[#10B981] text-white hover:bg-[#059669]"
                           onClick={() => setApprovalRecord(record)}
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           Phê duyệt
                         </button>
                         <button
-                          className="px-3 py-1.5 bg-red-600 text-white rounded hover:bg-red-700 text-sm flex items-center gap-1"
+                          className="px-3 py-1.5 rounded text-sm flex items-center gap-1 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
                           onClick={() => setApprovalRecord(record)}
                         >
                           <XCircle className="w-4 h-4" />
@@ -1044,7 +1044,7 @@ export function MasterDataAPage() {
                   setSelectedApprover('');
                   setApprovalNote('');
                 }}
-                className="px-6 py-2.5 border-2 border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                className="px-6 py-2.5 border-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy bỏ
               </button>
@@ -1162,7 +1162,7 @@ export function MasterDataAPage() {
             <div className="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
               <button
                 onClick={() => setShowPublishModal(false)}
-                className="px-6 py-2.5 border-2 border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                className="px-6 py-2.5 border-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy bỏ
               </button>
@@ -1176,7 +1176,7 @@ export function MasterDataAPage() {
                   const notApproved = selectedData.filter(r => r.approvalStatus !== 'approved');
                   return notApproved.length > 0;
                 })()}
-                className="px-8 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all shadow-md hover:shadow-lg flex items-center gap-2 disabled:bg-slate-300 disabled:cursor-not-allowed disabled:shadow-none"
+                className="px-8 py-2.5 rounded-lg transition-all shadow-md hover:shadow-lg flex items-center gap-2 disabled:bg-slate-300 disabled:cursor-not-allowed disabled:shadow-none bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Globe className="w-5 h-5" />
                 Công khai ngay
@@ -1258,7 +1258,7 @@ export function MasterDataAPage() {
             <div className="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
               <button
                 onClick={() => setShowUnpublishModal(false)}
-                className="px-6 py-2.5 border-2 border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                className="px-6 py-2.5 border-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy bỏ
               </button>
@@ -1267,7 +1267,7 @@ export function MasterDataAPage() {
                   handleUnpublish();
                   setShowUnpublishModal(false);
                 }}
-                className="px-8 py-2.5 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-all shadow-md hover:shadow-lg flex items-center gap-2"
+                className="px-8 py-2.5 rounded-lg transition-all shadow-md hover:shadow-lg flex items-center gap-2 bg-[#DC2626] text-white hover:bg-[#B91C1C]"
               >
                 <XCircle className="w-5 h-5" />
                 Hủy công khai ngay
@@ -1451,7 +1451,7 @@ export function MasterDataAPage() {
                     setRestoreRecords([]);
                     setSelectedRestoreVersions(new Map());
                   }}
-                  className="px-6 py-2.5 border-2 border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                  className="px-6 py-2.5 border-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
                 >
                   Hủy bỏ
                 </button>

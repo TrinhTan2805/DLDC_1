@@ -143,7 +143,7 @@ export function OpenDataApprovalPage() {
           <p className="text-sm text-slate-600 mt-1">Trình và phê duyệt các bộ dữ liệu mở trước khi công bố</p>
         </div>
         <button
-          className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2"
+          className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
           onClick={() => setShowSubmitModal(true)}
         >
           <Send className="w-4 h-4" />
@@ -284,7 +284,7 @@ export function OpenDataApprovalPage() {
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <button
-                            className="p-1.5 text-slate-700 hover:text-black hover:bg-slate-100 rounded transition-colors"
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                             title="Xem chi tiết"
                             onClick={() => {
                               setSelectedRequest(request);
@@ -296,7 +296,7 @@ export function OpenDataApprovalPage() {
                           {request.status === 'pending' && (
                             <>
                               <button
-                                className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded"
+                                className="p-1.5 rounded text-[#059669] hover:bg-[#ECFDF5]"
                                 title="Gửi trình duyệt"
                                 onClick={() => {
                                   setSelectedRequest(request);
@@ -306,7 +306,7 @@ export function OpenDataApprovalPage() {
                                 <Send className="w-4 h-4" />
                               </button>
                               <button
-                                className="p-1.5 text-green-600 hover:bg-green-50 rounded"
+                                className="p-1.5 rounded text-[#059669] hover:bg-[#ECFDF5]"
                                 title="Phê duyệt"
                                 onClick={() => {
                                   setSelectedRequest(request);
@@ -317,7 +317,7 @@ export function OpenDataApprovalPage() {
                                 <CheckSquare className="w-4 h-4" />
                               </button>
                               <button
-                                className="p-1.5 text-red-600 hover:bg-red-50 rounded"
+                                className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                                 title="Từ chối"
                                 onClick={() => {
                                   setSelectedRequest(request);
@@ -346,7 +346,7 @@ export function OpenDataApprovalPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Trình duyệt bộ dữ liệu mới</h2>
-              <button onClick={() => setShowSubmitModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowSubmitModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -396,13 +396,13 @@ export function OpenDataApprovalPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowSubmitModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
               <button
                 onClick={() => setShowSubmitModal(false)}
-                className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2"
+                className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
               >
                 <Send className="w-4 h-4" />
                 Trình duyệt
@@ -429,7 +429,7 @@ export function OpenDataApprovalPage() {
                   setSelectedRecipient('');
                   setSendNote('');
                 }}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -489,7 +489,7 @@ export function OpenDataApprovalPage() {
                   setSelectedRecipient('');
                   setSendNote('');
                 }}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>
@@ -517,7 +517,7 @@ export function OpenDataApprovalPage() {
               <h2 className="text-slate-900">Chi tiết yêu cầu</h2>
               <button
                 onClick={() => setShowDetailModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -579,7 +579,7 @@ export function OpenDataApprovalPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowDetailModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>
@@ -598,7 +598,7 @@ export function OpenDataApprovalPage() {
               </h2>
               <button
                 onClick={() => setShowApprovalModal(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -627,7 +627,7 @@ export function OpenDataApprovalPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowApprovalModal(false)}
-                className="px-4 py-2 text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]"
               >
                 Hủy
               </button>

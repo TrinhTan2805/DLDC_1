@@ -713,7 +713,7 @@ export default function MasterDataReportsPage({ onNavigate }: MasterDataReportsP
                                 <RowIconAction label="Xem chi tiết bản ghi" onClick={() => handleViewDetail(record)}>
                                   <Eye className="w-4 h-4" />
                                 </RowIconAction>
-                                <RowIconAction label="Xem dữ liệu tại Cập nhật dữ liệu chủ" onClick={() => handleGoToUpdate(record)}>
+                                <RowIconAction tone="map" label="Xem dữ liệu tại Cập nhật dữ liệu chủ" onClick={() => handleGoToUpdate(record)}>
                                   <Layers className="w-4 h-4" />
                                 </RowIconAction>
                               </div>

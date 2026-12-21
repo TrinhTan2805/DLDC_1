@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Plus, Search, Edit, Trash2, X, Save } from 'lucide-react';
 import { ConfirmModal } from '../../common/ConfirmModal';
 import { Unit } from './ConnectionManagementPage';
-import { Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch } from './collectionUi';
+import { Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch, BTN_CANCEL } from './collectionUi';
 
 interface UnitManagementPageProps {
   units: Unit[];
@@ -249,7 +249,7 @@ export function UnitManagementPage({ units, onUnitsChange }: UnitManagementPageP
 
             {/* Footer */}
             <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-              <button type="button" onClick={() => setIsModalOpen(false)} className={BTN_OUTLINE}>
+              <button type="button" onClick={() => setIsModalOpen(false)} className={BTN_CANCEL}>
                 Hủy
               </button>
               <button type="submit" form="unit-form" className={BTN_PRIMARY}>

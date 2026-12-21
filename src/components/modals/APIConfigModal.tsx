@@ -81,7 +81,7 @@ export function APIConfigModal({ isOpen, service, onClose, onSave }: APIConfigMo
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors" title="Đóng" aria-label="Đóng"
+            className="p-2 rounded-lg transition-colors text-[#64748B] hover:bg-[#F1F5F9]" title="Đóng" aria-label="Đóng"
           >
             <X className="w-5 h-5 text-slate-500" />
           </button>
@@ -224,7 +224,7 @@ export function APIConfigModal({ isOpen, service, onClose, onSave }: APIConfigMo
                         </button>
                         <button
                           onClick={handleRegenerateKey}
-                          className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-xs text-slate-300 transition-colors"
+                          className="flex items-center gap-2 px-3 py-1.5 rounded text-xs transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                         >
                           <RefreshCw className="w-3 h-3" />
                           Tạo lại
@@ -277,7 +277,7 @@ export function APIConfigModal({ isOpen, service, onClose, onSave }: APIConfigMo
                     />
                     <button
                       onClick={handleAddIp}
-                      className="px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      className="px-4 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
                     >
                       Thêm IP
                     </button>
@@ -292,7 +292,7 @@ export function APIConfigModal({ isOpen, service, onClose, onSave }: APIConfigMo
                         <code className="text-sm text-slate-900">{ip}</code>
                         <button
                           onClick={() => handleRemoveIp(ip)}
-                          className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors"
+                          className="p-1.5 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -651,7 +651,7 @@ export function APIConfigModal({ isOpen, service, onClose, onSave }: APIConfigMo
         <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+            className="px-6 py-2.5 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]"
           >
             Hủy
           </button>
@@ -660,7 +660,7 @@ export function APIConfigModal({ isOpen, service, onClose, onSave }: APIConfigMo
               onSave();
               onClose();
             }}
-            className="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="px-6 py-2.5 rounded-lg transition-colors bg-[#155DFC] text-white hover:bg-[#1447E6]"
           >
             Lưu cấu hình
           </button>

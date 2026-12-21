@@ -55,7 +55,7 @@ export function CivilRegistryChangeTable({
                 <td className="px-4 py-3 text-center">
                   <button
                     onClick={() => onViewRecord(record)}
-                    className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-all"
+                    className="p-1.5 rounded-full transition-all text-[#155DFC] hover:bg-[#EFF6FF]"
                     title="Xem chi tiết"
                   >
                     <Eye className="w-5 h-5" />

@@ -49,7 +49,7 @@ export function ConnectionConfig() {
           <h3 className="text-gray-900">Cấu hình kết nối nguồn dữ liệu</h3>
           <p className="text-gray-500 text-base mt-1">Quản lý các kênh kết nối với hệ thống nguồn</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700" onClick={() => setShowAddForm(true)}>
+        <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]" onClick={() => setShowAddForm(true)}>
           <Plus className="w-5 h-5" />
           Thêm kết nối mới
         </button>
@@ -93,10 +93,10 @@ export function ConnectionConfig() {
                       <button title="Hành động" aria-label="Hành động" className="p-1 hover:bg-gray-100 rounded">
                         <TestTube className="w-4 h-4 text-blue-600" />
                       </button>
-                      <button title="Hành động" aria-label="Hành động" className="p-1 hover:bg-gray-100 rounded">
+                      <button title="Hành động" aria-label="Hành động" className="p-1 rounded text-[#D97706] hover:bg-[#FFFBEB]">
                         <SquarePen className="w-4 h-4 text-gray-600" />
                       </button>
-                      <button className="p-1 hover:bg-gray-100 rounded" title="Xóa" aria-label="Xóa">
+                      <button className="p-1 rounded text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa" aria-label="Xóa">
                         <Trash2 className="w-4 h-4 text-red-600" />
                       </button>
                     </div>
@@ -219,13 +219,13 @@ export function ConnectionConfig() {
               </div>
 
               <div className="flex gap-3 pt-4">
-                <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                <button className="px-6 py-2 rounded-lg bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                   Test kết nối
                 </button>
-                <button className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                <button className="px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                   Lưu cấu hình
                 </button>
-                <button className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50" onClick={() => setShowAddForm(false)}>
+                <button className="px-6 py-2 rounded-lg bg-[#6C757D] text-white hover:bg-[#5A6268]" onClick={() => setShowAddForm(false)}>
                   Hủy
                 </button>
               </div>
@@ -276,7 +276,7 @@ export function ConnectionConfig() {
               />
             </div>
             <div className="flex gap-3 pt-4">
-              <button className="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+              <button className="px-6 py-2 rounded-lg bg-[#155DFC] text-white hover:bg-[#1447E6]">
                 Lưu cài đặt
               </button>
             </div>

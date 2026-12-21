@@ -4,7 +4,7 @@ import { Plus, Search, Edit, Trash2, Eye, Database, Filter, X } from 'lucide-rea
 import { TargetDatabaseModal } from './TargetDatabaseModal';
 import { initialTargetDatabases, TargetDatabase } from './mockTargetDatabases';
 import {
-  Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, BTN_FOCUS, INPUT_CLS,
+  Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, BTN_LINK, BTN_FOCUS, INPUT_CLS,
   SEARCH_INPUT_CLS, SEARCH_BTN_CLS, filterBtnClass, FILTER_GRID_CLS, FILTER_LABEL, normalizeSearch,
 } from '../collection/collectionUi';
 
@@ -189,7 +189,7 @@ export function TargetDatabaseManagementPage() {
                   setApplied(EMPTY_FILTERS);
                   setCurrentPage(1);
                 }}
-                className={BTN_OUTLINE}
+                className={BTN_LINK}
               >
                 Xóa bộ lọc
               </button>

@@ -196,7 +196,7 @@ export function CategoryManagementDetail({ categoryName, categoryId }: CategoryM
 
               {/* Edit Button */}
               <div className="flex gap-3 pt-6 mt-6 border-t border-slate-200">
-                <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2">
+                <button className="px-6 py-2 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Edit className="w-4 h-4" />
                   Chỉnh sửa Metadata
                 </button>
@@ -227,11 +227,11 @@ export function CategoryManagementDetail({ categoryName, categoryId }: CategoryM
                     <Upload className="w-4 h-4" />
                     Nhập
                   </button>
-                  <button className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2 text-base whitespace-nowrap">
+                  <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-base whitespace-nowrap bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                     <Download className="w-4 h-4" />
                     Xuất
                   </button>
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-base whitespace-nowrap">
+                  <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-base whitespace-nowrap bg-[#155DFC] text-white hover:bg-[#1447E6]">
                     <RefreshCw className="w-4 h-4" />
                     Đồng bộ
                   </button>
@@ -285,13 +285,13 @@ export function CategoryManagementDetail({ categoryName, categoryId }: CategoryM
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-center gap-2">
-                          <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                          <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                             <Eye className="w-4 h-4" />
                           </button>
-                          <button className="p-1.5 text-slate-600 hover:bg-slate-50 rounded transition-colors" title="Chỉnh sửa">
+                          <button className="p-1.5 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                             <Edit className="w-4 h-4" />
                           </button>
-                          <button className="p-1.5 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                          <button className="p-1.5 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
@@ -394,15 +394,15 @@ export function CategoryManagementDetail({ categoryName, categoryId }: CategoryM
 
               {/* Action Buttons */}
               <div className="flex gap-3 pt-6 border-t border-slate-200">
-                <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2">
+                <button className="px-6 py-2 rounded-lg transition-colors flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]">
                   <CheckCircle className="w-4 h-4" />
                   Lưu cấu hình
                 </button>
-                <button className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2">
+                <button className="px-6 py-2 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                   <RefreshCw className="w-4 h-4" />
                   Test kết nối
                 </button>
-                <button className="px-6 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors">
+                <button className="px-6 py-2 rounded-lg transition-colors bg-[#6C757D] text-white hover:bg-[#5A6268]">
                   Hủy
                 </button>
               </div>
@@ -418,7 +418,7 @@ export function CategoryManagementDetail({ categoryName, categoryId }: CategoryM
               <div className="flex gap-3">
                 <DateInput ariaLabel="Từ ngày" value={historyFromDate} onChange={setHistoryFromDate} className="flex-1" />
                 <DateInput ariaLabel="Đến ngày" value={historyToDate} onChange={setHistoryToDate} className="flex-1" />
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-base">
+                <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-base bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                   <Search className="w-4 h-4" />
                   Lọc
                 </button>
@@ -463,7 +463,7 @@ export function CategoryManagementDetail({ categoryName, categoryId }: CategoryM
                       <td className="px-4 py-3 text-base text-slate-600">{item.user}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-center gap-2">
-                          <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Xem chi tiết">
+                          <button className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" title="Xem chi tiết">
                             <Eye className="w-4 h-4" />
                           </button>
                         </div>

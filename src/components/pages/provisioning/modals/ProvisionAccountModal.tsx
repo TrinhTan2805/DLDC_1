@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Check, Users, Key, Copy, RefreshCw, KeyRound, Shield } from 'lucide-react';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK } from '../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON, INPUT_CLS as BASE_INPUT_CLS, VIEW_FIELD_CLS, LABEL_CLS, REQUIRED_MARK, BTN_CANCEL } from '../../collection/collectionUi';
 import { AccountScopeSection } from '../scope/AccountScopeSection';
 import { type AccountScopeValues, DEFAULT_ACCOUNT_SCOPES } from '../scope/scopeData';
 // Ô nhập chuẩn + quy tắc ô bị khóa ở màn Xem chi tiết (giá trị đen, placeholder xám)
@@ -153,7 +153,7 @@ export function ProvisionAccountModal({ isOpen, onClose, organizations, onSave, 
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className={`${BTN_OUTLINE} w-10 px-0 shrink-0`}
+                  className={`${BTN_OUTLINE} w-10 px-0 shrink-0 text-[#0891B2] hover:bg-[#ECFEFF]`}
                   aria-label="Sao chép Client ID"
                   title="Sao chép Client ID"
                 >
@@ -162,7 +162,7 @@ export function ProvisionAccountModal({ isOpen, onClose, organizations, onSave, 
                 <button
                   type="button"
                   onClick={() => setClientId(generateClientId())}
-                  className={`${BTN_OUTLINE} w-10 px-0 shrink-0`}
+                  className={`${BTN_OUTLINE} w-10 px-0 shrink-0 text-[#475569] hover:bg-[#F1F5F9]`}
                   aria-label="Tạo mới Client ID"
                   title="Tạo mới Client ID"
                 >
@@ -181,7 +181,7 @@ export function ProvisionAccountModal({ isOpen, onClose, organizations, onSave, 
             <button
               type="button"
               onClick={onClose}
-              className={BTN_OUTLINE}
+              className={BTN_CANCEL}
             >
               Hủy bỏ
             </button>

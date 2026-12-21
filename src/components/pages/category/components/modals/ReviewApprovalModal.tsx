@@ -2,7 +2,7 @@ import { useState, ChangeEvent } from 'react';
 import { CheckCircle, XCircle } from 'lucide-react';
 import { ApprovalRequest, MasterDataAttribute } from '../../categoryTypes';
 import { BaseModal } from '../../../../common/BaseModal';
-import { Badge, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_FOCUS, LABEL_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, GROUP_TITLE } from '../../../collection/collectionUi';
+import { Badge, BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, BTN_FOCUS, LABEL_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, GROUP_TITLE, BTN_SUCCESS } from '../../../collection/collectionUi';
 
 const TEXTAREA_CLS = 'w-full px-3 py-2 border border-[#E2E8F0] rounded-lg text-[13px] text-[#020817] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none';
 const TH_CLS = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px]';
@@ -59,7 +59,7 @@ export function ReviewApprovalModal({ isOpen, onClose, requests, entities, attri
               </button>
               <button
                 onClick={() => onApprove(pendingRequests.map(r => r.id), note, lineStatuses)}
-                className={BTN_PRIMARY}
+                className={BTN_SUCCESS}
               >
                 <CheckCircle className="w-4 h-4" /> Phê duyệt tất cả
               </button>
@@ -109,10 +109,10 @@ export function ReviewApprovalModal({ isOpen, onClose, requests, entities, attri
                 </div>
               ) : (
                 <div className="flex gap-3 shrink-0">
-                  <button onClick={() => onReject([request.id], note)} className={BTN_OUTLINE}>
+                  <button onClick={() => onReject([request.id], note)} className={BTN_DESTRUCTIVE}>
                     <XCircle className="w-4 h-4 text-[#DC2626]" /> Từ chối
                   </button>
-                  <button onClick={() => onApprove([request.id], note, lineStatuses)} className={BTN_OUTLINE}>
+                  <button onClick={() => onApprove([request.id], note, lineStatuses)} className={BTN_SUCCESS}>
                     <CheckCircle className="w-4 h-4 text-[#16A34A]" /> Phê duyệt
                   </button>
                 </div>

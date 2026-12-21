@@ -131,7 +131,7 @@ export function RecentActivities() {
                     {activity.status === 'completed' && (activity.type === 'success' || activity.type === 'upload') && (
                       <button
                         onClick={() => handleViewData(activity)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg transition-colors text-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors text-xs bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         Xem dữ liệu

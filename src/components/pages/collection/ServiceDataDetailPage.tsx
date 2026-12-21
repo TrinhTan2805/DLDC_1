@@ -245,9 +245,9 @@ export function ServiceDataDetailPage({ isOpen, onClose, service }: ServiceDataD
           <button
             onClick={onClose}
             title="Đóng"
-            className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors"
           >
-            <X className="w-5 h-5 text-slate-500" />
+            <X className="w-5 h-5 text-[#64748B]" />
           </button>
         </div>
 
@@ -294,7 +294,7 @@ export function ServiceDataDetailPage({ isOpen, onClose, service }: ServiceDataD
               <button
                 onClick={handleExport}
                 title="Kết xuất danh sách"
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 text-[13px] whitespace-nowrap"
+                className="px-4 py-2 bg-white border border-[#CBD5E1] text-[#334155] rounded-lg hover:bg-[#F8FAFC] hover:border-[#94A3B8] transition-colors flex items-center gap-2 text-[13px] whitespace-nowrap"
               >
                 <Download className="w-4 h-4" />
                 Kết xuất
@@ -435,7 +435,7 @@ export function ServiceDataDetailPage({ isOpen, onClose, service }: ServiceDataD
                             setSelectedRecordCode(record.recordId);
                             setIsDocModalOpen(true);
                           }}
-                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                          className="w-8 h-8 inline-flex items-center justify-center text-[#155DFC] hover:bg-[#EFF6FF] rounded-lg transition-colors"
                           title="Xem hồ sơ gốc (Phiếu ý kiến)"
                         >
                           <Eye className="w-4 h-4" />

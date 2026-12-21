@@ -197,7 +197,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                   </div>
                   <button 
                     onClick={() => setShowAdvancedSearch(!showAdvancedSearch)}
-                    className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2 text-base whitespace-nowrap"
+                    className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-base whitespace-nowrap bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                   >
                     <Filter className="w-4 h-4" />
                     Tìm kiếm nâng cao
@@ -208,11 +208,11 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                     <Upload className="w-4 h-4" />
                     Nhập
                   </button>
-                  <button className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2 text-base whitespace-nowrap">
+                  <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-base whitespace-nowrap bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                     <Download className="w-4 h-4" />
                     Xuất
                   </button>
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-base whitespace-nowrap">
+                  <button className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-base whitespace-nowrap bg-[#155DFC] text-white hover:bg-[#1447E6]">
                     <RefreshCw className="w-4 h-4" />
                     Đồng bộ
                   </button>
@@ -248,10 +248,10 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                     </div>
                   </div>
                   <div className="flex gap-2 mt-3">
-                    <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-base">
+                    <button className="px-4 py-2 rounded-lg transition-colors text-base bg-[#10B981] text-white hover:bg-[#059669]">
                       Tìm kiếm
                     </button>
-                    <button className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors text-base">
+                    <button className="px-4 py-2 rounded-lg transition-colors text-base bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]">
                       Đặt lại
                     </button>
                   </div>
@@ -310,7 +310,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                               setSelectedRecord(item);
                               setShowDetailModal(true);
                             }}
-                            className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors" 
+                            className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]" 
                             title="Xem chi tiết"
                           >
                             <Eye className="w-4 h-4" />
@@ -356,7 +356,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                 </div>
                 <button 
                   onClick={() => setShowAddApiModal(true)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-base"
+                  className="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 text-base bg-[#155DFC] text-white hover:bg-[#1447E6]"
                 >
                   <Plus className="w-4 h-4" />
                   Thêm kết nối
@@ -380,16 +380,16 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                     </p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <button className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Đồng bộ">
+                    <button className="p-2 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]" title="Đồng bộ">
                       <RefreshCw className="w-4 h-4" />
                     </button>
-                    <button className="p-2 text-slate-600 hover:bg-slate-50 rounded transition-colors" title="Chỉnh sửa">
+                    <button className="p-2 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                       <Edit className="w-4 h-4" />
                     </button>
                     <button className="p-2 text-green-600 hover:bg-green-50 rounded transition-colors" title="Kiểm tra">
                       <CheckCircle className="w-4 h-4" />
                     </button>
-                    <button className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                    <button className="p-2 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -428,16 +428,16 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                     </p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <button className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Đồng bộ">
+                    <button className="p-2 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]" title="Đồng bộ">
                       <RefreshCw className="w-4 h-4" />
                     </button>
-                    <button className="p-2 text-slate-600 hover:bg-slate-50 rounded transition-colors" title="Chỉnh sửa">
+                    <button className="p-2 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                       <Edit className="w-4 h-4" />
                     </button>
                     <button className="p-2 text-green-600 hover:bg-green-50 rounded transition-colors" title="Kiểm tra">
                       <CheckCircle className="w-4 h-4" />
                     </button>
-                    <button className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                    <button className="p-2 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -477,16 +477,16 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                     </p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <button className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors" title="Đồng bộ">
+                    <button className="p-2 rounded transition-colors text-[#059669] hover:bg-[#ECFDF5]" title="Đồng bộ">
                       <RefreshCw className="w-4 h-4" />
                     </button>
-                    <button className="p-2 text-slate-600 hover:bg-slate-50 rounded transition-colors" title="Chỉnh sửa">
+                    <button className="p-2 rounded transition-colors text-[#D97706] hover:bg-[#FFFBEB]" title="Chỉnh sửa">
                       <Edit className="w-4 h-4" />
                     </button>
                     <button className="p-2 text-green-600 hover:bg-green-50 rounded transition-colors" title="Kiểm tra">
                       <CheckCircle className="w-4 h-4" />
                     </button>
-                    <button className="p-2 text-red-600 hover:bg-red-50 rounded transition-colors" title="Xóa">
+                    <button className="p-2 rounded transition-colors text-[#DC2626] hover:bg-[#FEF2F2]" title="Xóa">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -520,7 +520,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                     <h3 className="text-lg text-slate-900">Thêm kết nối API</h3>
                     <button 
                       onClick={() => setShowAddApiModal(false)}
-                      className="p-1 text-slate-400 hover:text-slate-600 rounded"
+                      className="p-1 rounded text-[#64748B] hover:bg-[#F1F5F9]"
                     >
                       <XCircle className="w-5 h-5" />
                     </button>
@@ -669,15 +669,15 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
 
                     {/* Buttons */}
                     <div className="flex gap-3 pt-4">
-                      <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-base">
+                      <button className="px-4 py-2 rounded-lg transition-colors text-base bg-[#155DFC] text-white hover:bg-[#1447E6]">
                         Lưu kết nối
                       </button>
-                      <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-base">
+                      <button className="px-4 py-2 rounded-lg transition-colors text-base bg-white border border-[#155DFC] text-[#155DFC] hover:border-[#1447E6] hover:text-[#1447E6]">
                         Kiểm tra kết nối
                       </button>
                       <button 
                         onClick={() => setShowAddApiModal(false)}
-                        className="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors text-base"
+                        className="px-4 py-2 rounded-lg transition-colors text-base bg-[#6C757D] text-white hover:bg-[#5A6268]"
                       >
                         Hủy
                       </button>
@@ -763,7 +763,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
                                 setSelectedSyncRecord(item);
                                 setShowSyncErrorModal(true);
                               }}
-                              className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                              className="p-1.5 rounded transition-colors text-[#155DFC] hover:bg-[#EFF6FF]"
                               title="Xem chi tiết lỗi"
                             >
                               <Eye className="w-4 h-4" />
@@ -797,7 +797,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
               </div>
               <button 
                 onClick={() => setShowDetailModal(false)}
-                className="p-1 text-slate-400 hover:text-slate-600 rounded"
+                className="p-1 rounded text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -953,7 +953,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
               <div className="flex gap-3 mt-6 pt-4 border-t border-slate-200">
                 <button 
                   onClick={() => setShowDetailModal(false)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-base"
+                  className="px-4 py-2 rounded-lg transition-colors text-base bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
                 >
                   Đóng
                 </button>
@@ -971,7 +971,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
               <h2 className="text-lg text-slate-900">Chi tiết lỗi đồng bộ</h2>
               <button
                 onClick={() => setShowSyncErrorModal(false)}
-                className="p-1 hover:bg-slate-100 rounded transition-colors"
+                className="p-1 rounded transition-colors text-[#64748B] hover:bg-[#F1F5F9]"
               >
                 <XCircle className="w-5 h-5 text-slate-500" />
               </button>
@@ -1059,7 +1059,7 @@ export function DataManagementDetail({ dataName, dataId }: DataManagementDetailP
             <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-200">
               <button
                 onClick={() => setShowSyncErrorModal(false)}
-                className="px-4 py-2 text-base text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-4 py-2 text-base rounded-lg transition-colors bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

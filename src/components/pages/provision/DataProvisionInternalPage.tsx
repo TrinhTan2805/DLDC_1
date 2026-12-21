@@ -134,7 +134,7 @@ export function DataProvisionInternalPage() {
       <div className="flex items-center justify-end">
         <button
           onClick={() => setShowAddModal(true)}
-          className="px-4 py-2 bg-cyan-600 text-white rounded-lg hover:bg-cyan-700 flex items-center gap-2"
+          className="px-4 py-2 rounded-lg flex items-center gap-2 bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <Plus className="w-4 h-4" />
           Thêm gói tin mới
@@ -277,7 +277,7 @@ export function DataProvisionInternalPage() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <button
-                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded"
+                          className="p-1.5 rounded text-[#155DFC] hover:bg-[#EFF6FF]"
                           title="Xem chi tiết"
                           onClick={() => {
                             setSelectedPackage(pkg);
@@ -287,7 +287,7 @@ export function DataProvisionInternalPage() {
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-amber-600 hover:bg-amber-50 rounded"
+                          className="p-1.5 rounded text-[#D97706] hover:bg-[#FFFBEB]"
                           title="Chỉnh sửa"
                           onClick={() => {
                             setSelectedPackage(pkg);
@@ -297,7 +297,7 @@ export function DataProvisionInternalPage() {
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-cyan-600 hover:bg-cyan-50 rounded"
+                          className="p-1.5 rounded text-[#475569] hover:bg-[#F1F5F9]"
                           title="Cấu hình trường"
                           onClick={() => {
                             setSelectedPackage(pkg);
@@ -307,7 +307,7 @@ export function DataProvisionInternalPage() {
                           <Settings className="w-4 h-4" />
                         </button>
                         <button
-                          className="p-1.5 text-red-600 hover:bg-red-50 rounded"
+                          className="p-1.5 rounded text-[#DC2626] hover:bg-[#FEF2F2]"
                           title="Xóa"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -328,7 +328,7 @@ export function DataProvisionInternalPage() {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-6 border-b border-slate-200">
               <h2 className="text-slate-900">Chi tiết gói tin dữ liệu</h2>
-              <button onClick={() => setShowViewModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowViewModal(false)} className="text-[#64748B] hover:bg-[#F1F5F9]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -409,7 +409,7 @@ export function DataProvisionInternalPage() {
             <div className="flex items-center justify-end gap-3 p-6 border-t border-slate-200">
               <button
                 onClick={() => setShowViewModal(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+                className="px-4 py-2 rounded-lg bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
               >
                 Đóng
               </button>

@@ -2,7 +2,7 @@ import { useState, useEffect, ChangeEvent } from 'react';
 import { CheckCircle2, XCircle, Loader2, Database, Check, FileText } from 'lucide-react';
 import { MasterDataEntity } from '../../categoryTypes';
 import { BaseModal } from '../../../../common/BaseModal';
-import { BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, LABEL_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, isoToDisplayDate } from '../../../collection/collectionUi';
+import { BTN_PRIMARY, BTN_OUTLINE, BTN_DESTRUCTIVE, LABEL_CLS, FIELD_LABEL, FIELD_VALUE, SECTION_TITLE, isoToDisplayDate, BTN_SUCCESS } from '../../../collection/collectionUi';
 
 const TEXTAREA_CLS = 'w-full px-3 py-2 border border-[#E2E8F0] rounded-lg text-[13px] text-[#020817] bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none';
 
@@ -78,7 +78,7 @@ export function ExpireApproveModal({
           <button
             disabled={checking || checkResult === 'has_constraints'}
             onClick={() => onApprove(note)}
-            className={BTN_PRIMARY}
+            className={BTN_SUCCESS}
             title={checkResult === 'has_constraints' ? 'Không thể phê duyệt do vướng ràng buộc khóa ngoại' : 'Phê duyệt hết hiệu lực'}
           >
             <Check className="w-4 h-4" /> Phê duyệt

@@ -70,7 +70,7 @@ export function ViewDataCollectionDetail({ data, onBack, onEdit }: ViewDataColle
         </div>
         <button
           onClick={onEdit}
-          className={`px-4 py-2.5 bg-${categoryColor}-600 hover:bg-${categoryColor}-700 text-white rounded-lg transition-colors flex items-center gap-2`}
+          className={`px-4 py-2.5 bg-${categoryColor}-600 hover:bg-${categoryColor}-700 rounded-lg transition-colors flex items-center gap-2 bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]`}
           style={{
             backgroundColor: categoryColor === 'blue' ? '#2563eb' : '#16a34a'
           }}

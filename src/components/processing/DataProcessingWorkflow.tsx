@@ -225,7 +225,7 @@ export function DataProcessingWorkflow({ onStepClick, currentStep }: DataProcess
       <div className="grid grid-cols-3 gap-4">
         <button
           onClick={() => onStepClick('cleaning')}
-          className="flex items-center gap-3 p-4 bg-white border-2 border-blue-200 rounded-lg hover:shadow-lg hover:border-blue-400 transition-all group"
+          className="flex items-center gap-3 p-4 border-2 rounded-lg hover:shadow-lg transition-all group bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
         >
           <div className="p-3 bg-blue-50 rounded-lg group-hover:bg-blue-100 transition-colors">
             <Settings className="w-6 h-6 text-blue-600" />
@@ -238,7 +238,7 @@ export function DataProcessingWorkflow({ onStepClick, currentStep }: DataProcess
 
         <button
           onClick={() => onStepClick('cleaning')}
-          className="flex items-center gap-3 p-4 bg-white border-2 border-green-200 rounded-lg hover:shadow-lg hover:border-green-400 transition-all group"
+          className="flex items-center gap-3 p-4 border-2 rounded-lg hover:shadow-lg transition-all group bg-[#155DFC] text-white hover:bg-[#1447E6]"
         >
           <div className="p-3 bg-green-50 rounded-lg group-hover:bg-green-100 transition-colors">
             <Play className="w-6 h-6 text-green-600" />
@@ -251,7 +251,7 @@ export function DataProcessingWorkflow({ onStepClick, currentStep }: DataProcess
 
         <button
           onClick={() => onStepClick('cleaning')}
-          className="flex items-center gap-3 p-4 bg-white border-2 border-purple-200 rounded-lg hover:shadow-lg hover:border-purple-400 transition-all group"
+          className="flex items-center gap-3 p-4 border-2 rounded-lg hover:shadow-lg transition-all group bg-white border border-[#CBD5E1] text-[#334155] hover:bg-[#F8FAFC] hover:border-[#94A3B8]"
         >
           <div className="p-3 bg-purple-50 rounded-lg group-hover:bg-purple-100 transition-colors">
             <BarChart3 className="w-6 h-6 text-purple-600" />

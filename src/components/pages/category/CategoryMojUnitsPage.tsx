@@ -12,8 +12,7 @@ import {
 import { toast } from 'sonner';
 import {
   Badge, TruncatedText, RowIconAction, Pagination, BTN_PRIMARY, BTN_OUTLINE, BTN_GHOST_ICON,
-  INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch
-} from '../collection/collectionUi';
+  INPUT_CLS, LABEL_CLS, REQUIRED_MARK, SEARCH_INPUT_CLS, SEARCH_BTN_CLS, normalizeSearch, BTN_CANCEL } from '../collection/collectionUi';
 import { MojUnitDeleteConfirmModal } from './components/modals/MojUnitDeleteConfirmModal';
 
 const TH = 'px-3 py-[13px] leading-4 font-bold text-black whitespace-nowrap text-[13px]';
@@ -385,7 +384,7 @@ export function CategoryMojUnitsPage() {
               </div>
 
               <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-3">
-                <button type="button" onClick={() => setShowFormModal(false)} className={BTN_OUTLINE}>
+                <button type="button" onClick={() => setShowFormModal(false)} className={BTN_CANCEL}>
                   Hủy
                 </button>
                 <button type="submit" className={BTN_PRIMARY}>
